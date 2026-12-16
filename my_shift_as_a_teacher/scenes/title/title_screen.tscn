@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/title/title_screen.gd" id="1"]
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.165, 0.145, 0.137, 1)
+
+[node name="Professor" type="TextureRect" parent="."]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 380.0
+offset_top = 40.0
+offset_right = 640.0
+offset_bottom = 360.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 40.0
+offset_top = 48.0
+offset_right = 380.0
+offset_bottom = 90.0
+text = "SHIFT"
+
+[node name="Subtitle" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 42.0
+offset_top = 92.0
+offset_right = 380.0
+offset_bottom = 104.0
+text = "JORNADA DE REVISIÓN DE EXÁMENES · 9:00 - 14:00"
+
+[node name="Menu" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 130.0
+offset_right = 202.0
+offset_bottom = 210.0
+theme_override_constants/separation = 6
+
+[node name="NewButton" type="Button" parent="Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+text = "NUEVA JORNADA"
+
+[node name="DemoButton" type="Button" parent="Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+text = "MODO DEMO (ALUMNO 7)"
+
+[node name="QuitButton" type="Button" parent="Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+text = "SALIR"
+
+[node name="Help" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 42.0
+offset_top = 236.0
+offset_right = 370.0
+offset_bottom = 340.0
+autowrap_mode = 3
+text = "Revisa cada examen con la normativa, el solucionario y la hoja de seguimiento. Clic en una pregunta para recorregirla o anularla por IA. Sella APTO [1] o NO APTO [2] y pasa al siguiente con Enter. Arrastra los papeles por la mesa."

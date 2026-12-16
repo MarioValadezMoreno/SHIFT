@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ending/ending.gd" id="1"]
+
+[node name="Ending" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.165, 0.145, 0.137, 1)
+
+[node name="Left" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 14.0
+offset_right = 240.0
+offset_bottom = 324.0
+theme_override_constants/separation = 6
+
+[node name="GradeCaption" type="Label" parent="Left"]
+layout_mode = 2
+text = "NOTA DE LA JORNADA"
+
+[node name="Grade" type="Label" parent="Left"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0,0"
+
+[node name="Summary" type="Label" parent="Left"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="EndingTitle" type="Label" parent="Left"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="EndingText" type="Label" parent="Left"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Epilogue" type="Label" parent="Left"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 252.0
+offset_top = 14.0
+offset_right = 632.0
+offset_bottom = 320.0
+horizontal_scroll_mode = 0
+
+[node name="Results" type="VBoxContainer" parent="Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Buttons" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 330.0
+offset_right = 632.0
+offset_bottom = 350.0
+theme_override_constants/separation = 8
+
+[node name="RetryButton" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 20)
+layout_mode = 2
+text = "REPETIR JORNADA"
+
+[node name="MenuButton" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 20)
+layout_mode = 2
+text = "VOLVER AL MENÚ"
