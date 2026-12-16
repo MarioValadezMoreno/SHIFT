@@ -8,26 +8,45 @@
 
 config_version=5
 
-[animation]
-
-compatibility/default_parent_skeleton_in_mesh_instance_3d=true
-
 [application]
 
-config/name="My Shift as a Teacher"
-run/main_scene="res://mesa.tscn"
+config/name="SHIFT · My Shift as a Teacher"
+run/main_scene="res://scenes/title/title_screen.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[autoload]
+
+Events="*res://autoload/events.gd"
+ContentDB="*res://autoload/content_db.gd"
+GameState="*res://autoload/game_state.gd"
 
 [display]
 
-window/size/viewport_width=1440
-window/size/viewport_height=900
+window/size/viewport_width=640
+window/size/viewport_height=360
 window/size/window_width_override=1280
-window/size/window_height_override=800
-window/stretch/mode="canvas_items"
+window/size/window_height_override=720
+window/stretch/mode="viewport"
+window/stretch/aspect="keep"
+window/stretch/scale_mode="integer"
+
+[editor_plugins]
+
+enabled=PackedStringArray()
+
+[filesystem]
+
+import/blender/enabled=false
+
+[gui]
+
+theme/default_font_antialiasing=0
+theme/default_font_hinting=0
+theme/default_font_subpixel_positioning=0
 
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-environment/defaults/default_clear_color=Color(0.06, 0.075, 0.09, 1)
+textures/canvas_textures/default_texture_filter=0
+environment/defaults/default_clear_color=Color(0.105, 0.094, 0.086, 1)

@@ -1,0 +1,4 @@
+# Caché del editor (se regenera sola)
+.godot/
+# Exportaciones
+build/
