@@ -1,0 +1,117 @@
+{
+  "id": "13_teo_justificante",
+  "student": "teo",
+  "casuisticas": [
+    "ASI",
+    "PER"
+  ],
+  "expected": "NO_APTO",
+  "offer": "",
+  "documents": {
+    "file": {
+      "name": "Teo Blanco Arias",
+      "student_id": "U-20605"
+    },
+    "exam": {
+      "name": "Teo Blanco Arias",
+      "student_id": "U-20605",
+      "test": [
+        {
+          "q": 1,
+          "marked": "c",
+          "awarded": 1.0
+        },
+        {
+          "q": 2,
+          "marked": "b",
+          "awarded": 1.0
+        },
+        {
+          "q": 3,
+          "marked": "c",
+          "awarded": 1.0
+        },
+        {
+          "q": 4,
+          "marked": "b",
+          "awarded": 1.0
+        },
+        {
+          "q": 5,
+          "marked": "a",
+          "awarded": 0.0
+        },
+        {
+          "q": 6,
+          "marked": "d",
+          "awarded": 0.0
+        }
+      ],
+      "short": [
+        {
+          "q": 7,
+          "answer": "RigidBody2D lo mueve la física. CharacterBody2D lo mueves tú con move_and_slide().",
+          "awarded": 1.6,
+          "deserved": 1.6,
+          "ai_generated": false
+        },
+        {
+          "q": 8,
+          "answer": "Para agrupar enemigos y llamarlos a la vez.",
+          "awarded": 0.6,
+          "deserved": 0.6,
+          "ai_generated": false
+        }
+      ],
+      "total_written": 6.2
+    },
+    "tracking": {
+      "practice_grade": 6.0,
+      "attendance": 74.0,
+      "absences": [
+        "2026-11-03",
+        "2026-11-05",
+        "2026-11-10",
+        "2026-11-12",
+        "2026-11-14"
+      ]
+    },
+    "excuse": {
+      "reason": "Acompañamiento a familiar hospitalizado",
+      "from": "2026-11-02",
+      "to": "2026-11-13",
+      "issuer": "Hospital Clínico · Admisión",
+      "signed_by": "Dra. M. Ibarra",
+      "stamped": true
+    }
+  },
+  "dialogue": {
+    "enter": [
+      "Buenos días. Traigo un justificante del hospital.",
+      "Mi madre estuvo ingresada en noviembre."
+    ],
+    "ask": [
+      "El día 14 fue el alta. Estuve allí toda la mañana con los papeles.",
+      "No pedí otro justificante. No pensé que hiciera falta."
+    ],
+    "approved": [
+      "Gracias. De verdad."
+    ],
+    "failed": [
+      "Lo entiendo. Me presentaré a la extraordinaria."
+    ]
+  },
+  "effects": {
+    "approved": {
+      "surveys": 6,
+      "flags": [
+        "teo_aprobado"
+      ]
+    },
+    "failed": {
+      "flags": [
+        "teo_suspendido"
+      ]
+    }
+  }
+}

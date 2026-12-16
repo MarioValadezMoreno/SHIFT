@@ -1,0 +1,14 @@
+{
+  "start_reputation": 60,
+  "start_surveys": 60,
+  "correct_reputation": 3,
+  "free_warnings": 2,
+  "warning_reputation": -8,
+  "approve_surveys": 4,
+  "fail_surveys": -3,
+  "ask_surveys": 1,
+  "unattended_surveys": -5,
+  "deal_audit_reputation": -20,
+  "game_over_below": 20,
+  "good_ending_min": 50
+}

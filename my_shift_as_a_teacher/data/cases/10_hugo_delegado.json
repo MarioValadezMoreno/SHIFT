@@ -1,0 +1,99 @@
+{
+  "id": "10_hugo_delegado",
+  "student": "hugo",
+  "casuisticas": [
+    "PRA",
+    "SUP"
+  ],
+  "expected": "NO_APTO",
+  "offer": "",
+  "documents": {
+    "file": {
+      "name": "Hugo Cano Ferrer",
+      "student_id": "U-20044"
+    },
+    "exam": {
+      "name": "Hugo Cano Ferrer",
+      "student_id": "U-20044",
+      "test": [
+        {
+          "q": 1,
+          "marked": "c",
+          "awarded": 1.0
+        },
+        {
+          "q": 2,
+          "marked": "b",
+          "awarded": 1.0
+        },
+        {
+          "q": 3,
+          "marked": "c",
+          "awarded": 1.0
+        },
+        {
+          "q": 4,
+          "marked": "a",
+          "awarded": 0.0
+        },
+        {
+          "q": 5,
+          "marked": "d",
+          "awarded": 0.0
+        },
+        {
+          "q": 6,
+          "marked": "d",
+          "awarded": 0.0
+        }
+      ],
+      "short": [
+        {
+          "q": 7,
+          "answer": "El Rigid cae solo por la gravedad y el Character no.",
+          "awarded": 0.8,
+          "deserved": 0.8,
+          "ai_generated": false
+        },
+        {
+          "q": 8,
+          "answer": "No me dio tiempo.",
+          "awarded": 0.0,
+          "deserved": 0.0,
+          "ai_generated": false
+        }
+      ],
+      "total_written": 3.8
+    },
+    "tracking": {
+      "practice_grade": 9.0,
+      "attendance": 95.0,
+      "absences": []
+    }
+  },
+  "dialogue": {
+    "enter": [
+      "Vengo como delegado. Y como alumno.",
+      "Tengo un 9 en prácticas, eso tiene que contar."
+    ],
+    "ask": [
+      "Si esto sigue así, la clase va a poner una queja colectiva.",
+      "Se lo digo con todo el cariño."
+    ],
+    "approved": [
+      "Sabía que era razonable. Se lo diré a la clase."
+    ],
+    "failed": [
+      "Muy bien. Hablaré con la clase."
+    ]
+  },
+  "effects": {
+    "failed": {
+      "surveys": -10,
+      "if": "majority_failed",
+      "flags": [
+        "hugo_queja"
+      ]
+    }
+  }
+}

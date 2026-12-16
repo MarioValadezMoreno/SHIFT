@@ -1,0 +1,96 @@
+{
+  "id": "09_dario_asistencia",
+  "student": "dario",
+  "casuisticas": [
+    "ASI"
+  ],
+  "expected": "NO_APTO",
+  "offer": "",
+  "documents": {
+    "file": {
+      "name": "Darío Sierra Gómez",
+      "student_id": "U-21140"
+    },
+    "exam": {
+      "name": "Darío Sierra Gómez",
+      "student_id": "U-21140",
+      "test": [
+        {
+          "q": 1,
+          "marked": "c",
+          "awarded": 1.0
+        },
+        {
+          "q": 2,
+          "marked": "b",
+          "awarded": 1.0
+        },
+        {
+          "q": 3,
+          "marked": "c",
+          "awarded": 1.0
+        },
+        {
+          "q": 4,
+          "marked": "b",
+          "awarded": 1.0
+        },
+        {
+          "q": 5,
+          "marked": "a",
+          "awarded": 0.0
+        },
+        {
+          "q": 6,
+          "marked": "d",
+          "awarded": 0.0
+        }
+      ],
+      "short": [
+        {
+          "q": 7,
+          "answer": "RigidBody2D lo mueve la física. CharacterBody2D lo mueves tú con move_and_slide().",
+          "awarded": 1.5,
+          "deserved": 1.5,
+          "ai_generated": false
+        },
+        {
+          "q": 8,
+          "answer": "Para tener los nodos ordenados en carpetas.",
+          "awarded": 0.5,
+          "deserved": 0.5,
+          "ai_generated": false
+        }
+      ],
+      "total_written": 6.0
+    },
+    "tracking": {
+      "practice_grade": 6.0,
+      "attendance": 65.0,
+      "absences": [
+        "2026-10-06",
+        "2026-10-13",
+        "2026-10-20",
+        "2026-10-27",
+        "2026-11-03",
+        "2026-11-10",
+        "2026-11-17"
+      ]
+    }
+  },
+  "dialogue": {
+    "enter": [
+      "Dormí poquísimo. ¿Esto va rápido?"
+    ],
+    "ask": [
+      "¿Faltas? Bueno... los lunes a primera hora no hay quien llegue."
+    ],
+    "approved": [
+      "¡Bien! Ni lo esperaba."
+    ],
+    "failed": [
+      "Ya. Los lunes, siempre los lunes."
+    ]
+  },
+  "effects": {}
+}

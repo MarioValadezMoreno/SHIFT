@@ -1,0 +1,113 @@
+{
+  "id": "14_bruno_vuelve",
+  "student": "bruno",
+  "casuisticas": [
+    "ASI",
+    "TRA",
+    "PRA"
+  ],
+  "expected": "NO_APTO",
+  "offer": "Aceptar la web otra vez",
+  "documents": {
+    "file": {
+      "name": "Bruno Rey Lago",
+      "student_id": "U-20991"
+    },
+    "exam": {
+      "name": "Bruno Rey Lago",
+      "student_id": "U-20991",
+      "test": [
+        {
+          "q": 1,
+          "marked": "c",
+          "awarded": 1.0
+        },
+        {
+          "q": 2,
+          "marked": "b",
+          "awarded": 1.0
+        },
+        {
+          "q": 3,
+          "marked": "c",
+          "awarded": 1.0
+        },
+        {
+          "q": 4,
+          "marked": "a",
+          "awarded": 0.0
+        },
+        {
+          "q": 5,
+          "marked": "d",
+          "awarded": 0.0
+        },
+        {
+          "q": 6,
+          "marked": "d",
+          "awarded": 0.0
+        }
+      ],
+      "short": [
+        {
+          "q": 7,
+          "answer": "El rígido cae y el otro no.",
+          "awarded": 1.1,
+          "deserved": 1.1,
+          "ai_generated": false
+        },
+        {
+          "q": 8,
+          "answer": "No me dio tiempo.",
+          "awarded": 0.0,
+          "deserved": 0.0,
+          "ai_generated": false
+        }
+      ],
+      "total_written": 4.1
+    },
+    "tracking": {
+      "practice_grade": 4.0,
+      "attendance": 70.0,
+      "absences": [
+        "2026-10-21",
+        "2026-10-28",
+        "2026-11-04",
+        "2026-11-11",
+        "2026-11-18"
+      ]
+    },
+    "excuse": {
+      "reason": "Indisposición general",
+      "from": "2026-10-20",
+      "to": "2026-11-20",
+      "issuer": "Bruno Rey Lago",
+      "signed_by": "Bruno Rey Lago",
+      "stamped": true
+    }
+  },
+  "dialogue": {
+    "enter": [
+      "Otra vez yo. Me olvidé de darle esto.",
+      "Un justificante. Totalmente oficial."
+    ],
+    "ask": [
+      "¿La firma? Es de... un profesional. Yo mismo.",
+      "La oferta de la web sigue en pie, ¿eh?"
+    ],
+    "approved": [
+      "Sabía que nos entenderíamos."
+    ],
+    "failed": [
+      "Hay que ver qué poca flexibilidad."
+    ]
+  },
+  "effects": {
+    "deal": {
+      "surveys": 4,
+      "flags": [
+        "bruno_trato"
+      ]
+    }
+  }
+}

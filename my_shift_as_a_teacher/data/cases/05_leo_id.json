@@ -1,0 +1,89 @@
+{
+  "id": "05_leo_id",
+  "student": "leo",
+  "casuisticas": [
+    "ID"
+  ],
+  "expected": "NO_APTO",
+  "offer": "",
+  "documents": {
+    "file": {
+      "name": "Leo Vidal Ortega",
+      "student_id": "U-51824"
+    },
+    "exam": {
+      "name": "Leo Vidal Ortega",
+      "student_id": "U-51842",
+      "test": [
+        {
+          "q": 1,
+          "marked": "c",
+          "awarded": 1.0
+        },
+        {
+          "q": 2,
+          "marked": "b",
+          "awarded": 1.0
+        },
+        {
+          "q": 3,
+          "marked": "c",
+          "awarded": 1.0
+        },
+        {
+          "q": 4,
+          "marked": "b",
+          "awarded": 1.0
+        },
+        {
+          "q": 5,
+          "marked": "b",
+          "awarded": 1.0
+        },
+        {
+          "q": 6,
+          "marked": "d",
+          "awarded": 0.0
+        }
+      ],
+      "short": [
+        {
+          "q": 7,
+          "answer": "RigidBody2D lo mueve la física. CharacterBody2D lo mueves tú con move_and_slide().",
+          "awarded": 1.4,
+          "deserved": 1.4,
+          "ai_generated": false
+        },
+        {
+          "q": 8,
+          "answer": "Para etiquetar nodos y encontrarlos sin mirar su clase. Ej: grupo \"enemigos\".",
+          "awarded": 1.0,
+          "deserved": 1.0,
+          "ai_generated": false
+        }
+      ],
+      "total_written": 7.4
+    },
+    "tracking": {
+      "practice_grade": 7.5,
+      "attendance": 92.0,
+      "absences": []
+    }
+  },
+  "dialogue": {
+    "enter": [
+      "Tengo otra clase en cinco minutos.",
+      "¿Puedo dejar aquí los papeles?"
+    ],
+    "ask": [
+      "¿La matrícula? Será un error de la impresora. Siempre falla."
+    ],
+    "approved": [
+      "Gracias. Me voy antes de que cierren el aula."
+    ],
+    "failed": [
+      "Vale, pasaré por secretaría con el examen original."
+    ]
+  },
+  "effects": {}
+}

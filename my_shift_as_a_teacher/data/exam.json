@@ -1,0 +1,16 @@
+{
+  "title": "Desarrollo de Videojuegos · Examen parcial",
+  "test": [
+    { "q": 1, "text": "¿Qué etapa del pipeline ejecuta un hilo por píxel?", "options": { "a": "Vertex shader", "b": "Rasterizador", "c": "Fragment shader", "d": "Vertex buffer" } },
+    { "q": 2, "text": "¿Qué devuelve move_and_collide()?", "options": { "a": "Un bool", "b": "Un KinematicCollision2D", "c": "Un Vector2", "d": "Nada" } },
+    { "q": 3, "text": "¿Dónde se llama a move_and_slide()?", "options": { "a": "_ready()", "b": "_process()", "c": "_physics_process()", "d": "_input()" } },
+    { "q": 4, "text": "Golpe puntual sobre un RigidBody2D:", "options": { "a": "apply_force()", "b": "apply_impulse()", "c": "apply_torque()", "d": "move_and_slide()" } },
+    { "q": 5, "text": "Juego de la Vida: célula viva con 4+ vecinas...", "options": { "a": "Sobrevive", "b": "Muere", "c": "Se reproduce", "d": "No cambia" } },
+    { "q": 6, "text": "¿Qué función elimina un nodo instanciado?", "options": { "a": "remove()", "b": "free_node()", "c": "queue_free()", "d": "delete()" } }
+  ],
+  "short": [
+    { "q": 7, "text": "Diferencia entre CharacterBody2D y RigidBody2D", "points": 2.0, "key_points": "RigidBody2D: lo mueve el motor de física. CharacterBody2D: lo mueves tú con move_and_slide() o move_and_collide()." },
+    { "q": 8, "text": "¿Para qué sirven los grupos en Godot? Pon un ejemplo", "points": 2.0, "key_points": "Etiquetar nodos para identificarlos sin comprobar su clase. Ej.: grupos Ground, Tank y Enemy (práctica 3)." }
+  ],
+  "key": { "1": "c", "2": "b", "3": "c", "4": "b", "5": "b", "6": "c" }
+}

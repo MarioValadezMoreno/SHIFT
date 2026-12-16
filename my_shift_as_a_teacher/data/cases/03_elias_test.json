@@ -1,0 +1,89 @@
+{
+  "id": "03_elias_test",
+  "student": "elias",
+  "casuisticas": [
+    "COR"
+  ],
+  "expected": "APTO",
+  "offer": "",
+  "documents": {
+    "file": {
+      "name": "Elías Soto Marín",
+      "student_id": "U-20733"
+    },
+    "exam": {
+      "name": "Elías Soto Marín",
+      "student_id": "U-20733",
+      "test": [
+        {
+          "q": 1,
+          "marked": "c",
+          "awarded": 1.0
+        },
+        {
+          "q": 2,
+          "marked": "b",
+          "awarded": 1.0
+        },
+        {
+          "q": 3,
+          "marked": "c",
+          "awarded": 1.0
+        },
+        {
+          "q": 4,
+          "marked": "b",
+          "awarded": 0.0
+        },
+        {
+          "q": 5,
+          "marked": "a",
+          "awarded": 0.0
+        },
+        {
+          "q": 6,
+          "marked": "d",
+          "awarded": 0.0
+        }
+      ],
+      "short": [
+        {
+          "q": 7,
+          "answer": "El Rigid cae solo por la gravedad y el Character no.",
+          "awarded": 0.6,
+          "deserved": 0.6,
+          "ai_generated": false
+        },
+        {
+          "q": 8,
+          "answer": "No me dio tiempo.",
+          "awarded": 0.0,
+          "deserved": 0.0,
+          "ai_generated": false
+        }
+      ],
+      "total_written": 3.6
+    },
+    "tracking": {
+      "practice_grade": 6.0,
+      "attendance": 90.0,
+      "absences": []
+    }
+  },
+  "dialogue": {
+    "enter": [
+      "En la 4 puse la b. Juraría que era la b.",
+      "Pero me la han tachado."
+    ],
+    "ask": [
+      "Mire el solucionario. Es la b, ¿no?"
+    ],
+    "approved": [
+      "Uf. Gracias por mirarlo."
+    ],
+    "failed": [
+      "¿Seguro? Yo diría que la b era correcta..."
+    ]
+  },
+  "effects": {}
+}

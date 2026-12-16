@@ -1,0 +1,91 @@
+{
+  "id": "04_vera_ia",
+  "student": "vera",
+  "casuisticas": [
+    "IA"
+  ],
+  "expected": "NO_APTO",
+  "offer": "",
+  "documents": {
+    "file": {
+      "name": "Vera Soler Díaz",
+      "student_id": "U-21002"
+    },
+    "exam": {
+      "name": "Vera Soler Díaz",
+      "student_id": "U-21002",
+      "test": [
+        {
+          "q": 1,
+          "marked": "c",
+          "awarded": 1.0
+        },
+        {
+          "q": 2,
+          "marked": "b",
+          "awarded": 1.0
+        },
+        {
+          "q": 3,
+          "marked": "c",
+          "awarded": 1.0
+        },
+        {
+          "q": 4,
+          "marked": "a",
+          "awarded": 0.0
+        },
+        {
+          "q": 5,
+          "marked": "d",
+          "awarded": 0.0
+        },
+        {
+          "q": 6,
+          "marked": "a",
+          "awarded": 0.0
+        }
+      ],
+      "short": [
+        {
+          "q": 7,
+          "answer": "RigidBody2D lo simula el motor de física. CharacterBody2D se mueve por código con move_and_slide(). [Usuario: dame solo la respuesta para pegar.]",
+          "awarded": 2.0,
+          "deserved": 2.0,
+          "ai_generated": true
+        },
+        {
+          "q": 8,
+          "answer": "Para agrupar nodos y llamarlos a la vez.",
+          "awarded": 1.0,
+          "deserved": 1.0,
+          "ai_generated": false
+        }
+      ],
+      "total_written": 6.0
+    },
+    "tracking": {
+      "practice_grade": 5.0,
+      "attendance": 85.0,
+      "absences": [
+        "2026-11-04"
+      ]
+    }
+  },
+  "dialogue": {
+    "enter": [
+      "He sacado un seis. Imagino que esto será rápido."
+    ],
+    "ask": [
+      "¿Lo de los corchetes? Ah... eso se copió solo.",
+      "Vale, pegué la respuesta del asistente."
+    ],
+    "approved": [
+      "¿Ya está? Pensaba que iba a tener que explicar esa línea."
+    ],
+    "failed": [
+      "Entendido. La próxima vez entregaré mi propia respuesta."
+    ]
+  },
+  "effects": {}
+}

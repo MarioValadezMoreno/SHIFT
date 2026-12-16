@@ -1,0 +1,17 @@
+{
+  "start": "09:00",
+  "end": "14:00",
+  "duration_sec": 1200,
+  "demo_start_index": 6,
+  "rules": [
+    { "id": "nota_con_practicas", "params": { "min": 5.0, "min_exam": 4.0, "w_exam": 0.7, "w_practice": 0.3 } },
+    { "id": "ia_anula" },
+    { "id": "identidad" },
+    { "id": "asistencia_minima", "params": { "min": 80.0 } }
+  ],
+  "cases": [
+    "01_noa_suma", "02_alex", "03_elias_test", "04_vera_ia", "05_leo_id", "06_mara_limpio",
+    "07_bruno_trato", "08_ines_practicas", "09_dario_asistencia", "10_hugo_delegado", "11_jan_test",
+    "12_sam_noche", "13_teo_justificante", "14_bruno_vuelve", "15_gael_doble", "16_dalia_gemela"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "noa":   { "name": "Noa Roca",     "portrait": 18, "story": false },
+  "alex":  { "name": "Álex Pardo",   "portrait": 4,  "story": true },
+  "elias": { "name": "Elías Soto",   "portrait": 5,  "story": false },
+  "vera":  { "name": "Vera Soler",   "portrait": 1,  "story": false },
+  "leo":   { "name": "Leo Vidal",    "portrait": 2,  "story": false },
+  "mara":  { "name": "Mara Ríos",    "portrait": 9,  "story": false },
+  "bruno": { "name": "Bruno Rey",    "portrait": 8,  "story": true },
+  "ines":  { "name": "Inés Marín",   "portrait": 3,  "story": false },
+  "dario": { "name": "Darío Sierra", "portrait": 16, "story": false },
+  "hugo":  { "name": "Hugo Cano",    "portrait": 6,  "story": true },
+  "jan":   { "name": "Jan Torres",   "portrait": 22, "story": false },
+  "sam":   { "name": "Sam Cruz",     "portrait": 11, "story": false },
+  "teo":   { "name": "Teo Blanco",   "portrait": 14, "story": true },
+  "gael":  { "name": "Gael Ruiz",    "portrait": 20, "story": false },
+  "dalia": { "name": "Dalia León",   "portrait": 10, "story": false }
+}

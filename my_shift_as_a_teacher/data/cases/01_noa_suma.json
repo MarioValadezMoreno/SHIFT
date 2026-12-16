@@ -1,0 +1,91 @@
+{
+  "id": "01_noa_suma",
+  "student": "noa",
+  "casuisticas": [
+    "SUM"
+  ],
+  "expected": "APTO",
+  "offer": "",
+  "documents": {
+    "file": {
+      "name": "Noa Roca Gil",
+      "student_id": "U-20118"
+    },
+    "exam": {
+      "name": "Noa Roca Gil",
+      "student_id": "U-20118",
+      "test": [
+        {
+          "q": 1,
+          "marked": "c",
+          "awarded": 1.0
+        },
+        {
+          "q": 2,
+          "marked": "b",
+          "awarded": 1.0
+        },
+        {
+          "q": 3,
+          "marked": "c",
+          "awarded": 1.0
+        },
+        {
+          "q": 4,
+          "marked": "b",
+          "awarded": 1.0
+        },
+        {
+          "q": 5,
+          "marked": "a",
+          "awarded": 0.0
+        },
+        {
+          "q": 6,
+          "marked": "d",
+          "awarded": 0.0
+        }
+      ],
+      "short": [
+        {
+          "q": 7,
+          "answer": "RigidBody2D lo mueve la física. CharacterBody2D lo mueves tú con move_and_slide().",
+          "awarded": 1.0,
+          "deserved": 1.0,
+          "ai_generated": false
+        },
+        {
+          "q": 8,
+          "answer": "Para tener los nodos ordenados en carpetas.",
+          "awarded": 0.5,
+          "deserved": 0.5,
+          "ai_generated": false
+        }
+      ],
+      "total_written": 3.5
+    },
+    "tracking": {
+      "practice_grade": 6.0,
+      "attendance": 88.0,
+      "absences": [
+        "2026-10-07"
+      ]
+    }
+  },
+  "dialogue": {
+    "enter": [
+      "Buenos días. Creo que me sumaron mal...",
+      "A mí me salen más puntos que ese 3,5."
+    ],
+    "ask": [
+      "Sume las preguntas una a una, por favor. Yo lo hice tres veces."
+    ],
+    "approved": [
+      "¡Lo sabía! Gracias, profe."
+    ],
+    "failed": [
+      "Pues yo sigo sin entender la suma..."
+    ]
+  },
+  "effects": {}
+}

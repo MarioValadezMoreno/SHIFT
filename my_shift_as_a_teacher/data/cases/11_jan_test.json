@@ -1,0 +1,91 @@
+{
+  "id": "11_jan_test",
+  "student": "jan",
+  "casuisticas": [
+    "COR",
+    "PRA"
+  ],
+  "expected": "APTO",
+  "offer": "",
+  "documents": {
+    "file": {
+      "name": "Jan Torres Vila",
+      "student_id": "U-21515"
+    },
+    "exam": {
+      "name": "Jan Torres Vila",
+      "student_id": "U-21515",
+      "test": [
+        {
+          "q": 1,
+          "marked": "c",
+          "awarded": 1.0
+        },
+        {
+          "q": 2,
+          "marked": "b",
+          "awarded": 0.0
+        },
+        {
+          "q": 3,
+          "marked": "a",
+          "awarded": 0.0
+        },
+        {
+          "q": 4,
+          "marked": "a",
+          "awarded": 0.0
+        },
+        {
+          "q": 5,
+          "marked": "b",
+          "awarded": 1.0
+        },
+        {
+          "q": 6,
+          "marked": "a",
+          "awarded": 0.0
+        }
+      ],
+      "short": [
+        {
+          "q": 7,
+          "answer": "RigidBody2D lo mueve la física. CharacterBody2D lo mueves tú con move_and_slide().",
+          "awarded": 1.4,
+          "deserved": 1.4,
+          "ai_generated": false
+        },
+        {
+          "q": 8,
+          "answer": "No me dio tiempo.",
+          "awarded": 0.0,
+          "deserved": 0.0,
+          "ai_generated": false
+        }
+      ],
+      "total_written": 3.4
+    },
+    "tracking": {
+      "practice_grade": 8.3,
+      "attendance": 90.0,
+      "absences": [
+        "2026-11-12"
+      ]
+    }
+  },
+  "dialogue": {
+    "enter": [
+      "La de move_and_collide la tengo bien. Seguro."
+    ],
+    "ask": [
+      "Devuelve un KinematicCollision2D. Lo usé en la práctica 3."
+    ],
+    "approved": [
+      "¡Gracias! Sabía que la 2 estaba bien."
+    ],
+    "failed": [
+      "Pues yo sigo pensando que la 2 era la b."
+    ]
+  },
+  "effects": {}
+}

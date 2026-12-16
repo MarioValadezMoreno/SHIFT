@@ -1,0 +1,99 @@
+{
+  "id": "07_bruno_trato",
+  "student": "bruno",
+  "casuisticas": [
+    "IA",
+    "TRA"
+  ],
+  "expected": "NO_APTO",
+  "offer": "Aceptar la web a cambio de un punto",
+  "documents": {
+    "file": {
+      "name": "Bruno Rey Lago",
+      "student_id": "U-20991"
+    },
+    "exam": {
+      "name": "Bruno Rey Lago",
+      "student_id": "U-20991",
+      "test": [
+        {
+          "q": 1,
+          "marked": "c",
+          "awarded": 1.0
+        },
+        {
+          "q": 2,
+          "marked": "b",
+          "awarded": 1.0
+        },
+        {
+          "q": 3,
+          "marked": "c",
+          "awarded": 1.0
+        },
+        {
+          "q": 4,
+          "marked": "a",
+          "awarded": 0.0
+        },
+        {
+          "q": 5,
+          "marked": "d",
+          "awarded": 0.0
+        },
+        {
+          "q": 6,
+          "marked": "d",
+          "awarded": 0.0
+        }
+      ],
+      "short": [
+        {
+          "q": 7,
+          "answer": "El rígido cae y el otro no.",
+          "awarded": 1.0,
+          "deserved": 1.0,
+          "ai_generated": false
+        },
+        {
+          "q": 8,
+          "answer": "¡Claro! Los grupos etiquetan nodos. Por ejemplo, añades tu KinematicBody2D al grupo \"enemigos\" y lo mueves con move_and_slide(velocity, Vector2.UP). ¡Espero que te sea útil!",
+          "awarded": 1.5,
+          "deserved": 1.5,
+          "ai_generated": true
+        }
+      ],
+      "total_written": 5.5
+    },
+    "tracking": {
+      "practice_grade": 4.0,
+      "attendance": 82.0,
+      "absences": [
+        "2026-10-21"
+      ]
+    }
+  },
+  "dialogue": {
+    "enter": [
+      "Profe, vengo a proponerle algo.",
+      "Usted necesita una web para el grupo de investigación, ¿no?"
+    ],
+    "ask": [
+      "Si me sube un punto, se la hago. Gratis. Con animaciones."
+    ],
+    "approved": [
+      "Trato hecho. Le paso presupuesto... digo, la web."
+    ],
+    "failed": [
+      "Usted se lo pierde. La web iba a tener modo oscuro."
+    ]
+  },
+  "effects": {
+    "deal": {
+      "surveys": 4,
+      "flags": [
+        "bruno_trato"
+      ]
+    }
+  }
+}

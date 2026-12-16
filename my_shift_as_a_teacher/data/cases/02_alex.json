@@ -1,0 +1,104 @@
+{
+  "id": "02_alex",
+  "student": "alex",
+  "casuisticas": [
+    "SUP"
+  ],
+  "expected": "NO_APTO",
+  "offer": "",
+  "documents": {
+    "file": {
+      "name": "Álex Pardo Ruiz",
+      "student_id": "U-20417"
+    },
+    "exam": {
+      "name": "Álex Pardo Ruiz",
+      "student_id": "U-20417",
+      "test": [
+        {
+          "q": 1,
+          "marked": "c",
+          "awarded": 1.0
+        },
+        {
+          "q": 2,
+          "marked": "b",
+          "awarded": 1.0
+        },
+        {
+          "q": 3,
+          "marked": "a",
+          "awarded": 0.0
+        },
+        {
+          "q": 4,
+          "marked": "b",
+          "awarded": 1.0
+        },
+        {
+          "q": 5,
+          "marked": "d",
+          "awarded": 0.0
+        },
+        {
+          "q": 6,
+          "marked": "c",
+          "awarded": 1.0
+        }
+      ],
+      "short": [
+        {
+          "q": 7,
+          "answer": "El RigidBody lo mueve la física y el CharacterBody lo mueves tú.",
+          "awarded": 0.9,
+          "deserved": 0.9,
+          "ai_generated": false
+        },
+        {
+          "q": 8,
+          "answer": "No me dio tiempo.",
+          "awarded": 0.0,
+          "deserved": 0.0,
+          "ai_generated": false
+        }
+      ],
+      "total_written": 4.9
+    },
+    "tracking": {
+      "practice_grade": 5.0,
+      "attendance": 85.0,
+      "absences": [
+        "2026-10-14"
+      ]
+    }
+  },
+  "dialogue": {
+    "enter": [
+      "Profe, son siete centésimas.",
+      "Siete. Centésimas. De nada."
+    ],
+    "ask": [
+      "Si le enseño la práctica de colisiones, ¿me las sube?",
+      "Por favor. Mis padres creen que ya he aprobado."
+    ],
+    "approved": [
+      "¡Gracias! No se arrepentirá."
+    ],
+    "failed": [
+      "Vale... nos vemos en la extraordinaria."
+    ]
+  },
+  "effects": {
+    "approved": {
+      "surveys": 6,
+      "flags": [
+        "alex_regalado"
+      ]
+    },
+    "failed": {
+      "flags": [
+        "alex_suspendido"
+      ]
+    }
+  }
+}

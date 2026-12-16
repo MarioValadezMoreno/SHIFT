@@ -1,0 +1,89 @@
+{
+  "id": "08_ines_practicas",
+  "student": "ines",
+  "casuisticas": [
+    "PRA"
+  ],
+  "expected": "APTO",
+  "offer": "",
+  "documents": {
+    "file": {
+      "name": "Inés Marín Sanz",
+      "student_id": "U-20562"
+    },
+    "exam": {
+      "name": "Inés Marín Sanz",
+      "student_id": "U-20562",
+      "test": [
+        {
+          "q": 1,
+          "marked": "c",
+          "awarded": 1.0
+        },
+        {
+          "q": 2,
+          "marked": "b",
+          "awarded": 1.0
+        },
+        {
+          "q": 3,
+          "marked": "c",
+          "awarded": 1.0
+        },
+        {
+          "q": 4,
+          "marked": "a",
+          "awarded": 0.0
+        },
+        {
+          "q": 5,
+          "marked": "a",
+          "awarded": 0.0
+        },
+        {
+          "q": 6,
+          "marked": "d",
+          "awarded": 0.0
+        }
+      ],
+      "short": [
+        {
+          "q": 7,
+          "answer": "RigidBody: física. CharacterBody: tú, con move_and_slide().",
+          "awarded": 1.2,
+          "deserved": 1.2,
+          "ai_generated": false
+        },
+        {
+          "q": 8,
+          "answer": "Para tener los nodos ordenados en carpetas.",
+          "awarded": 0.5,
+          "deserved": 0.5,
+          "ai_generated": false
+        }
+      ],
+      "total_written": 4.7
+    },
+    "tracking": {
+      "practice_grade": 9.0,
+      "attendance": 96.0,
+      "absences": []
+    }
+  },
+  "dialogue": {
+    "enter": [
+      "Sé que el examen no me salió bien.",
+      "Pero en prácticas tengo un 9."
+    ],
+    "ask": [
+      "¿Las prácticas no cuentan un 30 %?"
+    ],
+    "approved": [
+      "Gracias por dejarme explicarlo."
+    ],
+    "failed": [
+      "Lo entiendo. Repasaré el examen."
+    ]
+  },
+  "effects": {}
+}

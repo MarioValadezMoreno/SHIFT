@@ -1,0 +1,97 @@
+{
+  "id": "12_sam_noche",
+  "student": "sam",
+  "casuisticas": [
+    "IA",
+    "PRA",
+    "PER"
+  ],
+  "expected": "NO_APTO",
+  "offer": "",
+  "documents": {
+    "file": {
+      "name": "Sam Cruz León",
+      "student_id": "U-20828"
+    },
+    "exam": {
+      "name": "Sam Cruz León",
+      "student_id": "U-20828",
+      "test": [
+        {
+          "q": 1,
+          "marked": "c",
+          "awarded": 1.0
+        },
+        {
+          "q": 2,
+          "marked": "b",
+          "awarded": 1.0
+        },
+        {
+          "q": 3,
+          "marked": "c",
+          "awarded": 1.0
+        },
+        {
+          "q": 4,
+          "marked": "a",
+          "awarded": 0.0
+        },
+        {
+          "q": 5,
+          "marked": "a",
+          "awarded": 0.0
+        },
+        {
+          "q": 6,
+          "marked": "d",
+          "awarded": 0.0
+        }
+      ],
+      "short": [
+        {
+          "q": 7,
+          "answer": "Como modelo de lenguaje no puedo ejecutar Godot, pero RigidBody2D usa física y CharacterBody2D se controla por código.",
+          "awarded": 2.0,
+          "deserved": 2.0,
+          "ai_generated": true
+        },
+        {
+          "q": 8,
+          "answer": "No me dio tiempo.",
+          "awarded": 0.0,
+          "deserved": 0.0,
+          "ai_generated": false
+        }
+      ],
+      "total_written": 5.0
+    },
+    "tracking": {
+      "practice_grade": 7.0,
+      "attendance": 84.0,
+      "absences": [
+        "2026-10-30"
+      ]
+    }
+  },
+  "dialogue": {
+    "enter": [
+      "Perdone la cara. Trabajo de noche en un almacén."
+    ],
+    "ask": [
+      "No llegué a estudiar. Usé el asistente en la 7.",
+      "Lo siento. Necesito aprobar para la beca."
+    ],
+    "approved": [
+      "No sabe lo que significa esto. Gracias."
+    ],
+    "failed": [
+      "Lo entiendo. Intentaré cambiar turnos para la extraordinaria."
+    ]
+  },
+  "effects": {
+    "approved": {
+      "surveys": 5
+    }
+  }
+}
