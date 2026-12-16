@@ -1,0 +1,181 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/office/office.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/office/day_manager.gd" id="2"]
+
+[node name="Office" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Hud" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 24.0
+color = Color(0.141, 0.125, 0.118, 1)
+
+[node name="ClockLabel" type="Label" parent="Hud"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 2.0
+offset_right = 60.0
+offset_bottom = 22.0
+text = "09:00"
+
+[node name="CounterLabel" type="Label" parent="Hud"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 64.0
+offset_top = 6.0
+offset_right = 200.0
+offset_bottom = 20.0
+text = "ALUMNO 1/16"
+
+[node name="MetricsLabel" type="Label" parent="Hud"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 300.0
+offset_top = 6.0
+offset_right = 634.0
+offset_bottom = 20.0
+horizontal_alignment = 2
+text = "REPUTACIÓN 60   ENCUESTAS 60   AVISOS 0"
+
+[node name="Booth" type="ColorRect" parent="."]
+layout_mode = 0
+offset_top = 24.0
+offset_right = 160.0
+offset_bottom = 360.0
+color = Color(0.271, 0.294, 0.302, 1)
+
+[node name="Window" type="ColorRect" parent="Booth"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 154.0
+offset_bottom = 132.0
+color = Color(0.165, 0.145, 0.137, 1)
+
+[node name="Portrait" type="TextureRect" parent="Booth/Window"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 146.0
+offset_bottom = 124.0
+expand_mode = 1
+stretch_mode = 6
+
+[node name="NameLabel" type="Label" parent="Booth"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 134.0
+offset_right = 154.0
+offset_bottom = 148.0
+
+[node name="Speech" type="PanelContainer" parent="Booth"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 150.0
+offset_right = 154.0
+offset_bottom = 262.0
+
+[node name="SpeechLabel" type="Label" parent="Booth/Speech"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+vertical_alignment = 0
+
+[node name="AskButton" type="Button" parent="Booth"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 266.0
+offset_right = 154.0
+offset_bottom = 282.0
+text = "PREGUNTAR"
+
+[node name="DealButton" type="Button" parent="Booth"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 286.0
+offset_right = 154.0
+offset_bottom = 302.0
+text = "ACEPTAR TRATO"
+
+[node name="QueueLabel" type="Label" parent="Booth"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 316.0
+offset_right = 154.0
+offset_bottom = 332.0
+text = "EN LA PUERTA: 15"
+
+[node name="Desk" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 160.0
+offset_top = 24.0
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="DeskTop" type="ColorRect" parent="Desk"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 336.0
+mouse_filter = 2
+color = Color(0.306, 0.247, 0.208, 1)
+
+[node name="StampPanel" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 404.0
+offset_top = 334.0
+offset_right = 636.0
+offset_bottom = 356.0
+alignment = 2
+
+[node name="ApproveStamp" type="Button" parent="StampPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 20)
+layout_mode = 2
+text = "APTO [1]"
+
+[node name="FailStamp" type="Button" parent="StampPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 20)
+layout_mode = 2
+text = "NO APTO [2]"
+
+[node name="NextButton" type="Button" parent="StampPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(76, 20)
+layout_mode = 2
+text = "SIGUIENTE"
+
+[node name="DebugLabel" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 164.0
+offset_top = 26.0
+offset_right = 636.0
+offset_bottom = 60.0
+autowrap_mode = 3
+
+[node name="DayTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+
+[node name="DayManager" type="Node" parent="." node_paths=PackedStringArray("day_timer")]
+unique_name_in_owner = true
+script = ExtResource("2")
+day_timer = NodePath("../DayTimer")
