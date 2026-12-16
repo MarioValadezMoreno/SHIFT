@@ -186,7 +186,7 @@ func _stamp_mark(approved: bool) -> void:
 	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	mark.rotation_degrees = -8.0
 	_exam_doc.overlay.add_child(mark)
-	mark.position = Vector2(96, 40)
+	mark.position = Vector2(64, 48)
 	mark.scale = Vector2(1.6, 1.6)
 	create_tween().tween_property(mark, "scale", Vector2.ONE, 0.12).set_trans(Tween.TRANS_BACK)
 
