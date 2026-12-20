@@ -10,5 +10,9 @@
   "unattended_surveys": -5,
   "deal_audit_reputation": -20,
   "game_over_below": 20,
-  "good_ending_min": 50
+  "good_ending_min": 50,
+  "bribe_reputation": -10,
+  "bribe_surveys": 3,
+  "coordinator_backed_reputation": 2,
+  "coordinator_overruled_reputation": -5
 }

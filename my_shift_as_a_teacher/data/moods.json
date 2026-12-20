@@ -1,0 +1,51 @@
+{
+  "mood_lines": {
+    "Calmado": {
+      "tranquilo": ["Vale, así sí.", "Bien. Siga, siga."],
+      "desesperado": ["Uf. Menos mal.", "Vale... respiro."],
+      "agresivo": ["Eso ya me gusta más.", "Por fin algo con sentido."]
+    },
+    "Nervioso": {
+      "tranquilo": ["¿Pasa algo con eso?", "Eh... ¿está todo bien?"],
+      "desesperado": ["No, no, espere, puedo explicarlo.", "Por favor, mírelo otra vez."],
+      "agresivo": ["¿Qué insinúa?", "Mire bien antes de decir nada."]
+    },
+    "Indignado": {
+      "tranquilo": ["Eso no es justo.", "Perdone, pero no estoy de acuerdo."],
+      "desesperado": ["¡No me puede hacer esto!", "¿Me está acusando a mí?"],
+      "agresivo": ["¡Esto es una vergüenza!", "Pienso reclamar. Ya."]
+    },
+    "Euforico": {
+      "tranquilo": ["¡Genial!", "¡Qué bien!"],
+      "desesperado": ["¡Gracias, gracias!", "¡Sí! ¡Sí!"],
+      "agresivo": ["Lo sabía.", "Como tenía que ser."]
+    }
+  },
+  "behavior_lines": {
+    "protestar": {
+      "tranquilo": ["No lo veo justo, pero lo acepto."],
+      "desesperado": ["Por favor... ¿no hay nada que pueda hacer?", "Se lo suplico, revíselo otra vez."],
+      "agresivo": ["Esto no se va a quedar así.", "Quiero que conste mi protesta."]
+    },
+    "sobornar": {
+      "tranquilo": ["¿Y si lo arreglamos de otra forma?"],
+      "desesperado": ["Mire... tengo dos entradas para el concierto del viernes. Son suyas si me pone el APTO.", "Le traigo café toda la semana. Toda. A cambio de ese APTO."],
+      "agresivo": ["Le pago las clases particulares de su hijo. Usted me pone el APTO."]
+    },
+    "soborno_aceptado": {
+      "tranquilo": ["Nadie se enterará."],
+      "desesperado": ["¡Gracias! Nadie se enterará, se lo juro."],
+      "agresivo": ["Sabía que nos entenderíamos."]
+    },
+    "soborno_rechazado": {
+      "tranquilo": ["Entendido. Perdone."],
+      "desesperado": ["Vale... vale. Perdone, no sé qué me ha pasado."],
+      "agresivo": ["Usted sabrá lo que hace."]
+    },
+    "coordinador": {
+      "tranquilo": ["Quiero que lo revise el coordinador."],
+      "desesperado": ["Voy a hablar con el coordinador. Ahora mismo."],
+      "agresivo": ["¡Que venga el coordinador! ¡Ya!"]
+    }
+  }
+}

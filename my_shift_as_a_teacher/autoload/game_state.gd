@@ -10,6 +10,9 @@ var reputation: int = 60
 var surveys: int = 60
 var warnings: int = 0
 var deals: int = 0
+var bribed: Dictionary = {}  # id del alumno -> true si se le aceptó un soborno
+var coordinator_calls: int = 0
+var coordinator_overruled: int = 0
 var flags: Dictionary = {}  # flag -> true
 var results: Array[Dictionary] = []
 var unattended: int = 0
@@ -24,6 +27,9 @@ func new_game(demo: bool = false) -> void:
 	surveys = int(b.get("start_surveys", 60))
 	warnings = 0
 	deals = 0
+	bribed.clear()
+	coordinator_calls = 0
+	coordinator_overruled = 0
 	flags.clear()
 	results.clear()
 	unattended = 0
@@ -74,6 +80,35 @@ func register_verdict(c: Dictionary, player_verdict: String, asked: bool, deal_a
 	Events.verdict_given.emit(c["id"], player_verdict, correct)
 	_emit_metrics()
 	return result.merged({"correct": correct})
+
+
+## El alumno intenta sobornar tras el veredicto (árbol de comportamiento). Aceptar resta
+## reputación al momento aunque suba las encuestas.
+func answer_bribe(c: Dictionary, accepted: bool) -> void:
+	if accepted:
+		var b: Dictionary = ContentDB.balance
+		bribed[c["student"]] = true
+		_add_reputation(int(b.get("bribe_reputation", -10)))
+		_add_surveys(int(b.get("bribe_surveys", 3)))
+		flags["soborno_" + String(c["student"])] = true
+		_emit_metrics()
+	Events.bribe_answered.emit(c["id"], accepted)
+
+
+## El alumno llama al coordinador. Si el sello se ajusta a la normativa, te respalda;
+## si no, consta un aviso más. Devuelve true si te da la razón.
+func coordinator_review(c: Dictionary, player_correct: bool) -> bool:
+	var b: Dictionary = ContentDB.balance
+	coordinator_calls += 1
+	if player_correct:
+		_add_reputation(int(b.get("coordinator_backed_reputation", 2)))
+	else:
+		coordinator_overruled += 1
+		warnings += 1
+		_add_reputation(int(b.get("coordinator_overruled_reputation", -5)))
+	Events.coordinator_called.emit(c["id"], player_correct)
+	_emit_metrics()
+	return player_correct
 
 
 ## Comprueba los dos game over. Devuelve el motivo o "" si se sigue jugando.

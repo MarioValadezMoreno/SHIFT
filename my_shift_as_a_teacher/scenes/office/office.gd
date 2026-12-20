@@ -2,21 +2,19 @@ extends Control
 ## Despacho: aquí se juega la jornada. Coloca los documentos de cada alumno en la mesa,
 ## gestiona el diálogo, los sellos y pasa al siguiente alumno.
 
-const PORTRAITS: Texture2D = preload("res://assets/alumnos.jpg")
-const CROMA: Shader = preload("res://assets/croma.gdshader")
-const ATLAS_COLS: int = 6
-const CELL := Vector2(2752.0 / 6.0, 384.0)
-const ENTER_TIME: float = 0.35
 
 @onready var _clock: Label = %ClockLabel
 @onready var _counter: Label = %CounterLabel
 @onready var _metrics: Label = %MetricsLabel
-@onready var _portrait: TextureRect = %Portrait
+@onready var _student: Student = %Student
 @onready var _name: Label = %NameLabel
 @onready var _speech_panel: PanelContainer = %Speech
 @onready var _speech: Label = %SpeechLabel
 @onready var _ask: Button = %AskButton
 @onready var _deal: Button = %DealButton
+@onready var _bribe_panel: HBoxContainer = %BribePanel
+@onready var _coordinator_note: PanelContainer = %CoordinatorNote
+@onready var _coordinator_label: Label = %CoordinatorLabel
 @onready var _queue: Label = %QueueLabel
 @onready var _desk: Control = %Desk
 @onready var _approve: Button = %ApproveStamp
@@ -33,12 +31,12 @@ var _ask_index: int = 0
 var _asked: bool = false
 var _deal_accepted: bool = false
 var _stamped: bool = false
-var _croma := ShaderMaterial.new()
+var _bribe_pending: bool = false
+var _reaction: Dictionary = {}
 
 
 func _ready() -> void:
 	theme = UiKit.build_theme()
-	_croma.shader = CROMA
 	_style_static_ui()
 	_place_permanent_docs()
 	_ask.pressed.connect(_on_ask)
@@ -46,6 +44,9 @@ func _ready() -> void:
 	_approve.pressed.connect(_stamp.bind(RuleValidator.APTO))
 	_fail.pressed.connect(_stamp.bind(RuleValidator.NO_APTO))
 	_next.pressed.connect(_on_next)
+	%BribeAccept.pressed.connect(_answer_bribe.bind(true))
+	%BribeReject.pressed.connect(_answer_bribe.bind(false))
+	_student.said.connect(_say)
 	_day.case_ready.connect(_on_case_ready)
 	_day.day_over.connect(GameState.end_day)
 	Events.clock_changed.connect(func(m: int) -> void: _clock.text = DayManager.format_clock(m))
@@ -87,7 +88,10 @@ func _on_case_ready(c: Dictionary, index: int, total: int) -> void:
 	_counter.text = "ALUMNO %d/%d" % [index + 1, total]
 	_queue.text = "EN LA PUERTA: %d" % (total - index - 1)
 	_name.text = student.get("name", "?")
-	_set_portrait(int(student.get("portrait", 0)))
+	_bribe_pending = false
+	_reaction = {}
+	_bribe_panel.visible = false
+	_coordinator_note.visible = false
 	_say("\n".join(c["dialogue"].get("enter", [])))
 	_ask.disabled = (c["dialogue"].get("ask", []) as Array).is_empty()
 	_deal.visible = not String(c.get("offer", "")).is_empty()
@@ -97,13 +101,8 @@ func _on_case_ready(c: Dictionary, index: int, total: int) -> void:
 	_fail.disabled = false
 	_next.visible = false
 	_place_case_docs(c, student)
+	_student.enter(c, RuleValidator.evaluate(c, ContentDB.rules(), ContentDB.exam["key"]))
 	_update_debug()
-	# El alumno entra en la ventanilla.
-	_portrait.modulate.a = 0.0
-	_portrait.position.x = -40.0
-	var tw := create_tween().set_parallel()
-	tw.tween_property(_portrait, "modulate:a", 1.0, ENTER_TIME)
-	tw.tween_property(_portrait, "position:x", 2.0, ENTER_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 func _on_ask() -> void:
@@ -114,6 +113,7 @@ func _on_ask() -> void:
 	_ask_index += 1
 	_asked = true
 	_ask.disabled = _ask_index >= lines.size()
+	Events.student_asked.emit()
 
 
 func _on_deal() -> void:
@@ -121,6 +121,7 @@ func _on_deal() -> void:
 	_deal.disabled = true
 	_deal.text = "TRATO ACEPTADO"
 	_say("Trato hecho, profe. Usted no ha visto nada.")
+	Events.deal_accepted.emit(_case["id"])
 
 
 func _stamp(verdict: String) -> void:
@@ -131,21 +132,54 @@ func _stamp(verdict: String) -> void:
 	_fail.disabled = true
 	_ask.disabled = true
 	_deal.disabled = true
-	GameState.register_verdict(_case, verdict, _asked, _deal_accepted)
+	# El veredicto llega a la máquina de estados por Events.verdict_given: el ánimo cambia
+	# antes de que el árbol de comportamiento decida la reacción.
+	var result: Dictionary = GameState.register_verdict(_case, verdict, _asked, _deal_accepted)
 	var approved: bool = verdict == RuleValidator.APTO
-	var lines: Array = _case["dialogue"].get("approved" if approved else "failed", [])
-	_say("\n".join(lines))
+	var lines: Array = _case["dialogue"].get("approved" if approved else "failed", []).duplicate()
 	_stamp_mark(approved)
+	_reaction = _student.react(approved, result["correct"], _deal_accepted)
+	match _reaction["action"]:
+		StudentBrain.PROTESTAR:
+			lines.append(_student.behavior_line("protestar"))
+		StudentBrain.SOBORNAR:
+			lines.append(_student.behavior_line("sobornar"))
+			_bribe_pending = true
+			_deal.visible = false
+			_bribe_panel.visible = true
+		StudentBrain.COORDINADOR:
+			lines.append(_student.behavior_line("coordinador"))
+			_show_coordinator(GameState.coordinator_review(_case, result["correct"]))
+	_say("\n".join(lines))
+	_update_debug()
 	_next.visible = true
+
+
+func _answer_bribe(accepted: bool) -> void:
+	if not _bribe_pending:
+		return
+	_bribe_pending = false
+	_bribe_panel.visible = false
+	GameState.answer_bribe(_case, accepted)
+	_say(_student.behavior_line("soborno_aceptado" if accepted else "soborno_rechazado"))
+
+
+func _show_coordinator(backed: bool) -> void:
+	_coordinator_label.text = "AVISO DEL COORDINADOR\n" + (
+		"Revisado. El dictamen se ajusta a la normativa. Gracias por su rigor." if backed
+		else "Revisado. El dictamen NO se ajusta a la normativa. Consta un aviso en su expediente.")
+	_coordinator_label.add_theme_color_override(&"font_color", UiKit.GREEN_DARK if backed else UiKit.RED_DARK)
+	_coordinator_note.visible = true
 
 
 func _on_next() -> void:
 	if not _stamped:
 		return
+	if _bribe_pending:
+		_answer_bribe(false)  # irse sin contestar es rechazarlo
 	_next.visible = false
-	var tw := create_tween()
-	tw.tween_property(_portrait, "modulate:a", 0.0, ENTER_TIME)
-	await tw.finished
+	_coordinator_note.visible = false
+	await _student.leave().finished
 	_day.next_case()
 
 
@@ -163,7 +197,7 @@ func _place_case_docs(c: Dictionary, student: Dictionary) -> void:
 		doc.queue_free()
 	_case_docs.clear()
 	var docs: Dictionary = c["documents"]
-	var photo := _portrait_texture(int(student.get("portrait", 0)))
+	var photo := Student.portrait_texture(int(student.get("portrait", 0)))
 	_case_docs.append(_add_doc(FileDoc.new(docs["file"], photo), Vector2(166, 4)))
 	_case_docs.append(_add_doc(TrackingDoc.new(docs["tracking"]), Vector2(166, 86)))
 	if docs.has("excuse"):
@@ -206,32 +240,20 @@ func _say(text: String) -> void:
 	create_tween().tween_property(_speech, "visible_ratio", 1.0, 0.02 * text.length())
 
 
-func _set_portrait(index: int) -> void:
-	_portrait.texture = _portrait_texture(index)
-	# La mitad superior del atlas tiene fondo verde: se recorta con el shader de croma.
-	_portrait.material = _croma if index < 12 else null
-
-
-func _portrait_texture(index: int) -> AtlasTexture:
-	var t := AtlasTexture.new()
-	t.atlas = PORTRAITS
-	t.region = Rect2(Vector2(index % ATLAS_COLS, floori(index / float(ATLAS_COLS))) * CELL, CELL)
-	t.filter_clip = true
-	return t
-
-
 func _on_metrics(reputation: int, surveys: int, warnings: int) -> void:
 	_metrics.text = "REPUTACIÓN %d   ENCUESTAS %d   AVISOS %d" % [reputation, surveys, warnings]
 
 
 func _update_debug() -> void:
 	var r: Dictionary = RuleValidator.evaluate(_case, ContentDB.rules(), ContentDB.exam["key"])
-	_debug.text = "[F1] %s · esperado %s · %s · %s" % [
-		_case["id"], r["verdict"], ", ".join(_case["casuisticas"]), " · ".join(r["reasons"])]
+	_debug.text = "[F1] %s · esperado %s · %s · %s\nIA: %s · ánimo %s · nota PCG %s%s" % [
+		_case["id"], r["verdict"], ", ".join(_case["casuisticas"]), " · ".join(r["reasons"]),
+		_student.personality, _student.mood(), UiKit.num(r["exam_grade"], 2),
+		"" if _reaction.is_empty() else " · árbol: " + " > ".join(_reaction["trace"])]
 
 
 func _style_static_ui() -> void:
-	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_coordinator_note.add_theme_stylebox_override(&"panel", UiKit.box(UiKit.PAPER, UiKit.AMBER, 2, 4))
 	_clock.add_theme_font_override(&"font", UiKit.font(&"type"))
 	_clock.add_theme_font_size_override(&"font_size", 16)
 	_clock.add_theme_color_override(&"font_color", UiKit.AMBER)

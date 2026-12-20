@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/office/office.gd" id="1"]
 [ext_resource type="Script" path="res://scenes/office/day_manager.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/student/student.tscn" id="3"]
 
 [node name="Office" type="Control"]
 layout_mode = 3
@@ -61,15 +62,13 @@ offset_right = 154.0
 offset_bottom = 132.0
 color = Color(0.165, 0.145, 0.137, 1)
 
-[node name="Portrait" type="TextureRect" parent="Booth/Window"]
+[node name="Student" parent="Booth/Window" instance=ExtResource("3")]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 2.0
 offset_top = 2.0
 offset_right = 146.0
 offset_bottom = 124.0
-expand_mode = 1
-stretch_mode = 6
 
 [node name="NameLabel" type="Label" parent="Booth"]
 unique_name_in_owner = true
@@ -110,6 +109,27 @@ offset_top = 286.0
 offset_right = 154.0
 offset_bottom = 302.0
 text = "ACEPTAR TRATO"
+
+[node name="BribePanel" type="HBoxContainer" parent="Booth"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 6.0
+offset_top = 286.0
+offset_right = 154.0
+offset_bottom = 302.0
+
+[node name="BribeAccept" type="Button" parent="Booth/BribePanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "ACEPTAR"
+
+[node name="BribeReject" type="Button" parent="Booth/BribePanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "RECHAZAR"
 
 [node name="QueueLabel" type="Label" parent="Booth"]
 unique_name_in_owner = true
@@ -161,6 +181,21 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(76, 20)
 layout_mode = 2
 text = "SIGUIENTE"
+
+[node name="CoordinatorNote" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 404.0
+offset_top = 284.0
+offset_right = 636.0
+offset_bottom = 330.0
+mouse_filter = 2
+
+[node name="CoordinatorLabel" type="Label" parent="CoordinatorNote"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
 
 [node name="DebugLabel" type="Label" parent="."]
 unique_name_in_owner = true
