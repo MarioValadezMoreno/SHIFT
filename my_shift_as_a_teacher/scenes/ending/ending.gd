@@ -20,7 +20,8 @@ func _ready() -> void:
 		GameState.hits(), total, _reason_text(),
 		GameState.reputation, GameState.surveys, GameState.warnings,
 		"\nAlumnos sin atender: %d" % GameState.unattended if GameState.unattended > 0 else ""]
-	%Epilogue.text = "\n".join(GameState.epilogue())
+	var report: String = "Informe del coordinador: " + DayEvaluation.evaluate(DayEvaluation.stats_from_game())
+	%Epilogue.text = "\n".join([report] + Array(GameState.epilogue()))
 	%Epilogue.add_theme_color_override(&"font_color", UiKit.TEXT_DIM)
 	%EndingText.add_theme_color_override(&"font_color", UiKit.TEXT)
 	_fill_results()

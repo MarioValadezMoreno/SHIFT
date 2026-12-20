@@ -4,6 +4,7 @@ extends Node
 ##   la nota cambia entre sales y el ruido no toca la zona de datos.
 ## - StudentStateMachine: transiciones del ánimo con las señales de Events.
 ## - StudentBrain: acción elegida por el árbol de comportamiento.
+## - DayEvaluation: hoja del árbol de decisión de fin de jornada.
 ## Ejecutar: godot --headless --path . res://tests/test_ai.tscn
 
 const STUDENT_SCENE: PackedScene = preload("res://scenes/student/student.tscn")
@@ -16,6 +17,7 @@ func _ready() -> void:
 	_test_generator()
 	await _test_fsm()
 	_test_brain()
+	_test_day_evaluation()
 	print("\n%d/%d comprobaciones correctas" % [_checks - _failures, _checks])
 	get_tree().quit(1 if _failures > 0 else 0)
 
@@ -101,6 +103,14 @@ func _test_brain() -> void:
 	_check(_act(base, {"personality": "agresivo", "mood": MoodState.INDIGNADO}) == StudentBrain.COORDINADOR, "agresivo indignado -> coordinador")
 	_check(_act(base, {"personality": "desesperado", "correct": false}) == StudentBrain.COORDINADOR, "suspenso injusto -> coordinador")
 	_check(_act(base, {"correct": false}) == StudentBrain.ACEPTAR, "tranquilo no reclama")
+
+
+func _test_day_evaluation() -> void:
+	var base := {"hits": 16, "total": 16, "bribes": 0, "overruled": 0, "unattended": 0}
+	_check(DayEvaluation.evaluate(base).begins_with("Revisión ejemplar"), "evaluación: 16/16 limpio")
+	_check(DayEvaluation.evaluate(base.merged({"bribes": 1}, true)).begins_with("Buen ojo"), "evaluación: soborno con aciertos")
+	_check(DayEvaluation.evaluate(base.merged({"hits": 10, "unattended": 3}, true)).begins_with("Lento"), "evaluación: sin atender")
+	_check(DayEvaluation.evaluate(base.merged({"hits": 5}, true)).begins_with("Necesita"), "evaluación: pocos aciertos")
 
 
 func _act(base: Dictionary, over: Dictionary) -> String:
