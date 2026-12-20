@@ -74,7 +74,7 @@
   },
   "dialogue": {
     "enter": [
-      "He sacado un seis. Imagino que esto será rápido."
+      "He sacado un {nota_escrita}. Imagino que esto será rápido."
     ],
     "ask": [
       "¿Lo de los corchetes? Ah... eso se copió solo.",

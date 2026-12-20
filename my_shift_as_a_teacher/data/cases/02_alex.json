@@ -4,6 +4,7 @@
   "casuisticas": [
     "SUP"
   ],
+  "pcg": false,
   "expected": "NO_APTO",
   "offer": "",
   "documents": {

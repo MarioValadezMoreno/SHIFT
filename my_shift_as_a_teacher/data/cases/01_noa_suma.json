@@ -75,7 +75,7 @@
   "dialogue": {
     "enter": [
       "Buenos días. Creo que me sumaron mal...",
-      "A mí me salen más puntos que ese 3,5."
+      "A mí me salen más puntos que ese {nota_escrita}."
     ],
     "ask": [
       "Sume las preguntas una a una, por favor. Yo lo hice tres veces."

@@ -10,6 +10,7 @@ var _overrides: Dictionary = {}  # q -> puntos que pone el profesor
 var _struck: Dictionary = {}  # q -> true si se anula por IA
 var _value_labels: Dictionary = {}  # q -> Label con la corrección del profesor
 var _answer_labels: Dictionary = {}  # q -> Label de la respuesta corta
+var _test_rows: Array[Control] = []
 
 
 func _init(exam: Dictionary) -> void:
@@ -33,6 +34,11 @@ func _init(exam: Dictionary) -> void:
 	total.add_child(UiKit.label(UiKit.num(exam["total_written"]), &"type", 16, UiKit.RED))
 	body.add_child(total)
 	add_line("Clic en una pregunta: recorregir o anular por IA", UiKit.INK_SOFT, &"body", 8)
+	var noise := ExamNoise.new()
+	noise.name = "Noise"
+	overlay.add_child(noise)
+	noise.set_anchors_preset(Control.PRESET_FULL_RECT)
+	noise.setup(exam.get("noise", []), _test_rows, body)
 
 
 ## Puntos del examen con las correcciones del profesor.
@@ -68,6 +74,7 @@ func _add_test_row(q: Dictionary) -> void:
 	_value_labels[n] = mine
 	row.gui_input.connect(_on_test_click.bind(n, q))
 	body.add_child(row)
+	_test_rows.append(row)
 
 
 func _add_short_row(q: Dictionary) -> void:
@@ -97,10 +104,12 @@ func _on_test_click(event: InputEvent, n: int, q: Dictionary) -> void:
 	if _overrides.has(n):
 		_overrides.erase(n)
 		(_value_labels[n] as Label).text = ""
+		Events.exam_corrected.emit(n, float(q["awarded"]) > 0.0)
 	else:
 		var fixed: float = 1.0 - float(q["awarded"])
 		_overrides[n] = fixed
 		(_value_labels[n] as Label).text = " >%d" % int(fixed)
+		Events.exam_corrected.emit(n, fixed > float(q["awarded"]))
 	accept_event()
 	changed.emit()
 
@@ -117,8 +126,16 @@ func _on_short_click(event: InputEvent, n: int) -> void:
 		_struck[n] = true
 		answer.add_theme_color_override(&"font_color", UiKit.PAPER_LINE)
 		answer.text = "[ANULADA IA] " + answer.text
+		Events.ai_flagged.emit(n, _is_ai(n))
 	accept_event()
 	changed.emit()
+
+
+func _is_ai(n: int) -> bool:
+	for q: Dictionary in _exam["short"]:
+		if int(q["q"]) == n:
+			return q.get("ai_generated", false)
+	return false
 
 
 func _is_click(event: InputEvent) -> bool:

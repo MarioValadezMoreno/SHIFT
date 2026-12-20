@@ -6,6 +6,7 @@
     "COR",
     "PRA"
   ],
+  "pcg": false,
   "expected": "APTO",
   "offer": "",
   "documents": {

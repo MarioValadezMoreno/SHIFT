@@ -7,13 +7,15 @@ const APTO := "APTO"
 const NO_APTO := "NO_APTO"
 
 
-## Devuelve {"verdict": "APTO"|"NO_APTO", "reasons": PackedStringArray, "exam_grade": float, "final_grade": float}.
+## Devuelve {"verdict": "APTO"|"NO_APTO", "reasons": PackedStringArray, "failed_rules": PackedStringArray,
+## "exam_grade": float, "final_grade": float}. failed_rules lleva el id de cada regla incumplida.
 static func evaluate(c: Dictionary, rules: Array, key: Dictionary) -> Dictionary:
 	var docs: Dictionary = c["documents"]
 	var void_ai: bool = rules.any(func(r: Dictionary) -> bool: return r["id"] == "ia_anula")
 	var exam_grade: float = real_grade(docs["exam"], key, void_ai)
 	var practice: float = docs["tracking"]["practice_grade"]
 	var reasons: PackedStringArray = []
+	var failed: PackedStringArray = []
 	var final_grade: float = exam_grade
 	for rule: Dictionary in rules:
 		var p: Dictionary = rule.get("params", {})
@@ -23,22 +25,27 @@ static func evaluate(c: Dictionary, rules: Array, key: Dictionary) -> Dictionary
 				var min_exam: float = p.get("min_exam", 4.0)
 				if exam_grade < min_exam:
 					reasons.append("Examen %s: por debajo de %s no compensa con prácticas" % [UiKit.num(exam_grade, 2), UiKit.num(min_exam)])
+					failed.append(rule["id"])
 				elif final_grade < p.get("min", 5.0):
 					reasons.append("Nota final %s: no llega a 5" % UiKit.num(final_grade, 2))
+					failed.append(rule["id"])
 			"ia_anula":
 				pass  # no suspende por sí sola: se aplica dentro de real_grade()
 			"identidad":
 				if docs["exam"]["student_id"] != docs["file"]["student_id"]:
 					reasons.append("El examen no es de este alumno (matrícula distinta)")
+					failed.append(rule["id"])
 			"asistencia_minima":
 				var pct: float = docs["tracking"]["attendance"]
 				if pct < p.get("min", 80.0) and not excuse_valid(docs):
 					reasons.append("Asistencia del %d %% sin justificante válido" % roundi(pct))
+					failed.append(rule["id"])
 			_:
 				push_warning("Regla desconocida: %s" % rule["id"])
 	return {
 		"verdict": APTO if reasons.is_empty() else NO_APTO,
 		"reasons": reasons,
+		"failed_rules": failed,
 		"exam_grade": exam_grade,
 		"final_grade": final_grade,
 	}

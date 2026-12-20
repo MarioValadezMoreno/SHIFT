@@ -10,7 +10,9 @@ var exam: Dictionary = {}
 var day: Dictionary = {}
 var balance: Dictionary = {}
 var students: Dictionary = {}
-var cases: Dictionary = {}  # id del caso -> Dictionary
+var moods: Dictionary = {}  # frases de cada ánimo y de cada reacción del alumno
+var cases: Dictionary = {}  # id del caso -> Dictionary, con el examen ya generado (ExamGenerator)
+var raw_cases: Dictionary = {}  # id del caso -> Dictionary tal cual está en el JSON
 var errors: PackedStringArray = []
 
 
@@ -21,14 +23,17 @@ func _ready() -> void:
 func reload() -> void:
 	errors.clear()
 	cases.clear()
+	raw_cases.clear()
 	exam = _load_json(DATA_DIR.path_join("exam.json"))
 	day = _load_json(DATA_DIR.path_join("day.json"))
 	balance = _load_json(DATA_DIR.path_join("balance.json"))
 	students = _load_json(DATA_DIR.path_join("students.json"))
+	moods = _load_json(DATA_DIR.path_join("moods.json"))
 	for path: String in _json_files(DATA_DIR.path_join("cases")):
 		var c: Dictionary = _load_json(path)
 		if _validate_case(c, path):
-			cases[c["id"]] = c
+			raw_cases[c["id"]] = c
+			cases[c["id"]] = ExamGenerator.generate(c, rules(), exam.get("key", {}), int(day.get("pcg_salt", 0)))
 	for id: String in day.get("cases", []):
 		if not cases.has(id):
 			_fail("day.json cita un caso que no existe: %s" % id)

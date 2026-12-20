@@ -3,6 +3,14 @@
   "end": "14:00",
   "duration_sec": 1200,
   "demo_start_index": 6,
+  "pcg_salt": 0,
+  "nervous_casuisticas": ["SUP", "TRA", "PER"],
+  "personalities": {
+    "noa": "tranquilo", "alex": "desesperado", "elias": "tranquilo", "vera": "agresivo",
+    "leo": "tranquilo", "mara": "tranquilo", "bruno": "desesperado", "ines": "tranquilo",
+    "dario": "desesperado", "hugo": "agresivo", "jan": "agresivo", "sam": "tranquilo",
+    "teo": "tranquilo", "gael": "tranquilo", "dalia": "agresivo"
+  },
   "rules": [
     { "id": "nota_con_practicas", "params": { "min": 5.0, "min_exam": 4.0, "w_exam": 0.7, "w_practice": 0.3 } },
     { "id": "ia_anula" },
