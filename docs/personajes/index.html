@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alumnos del turno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#efe3ca,#12191f);--ink:light-dark(#282a2b,#f0eee3);--soft:light-dark(#5d574f,#aebdc1);
+--card:light-dark(#f8f1e1,#1c262d);--line:light-dark(#d4c4a4,#33424b);--back:#3b3a35;
+--pass:light-dark(#2f7d5d,#87c8ab);--fail:light-dark(#b0533c,#eb9d8b);--gold:light-dark(#8a5a12,#e7bd77);--tint:light-dark(#efe0bd,#2a2a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
+h3{font-size:22px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:#12191f;color:#f0eee3;padding-bottom:0}
+header p{color:#aebdc1;max-width:62ch;margin:12px 0 0}
+.faces{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:28px}
+.faces a{display:block;background:var(--back);border-radius:6px 6px 0 0;overflow:hidden;aspect-ratio:1}
+.faces img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.faces a:focus-visible{outline:3px solid #e7bd77}
+@media(max-width:700px){.faces{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.bar{display:flex;height:44px;border-radius:6px;overflow:hidden;margin:28px 0 8px}
+.bar div{display:flex;align-items:center;padding:0 12px;color:#12191f;font-weight:600;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--soft);font-size:15px}
+.legend b{color:var(--ink)}
+nav.scroll{display:flex;gap:8px;margin-top:24px;padding-bottom:4px}
+nav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center}
+nav a:focus-visible,nav a:hover{border-color:var(--gold)}
+.scroll{overflow-x:auto}
+section{scroll-margin-top:16px}
+.lead{color:var(--soft);margin:0 0 22px;max-width:70ch}
+.sub{margin:30px 0 14px;font-size:18px;font-family:"Source Serif 4",Georgia,serif;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+article figure{margin:0;background:var(--back);aspect-ratio:274/200;overflow:hidden}
+article figure img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.grade{font-family:"Source Serif 4",Georgia,serif;font-size:26px;color:var(--fail)}
+.grade.ok{color:var(--pass)}
+.chip{align-self:flex-start;font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;border:1px solid currentColor}
+.chip.pass{color:var(--pass)}.chip.fail{color:var(--fail)}
+.topic{font-size:14px;color:var(--soft);margin:0}
+.who{margin:0}
+.how{margin:0;font-size:15px;border-top:1px solid var(--line);padding-top:8px}
+.key{margin:0;font-size:14px;color:var(--gold);font-weight:600}
+.trap{margin:0;font-size:14px;background:var(--tint);border-radius:6px;padding:6px 9px}
+.trap b{color:var(--gold)}
+.notes{background:#12191f;color:#f0eee3}
+.notes ol{margin:18px 0 0;padding-left:22px;display:grid;gap:14px;max-width:80ch}
+.notes li::marker{color:#e7bd77;font-weight:600}
+.notes small{display:block;margin-top:26px;color:#aebdc1;font-size:13px}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>Los 24 alumnos del turno</h1>
+  <p>Quién es cada uno, qué veredicto merece y dónde está la prueba. La clave es el camino de preguntas que revela la verdad en la conversación. Siete son Erasmus y hablan con alguna palabra de su idioma.</p>
+  <div class="faces" id="faces"></div>
+ </div>
+</header>
+<div class="band">
+ <div class="wrap">
+  <div class="bar" id="bar"></div>
+  <div class="legend" id="legend"></div>
+  <nav class="scroll" id="nav"></nav>
+ </div>
+</div>
+<main id="main"></main>
+<section class="band notes" id="revisar">
+ <div class="wrap">
+  <h2>Cosas que quizá queráis revisar</h2>
+  <ol>
+   <li><strong>El reparto se inclina hacia el suspenso.</strong> Aprueban 10 de 24; 7 suspenden por autoría. Si aprobar debe ser lo normal, algún caso de autoría podría volver a aprobado.</li>
+   <li><strong>La actitud delata los casos de DNI.</strong> Dos de tres (Jonas y Ari) tienen prisa por irse. Un jugador atento puede asociar "tiene prisa" con "mira el DNI".</li>
+   <li><strong>Nota muy alta = sospecha.</strong> Los cuatro casos con rastro de IA tienen entre 8,5 y 9,3. Algún aprobado limpio de 9 o más podría parecer sospechoso sin serlo.</li>
+   <li><strong>La clave siempre está en el segundo nivel.</strong> En los 8 casos que tienen clave hay que acertar las dos preguntas; nunca basta con la primera.</li>
+  </ol>
+  <small>Datos tomados de my_shift_as_a_teacher/expedientes.gd. Retratos recortados de assets/alumnos.jpg.</small>
+ </div>
+</section>
+<script>
+{
+const G = {
+ pass: {t: "Aprueban", c: "#87c8ab"},
+ nota: {t: "Suspenso por nota", c: "#e7bd77"},
+ aut: {t: "Suspenso por autoría", c: "#eb9d8b"},
+ dni: {t: "Suspenso por DNI", c: "#b4ceca"}
+};
+const A = [
+ {g:"pass",s:"Aprobado normal: nota de 5 o más y defienden bien en todas las ramas",r:9,n:"Mara Ríos",nota:9.4,tema:"move_and_slide()",who:"Metódica; trae su borrador para enseñar cómo llegó a la respuesta.",how:"Ninguna respuesta es incorrecta."},
+ {g:"pass",r:7,n:"Kenji Mori",nota:8.1,tema:"Parallax",who:"Organizado; trae sus casos de prueba.",how:"Ninguna respuesta es incorrecta."},
+ {g:"pass",r:12,n:"Iris Núñez",nota:7.8,tema:"Rasterizador",who:"Peculiar; depura explicándole el código a un patito de goma.",how:"Ninguna respuesta es incorrecta."},
+ {g:"pass",r:15,n:"Violeta Serra",nota:8.6,tema:"Máquinas de estados",who:"Entusiasta de la tecnología: trae un visor y lo documenta todo.",how:"Ninguna respuesta es incorrecta."},
+ {g:"pass",r:16,n:"Darío Sierra",nota:5.0,tema:"delta",who:"Agotado; apenas ha dormido y pide leer antes de explicar.",how:"Ninguna respuesta es incorrecta.",trap:"79 % de asistencia, pero el 80 % solo se exige en la revisión oral."},
+ {g:"pass",r:18,n:"Noa Roca",nota:6.9,tema:"Vectores",who:"Reflexivo; pide un segundo para pensar.",how:"Ninguna respuesta es incorrecta."},
+ {g:"pass",r:21,n:"Clara Méndez",nota:9.8,tema:"Ciclos de animación",who:"Perfeccionista; trae demasiadas hojas.",how:"Ninguna respuesta es incorrecta."},
+ {g:"pass",s:"Revisión oral (4,5–4,9): aprueban solo si se encuentra su aclaración",r:3,n:"Amélie Laurent",nota:4.7,tema:"Jump buffer",who:"Erasmus de Francia. Honesta, quiere explicar su error: \"Bonjour… s'il vous plaît?\". Si suspende: \"Oh là là…\".",how:"Aclara que la pulsación guardada debe caducar con un temporizador corto.",key:"About the buffer › About the timing"},
+ {g:"pass",r:13,n:"Mateo Gil",nota:4.6,tema:"Coyote time",who:"Constante, 100 % de asistencia; trae una demo.",how:"Aclara que hay que guardar el tiempo desde el último contacto con el suelo.",key:"About the ledge › About the timer"},
+ {g:"pass",r:20,n:"Thiago Oliveira",nota:4.9,tema:"Y-sort",who:"Erasmus de Brasil. Calculador, justo en los mínimos (media 8,0 y 80 %): \"Opa, professor!\". El carnaval casi le cuesta la asistencia.",how:"Aclara que el origen va en la base del tronco y en los pies.",key:"About Y-sort › About the origin"},
+ {g:"nota",r:4,n:"Lukas Becker",nota:4.8,tema:"Colisión de Sprite2D",who:"Erasmus de Alemania, quemado por el sol. Regatea décimas: \"Prof, bitte!\". Faltó a clase por ir a la playa. Si le suspendes: \"Digga, du Hurensohn!\".",how:"No llega a los mínimos: media 5,5 y 75 % de asistencia."},
+ {g:"nota",r:14,n:"Teo Blanco",nota:4.7,tema:"_process vs _physics_process",who:"Autodidacta; trabaja a media jornada.",how:"Media 8,8, pero 74 % de asistencia.",trap:"Prácticas excelentes y explica bien el arreglo; aun así no llega al 80 %."},
+ {g:"nota",r:6,n:"Chad Miller",nota:3.9,tema:"HUD y cámara",who:"Erasmus de Estados Unidos. Entusiasta y demasiado confiado: \"Dude! Like, totally\". Cree que un 3,9 es casi un sobresaliente, como en su nota media de allí.",how:"Por debajo de 4,5: no hay revisión oral."},
+ {g:"nota",r:22,n:"Jan Torres",nota:4.4,tema:"GPU",who:"Sincero; se quedó sin tiempo y dejó dos ejercicios en blanco.",how:"Por debajo de 4,5: no hay revisión oral."},
+ {g:"aut",s:"Solo se descubre hablando: los papeles están limpios",r:0,n:"Nico Vega",nota:6.8,tema:"Señales",who:"Nervioso y tímido; se apoya en su dibujo.",how:"Dice que el marcador comprueba la señal en cada frame.",key:"About the coin › About the score"},
+ {g:"aut",r:5,n:"Elías Soto",nota:6.3,tema:"Instanciar escenas",who:"Presume de una segunda solución al margen.",how:"Dice que instantiate() ya añade la copia al nivel.",key:"About instancing › About the tree"},
+ {g:"aut",r:23,n:"Nerea Vidal",nota:7.6,tema:"Autoload",who:"Segura de sí misma; trae la demo funcionando.",how:"Dice que los Autoload se guardan solos en disco.",key:"About Autoloads › About saving"},
+ {g:"aut",s:"Rastro de IA en los papeles",r:1,n:"Vera Soler",nota:9.2,tema:"Capas y máscaras de colisión",who:"Chulesca: \"esto será rápido\".",how:"Dejó pegada la instrucción al asistente en su respuesta. Hablando se defiende bien: el rastro basta."},
+ {g:"aut",r:11,n:"Sam Cruz",nota:8.5,tema:"Uniforms en shaders",who:"Sin dormir y con prisa.",how:"Adjuntó el historial del chat. Hablando se defiende bien: el rastro basta."},
+ {g:"aut",r:8,n:"Bruno Rey",nota:9.0,tema:"Object pool",who:"Educado; se ofrece a repetir el ejercicio.",how:"Pegó \"Here's the answer ready to submit\". Además dice que una bala reutilizada no necesita reiniciarse.",key:"About the pool › About reusing"},
+ {g:"aut",r:17,n:"Yuki Tanaka",nota:9.3,tema:"Coordenadas UV",who:"Erasmus de Japón. Casi un diez y muy educada: \"Sumimasen\". Si suspende: \"Hai, wakarimashita\".",how:"El historial guarda el mensaje idéntico. Además sitúa U 0,5 V 0 en el centro de la imagen.",key:"About UVs › About a sample"},
+ {g:"dni",r:2,n:"Jonas Schmidt",nota:7.4,tema:"TileSet y TileMapLayer",who:"Erasmus de Alemania. Puntual y con prisa: \"In Germany we would be finished already\". Si suspende: \"Ach, Scheiße\".",how:"Libreta 51824076-Q, presenta 51824067-F."},
+ {g:"dni",r:10,n:"Sigrid Haugen",nota:6.4,tema:"Sonido 2D",who:"Erasmus de Noruega. Desordenada, lleva dos copias del DNI: \"Hei! Vær så god\". Si suspende: \"Uff da\".",how:"Libreta 91024005-X, presenta 91024018-T."},
+ {g:"dni",r:19,n:"Ari Lozano",nota:7.1,tema:"Fuerza e impulso",who:"Deportista; tiene entrenamiento después.",how:"Libreta 91024013-H, presenta 91024019-R."}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const img = a => `retratos/r${String(a.r).padStart(2, "0")}.png`;
+const id = a => a.n.normalize("NFD").replace(/[^\w ]/g, "").toLowerCase().replace(/ /g, "-");
+const dec = x => x.toFixed(1).replace(".", ",");
+
+document.getElementById("faces").innerHTML = [...A].sort((x, y) => x.r - y.r)
+ .map(a => `<a href="#${id(a)}" title="${esc(a.n)}"><img src="${img(a)}" alt="${esc(a.n)}"></a>`).join("");
+
+const keys = Object.keys(G);
+const count = k => A.filter(a => a.g === k).length;
+document.getElementById("bar").innerHTML = keys
+ .map(k => `<div style="width:${count(k) / A.length * 100}%;background:${G[k].c}">${count(k)}</div>`).join("");
+document.getElementById("legend").innerHTML = keys
+ .map(k => `<span><b>${count(k)}</b> ${G[k].t.toLowerCase()}</span>`).join("");
+document.getElementById("nav").innerHTML = keys
+ .map(k => `<a href="#${k}">${G[k].t}</a>`).join("") + `<a href="#revisar">Para revisar</a>`;
+
+const card = a => {
+ const ok = a.g === "pass";
+ return `<article id="${id(a)}">
+  <figure><img src="${img(a)}" alt="Retrato de ${esc(a.n)}" loading="lazy"></figure>
+  <div class="body">
+   <div class="top"><h3>${esc(a.n)}</h3><span class="grade${a.nota >= 5 ? " ok" : ""}">${dec(a.nota)}</span></div>
+   <span class="chip ${ok ? "pass" : "fail"}">${ok ? "Aprueba" : G[a.g].t}</span>
+   <p class="topic">Examen: ${esc(a.tema)}</p>
+   <p class="who">${esc(a.who)}</p>
+   <p class="how">${esc(a.how)}</p>
+   ${a.key ? `<p class="key">Clave: ${esc(a.key)}</p>` : ""}
+   ${a.trap ? `<p class="trap"><b>Trampa:</b> ${esc(a.trap)}</p>` : ""}
+  </div></article>`;
+};
+
+document.getElementById("main").innerHTML = keys.map(k => {
+ const list = A.filter(a => a.g === k);
+ let html = "", open = false;
+ for (const a of list) {
+  if (a.s) { if (open) html += "</div>"; html += `<h3 class="sub">${esc(a.s)}</h3><div class="grid">`; open = true; }
+  else if (!open) { html += `<div class="grid">`; open = true; }
+  html += card(a);
+ }
+ if (open) html += "</div>";
+ return `<section class="band" id="${k}"><div class="wrap"><h2>${G[k].t} · ${list.length}</h2>${html}</div></section>`;
+}).join("");
+
+}
+</script>
+</body>
+</html>

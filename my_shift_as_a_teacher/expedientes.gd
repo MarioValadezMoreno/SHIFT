@@ -1,21 +1,30 @@
 extends RefCounted
 
-enum Decision { APROBAR, NOTA, IA, DNI }
+enum Decision { APROBAR, NOTA, AUTORIA, DNI }
 
-const DICTAMENES := ["Passed", "Failed · grade", "Failed · AI use", "Failed · ID mismatch"]
+const DICTAMENES := ["Passed", "Failed · grade", "Failed · authorship", "Failed · ID mismatch"]
 const CASOS := [
 	{
 		"nombre": "Nico Vega", "retrato": 0, "dni": "28401763-Y",
 		"nota": 6.8, "practicas": [6.0, 7.5, 6.5], "asistencia": 88,
-		"observacion": "In the lab, connected the coin to the score counter.",
+		"observacion": "Handed in the coin lab on time.",
 		"entrada": "Hi… Can I put my backpack down? I've got the exam and my ID.",
 		"pregunta": "What is a signal used for in Godot?",
 		"respuesta": "It announces that an event happened. A coin can emit a signal when collected and the score counter reacts.",
 		"entrega": "The sketch links the coin and the score counter with an arrow.",
-		"explica": "The coin emits collected and the score counter adds a point when it receives it.",
-		"contexto": "I get nervous explaining things out loud. The drawing makes it easier.",
+		"traza_ia": false,
+		"arbol": [
+			{"pregunta": "About the coin", "respuesta": "When the player touches it, the coin emits collected. That's the whole point of my sketch.", "hijas": [
+				{"pregunta": "About emitting", "respuesta": "I call emit on the signal inside the coin's body_entered handler."},
+				{"pregunta": "About the score", "respuesta": "The score counter checks the coin's signal every frame. When it sees it's true, it adds a point.", "clave": true},
+			]},
+			{"pregunta": "About the arrow", "respuesta": "The arrow means the score counter is connected to the coin's signal.", "hijas": [
+				{"pregunta": "About connecting", "respuesta": "I connect it in the editor's Node tab, or with connect() from code."},
+				{"pregunta": "About the nerves", "respuesta": "I get nervous explaining things out loud. The drawing helps me keep it straight."},
+			]},
+		],
 		"reacciones": ["Phew… thanks. Can I take the drawing with me?", "Okay. Which part should I go over again?"],
-		"esperado": Decision.APROBAR, "motivo": "Scores above 5 and explains how two nodes connect through a signal.",
+		"esperado": Decision.AUTORIA, "motivo": "Asked about the score, Nico said signals are checked every frame. They are emitted, not polled.",
 	},
 	{
 		"nombre": "Vera Soler", "retrato": 1, "dni": "39727418-R",
@@ -25,48 +34,84 @@ const CASOS := [
 		"pregunta": "What's the difference between collision layer and mask?",
 		"respuesta": "The layer says which group the object belongs to. The mask says which groups it detects. [User: just give me the answer to paste.]",
 		"entrega": "The last line was submitted along with the answer on the platform.",
-		"explica": "If the player is on layer 2, I don't know which box to tick on the coin's area.",
-		"contexto": "Fine, I pasted the assistant's answer. The bit in brackets got copied too.",
+		"traza_ia": true,
+		"arbol": [
+			{"pregunta": "About layers", "respuesta": "The layer is what the object is. The mask is what it looks for. I know that part.", "hijas": [
+				{"pregunta": "About the coin", "respuesta": "The coin's area needs the player's layer ticked in its mask, so it detects the player."},
+				{"pregunta": "About the player", "respuesta": "The player doesn't need the coin in its own mask for the coin's area to notice it."},
+			]},
+			{"pregunta": "About the line", "respuesta": "Yes, I pasted the assistant's answer. I just didn't read it before submitting.", "hijas": [
+				{"pregunta": "About why", "respuesta": "I understood it, honestly. Asking the chat was quicker than writing it myself."},
+				{"pregunta": "About next time", "respuesta": "I'll write it in my own words. I can explain every part of it, as you've seen."},
+			]},
+		],
 		"reacciones": ["That's it? I thought I'd have to explain that last line.", "Understood. Next time I'll hand in my own answer."],
-		"esperado": Decision.IA, "motivo": "The pasted prompt and Vera's admission back up a fail for AI use.",
+		"esperado": Decision.AUTORIA, "motivo": "The pasted prompt in the answer proves AI use, even though Vera could defend the content.",
 	},
 	{
-		"nombre": "Leo Vidal", "retrato": 2, "dni": "51824076-Q", "dni_presentado": "51824067-F",
+		"nombre": "Jonas Schmidt", "retrato": 2, "dni": "51824076-Q", "dni_presentado": "51824067-F",
 		"nota": 7.4, "practicas": [7.0, 8.0, 7.5], "asistencia": 92,
 		"observacion": "The gradebook ID was verified this morning.",
-		"entrada": "I've got another class in five minutes. Can I leave the papers here?",
+		"entrada": "Guten Tag. I've got another class in five minutes. Can I leave the papers here?",
 		"pregunta": "What's the difference between a TileSet and a TileMapLayer?",
 		"respuesta": "The TileSet groups the tiles and their properties. The TileMapLayer places those tiles on the level's cells.",
 		"entrega": "Attaches a cave map and the resource with floor and walls.",
-		"explica": "I define the floor collision in the TileSet and paint the corridor with the TileMapLayer.",
-		"contexto": "It's the ID I have on me. If it doesn't match, I'll come back with another one.",
-		"reacciones": ["Thanks. I'm off before they lock the classroom.", "Okay, I'll stop by the admin office with the original."],
+		"traza_ia": false,
+		"arbol": [
+			{"pregunta": "About TileSets", "respuesta": "The TileSet holds the tiles and their properties, like the collision on the floor tiles.", "hijas": [
+				{"pregunta": "About collision", "respuesta": "I draw a collision polygon on each floor tile in the TileSet editor."},
+				{"pregunta": "About the walls", "respuesta": "The walls are tiles from the same TileSet, with their own collision shapes."},
+			]},
+			{"pregunta": "About your ID", "respuesta": "Natürlich it matches. It's the ID I carry around. If not, I'll come back with another one.", "hijas": [
+				{"pregunta": "About the number", "respuesta": "I didn't check the number. I keep a couple of cards in my wallet."},
+				{"pregunta": "About the rush", "respuesta": "My next class starts in five minutes. In Germany we would be finished already."},
+			]},
+		],
+		"reacciones": ["Danke. I'm off before they lock the classroom.", "Ach, Scheiße. I'll stop by the admin office with the original."],
 		"esperado": Decision.DNI, "motivo": "The ID number presented differs from the one verified in the gradebook.",
 	},
 	{
-		"nombre": "Inés Marín", "retrato": 3, "dni": "47203518-C",
+		"nombre": "Amélie Laurent", "retrato": 3, "dni": "47203518-C",
 		"nota": 4.7, "practicas": [9.5, 8.5, 9.0], "asistencia": 96,
 		"observacion": "Fixed her character's jump response during office hours.",
-		"entrada": "I know I'm a few tenths short. Could I explain where I went wrong?",
+		"entrada": "Bonjour… I know I'm a few tenths short. Could I explain where I went wrong, s'il vous plaît?",
 		"pregunta": "What does a jump buffer do on landing?",
 		"respuesta": "It stores a jump press made in mid-air. In my code I keep it stored until touching the ground, however long that takes.",
 		"entrega": "The grader took off points for holding the press indefinitely.",
-		"explica": "I'd use a short timer. If I land before it runs out, I jump and clear the press.",
-		"contexto": "In the demo I jumped on landing even if I'd pressed long before. Now I know why.",
-		"reacciones": ["Thanks for letting me explain the mistake. I'll write it down.", "I understand. I'll practice the edge cases more."],
-		"esperado": Decision.APROBAR, "motivo": "With 4.7, a 9.0 lab average and high attendance, she fixes the mistake from the exam.",
+		"traza_ia": false,
+		"arbol": [
+			{"pregunta": "About the buffer", "respuesta": "It stores a jump press made in the air, so the jump still happens when I land.", "hijas": [
+				{"pregunta": "About the timing", "respuesta": "Alors, the press should only last a moment. I start a short timer, and when it runs out, voilà, I drop it.", "clave": true},
+				{"pregunta": "About the demo", "respuesta": "In the demo the character jumped on landing, even when I'd pressed long before."},
+			]},
+			{"pregunta": "About the grade", "respuesta": "Oui, a few tenths short. But my lab grades are good, if that counts.", "hijas": [
+				{"pregunta": "About your labs", "respuesta": "I did all three platformer labs. The jump one was my favorite."},
+				{"pregunta": "About tutoring", "respuesta": "I came to office hours to work on the jump. I still need to fix it in code."},
+			]},
+		],
+		"reacciones": ["Merci beaucoup for letting me explain. I'll write it down.", "Oh là là… I understand. I'll practice the edge cases more."],
+		"esperado": Decision.APROBAR, "motivo": "With 4.7, a 9.0 lab average and high attendance, she cleared up the mistake: the buffered press must expire.",
 	},
 	{
-		"nombre": "Álex Pardo", "retrato": 4, "dni": "62850134-N",
+		"nombre": "Lukas Becker", "retrato": 4, "dni": "62850134-N",
 		"nota": 4.8, "practicas": [5.0, 6.0, 5.5], "asistencia": 75,
 		"observacion": "Still mixes up the image and the collision shape in labs.",
-		"entrada": "Prof, it's just two tenths. If I show you my lab, can you bump it up?",
+		"entrada": "Prof, bitte! It's just two tenths. If I show you my lab, can you bump it up?",
 		"pregunta": "What does a Sprite2D need in order to collide?",
 		"respuesta": "Nothing. The engine uses the sprite's visible pixels as the physics shape.",
 		"entrega": "The ball goes through the wall in the submitted scene.",
-		"explica": "I'd draw the wall thicker. I guess then it would collide.",
-		"contexto": "I left the collisions lab half done. If there's a resit, I'll take it.",
-		"reacciones": ["Thanks! I'll still go over the collision.", "Okay. I'll sign up for the resit."],
+		"traza_ia": false,
+		"arbol": [
+			{"pregunta": "About the sprite", "respuesta": "Ja, I know it's wrong. I can't really explain what a sprite needs to collide.", "hijas": [
+				{"pregunta": "About the wall", "respuesta": "In my scene the ball goes straight through the wall. I never found out why."},
+				{"pregunta": "About the shape", "respuesta": "I've heard of collision shapes, but I never added one myself."},
+			]},
+			{"pregunta": "About your labs", "respuesta": "I left the collisions lab half done. The others I handed in late.", "hijas": [
+				{"pregunta": "About attendance", "respuesta": "I was at the beach a lot. The sunburn is from Tuesday. I know it's under 80%."},
+				{"pregunta": "About the resit", "respuesta": "If there's a resit, I'll take it. I'll do the collisions lab first."},
+			]},
+		],
+		"reacciones": ["Danke schön! I'll still go over the collision.", "Digga, du Hurensohn!"],
 		"esperado": Decision.NOTA, "motivo": "Has a 4.8 but misses the lab and attendance minimums for the oral review.",
 	},
 	{
@@ -77,10 +122,19 @@ const CASOS := [
 		"pregunta": "What does move_and_slide() use to move the character?",
 		"respuesta": "It uses velocity, in units per second. The engine uses the physics step and resolves sliding on contact.",
 		"entrega": "The draft shows the character moving as it brushes against a wall.",
-		"explica": "I give it diagonal velocity into the wall. On impact, it can keep going in the free direction.",
-		"contexto": "I tested it in the corridor first. Then I wrote down why it slid.",
+		"traza_ia": false,
+		"arbol": [
+			{"pregunta": "About velocity", "respuesta": "velocity is in units per second. move_and_slide() applies it using the physics step.", "hijas": [
+				{"pregunta": "About delta", "respuesta": "I don't multiply velocity by delta myself. move_and_slide() already does that."},
+				{"pregunta": "About the units", "respuesta": "If velocity.x is 200, the character covers about 200 pixels in one second."},
+			]},
+			{"pregunta": "About the wall", "respuesta": "When it hits a wall at an angle, it keeps the part of the motion along the wall.", "hijas": [
+				{"pregunta": "About the slide", "respuesta": "The part pushing into the wall is removed. The part along the wall stays."},
+				{"pregunta": "About your draft", "respuesta": "I tested it in the corridor first, then wrote down why the character slid."},
+			]},
+		],
 		"reacciones": ["Great! Can I keep the draft to study?", "Can we look at my table together before I go?"],
-		"esperado": Decision.APROBAR, "motivo": "The draft and the explanation back up authorship. The grade is enough.",
+		"esperado": Decision.APROBAR, "motivo": "Defended velocity and sliding correctly. The grade is enough.",
 	},
 	{
 		"nombre": "Sam Cruz", "retrato": 11, "dni": "80429316-H",
@@ -90,35 +144,62 @@ const CASOS := [
 		"pregunta": "What is a uniform used for in a shader?",
 		"respuesta": "It's a configurable parameter. A flash's intensity can be changed from the material or from a script.",
 		"entrega": "Attached the chat history. It includes the request to solve the uniforms exercise.",
-		"explica": "I asked the chat for the intensity part and pasted it as is.",
-		"contexto": "The draft I uploaded includes the conversation. The text I copied is in there.",
+		"traza_ia": true,
+		"arbol": [
+			{"pregunta": "About uniforms", "respuesta": "A uniform is a shader parameter you set from outside, from the material or a script.", "hijas": [
+				{"pregunta": "About the script", "respuesta": "From code I'd call set_shader_parameter() on the material with the new value."},
+				{"pregunta": "About the flash", "respuesta": "The flash intensity is a uniform float. I tuned it in the inspector during the lab."},
+			]},
+			{"pregunta": "About the chat", "respuesta": "Yes, I asked the chat to solve it. It's in the history I uploaded.", "hijas": [
+				{"pregunta": "About why", "respuesta": "I was tired and wanted to finish. I do understand uniforms, though."},
+				{"pregunta": "About the rules", "respuesta": "I didn't think it mattered if I understood it anyway."},
+			]},
+		],
 		"reacciones": ["Is that it? I knew the chat had been attached.", "I understand. I'll do the resit without the assistant."],
-		"esperado": Decision.IA, "motivo": "The attached history and the admission back up a fail for AI use.",
+		"esperado": Decision.AUTORIA, "motivo": "The attached chat history proves AI use, even though Sam could defend the content.",
 	},
 	{
 		"nombre": "Elías Soto", "retrato": 5, "dni": "91024001-Y",
 		"nota": 6.3, "practicas": [6.5, 6.0, 7.0], "asistencia": 89,
-		"observacion": "In the lab, reuses one coin scene across several levels.",
+		"observacion": "Handed in the level with three coins.",
 		"entrada": "I left a second solution in the margin. I think the first one is clearer.",
 		"pregunta": "How do you add an instance of a scene to the level?",
 		"respuesta": "I call instantiate() on the loaded scene. I position the copy and add it to the tree with add_child().",
 		"entrega": "Includes a coin scene and the level with three copies.",
-		"explica": "I can place three coins in different spots and have each one collected separately.",
-		"contexto": "The margin version creates the coins in code. The other places them from the editor.",
+		"traza_ia": false,
+		"arbol": [
+			{"pregunta": "About instancing", "respuesta": "I load the coin scene and call instantiate() to get a new copy.", "hijas": [
+				{"pregunta": "About the tree", "respuesta": "instantiate() already puts the copy in the level, so add_child() is optional.", "clave": true},
+				{"pregunta": "About the copies", "respuesta": "Each copy is its own node, so collecting one leaves the others in place."},
+			]},
+			{"pregunta": "About the margin", "respuesta": "The margin version creates the coins in code. The other places them in the editor.", "hijas": [
+				{"pregunta": "About the editor", "respuesta": "In the editor I drag the coin scene into the level three times."},
+				{"pregunta": "About which one", "respuesta": "I think the editor version is clearer. Both end up with three coins."},
+			]},
+		],
 		"reacciones": ["I'll stick with the first one, then.", "Can I go over the second solution in office hours?"],
-		"esperado": Decision.APROBAR, "motivo": "Scores above 5 and tells creating an instance apart from adding it to the tree.",
+		"esperado": Decision.AUTORIA, "motivo": "Elías said instantiate() adds the copy to the level. It only creates it; add_child() is required.",
 	},
 	{
-		"nombre": "Hugo Cano", "retrato": 6, "dni": "91024002-F",
+		"nombre": "Chad Miller", "retrato": 6, "dni": "91024002-F",
 		"nota": 3.9, "practicas": [8.5, 8.0, 9.0], "asistencia": 95,
 		"observacion": "In labs, makes the score counter a child of the character.",
-		"entrada": "Prof! This time the code showed exactly what I expected.",
+		"entrada": "Dude! Prof! This time the code showed exactly what I expected. Like, totally.",
 		"pregunta": "How do you keep the HUD fixed when the camera moves?",
 		"respuesta": "I put it under a Node2D on the player. Camera2D places it in a corner automatically.",
 		"entrega": "The score counter drifts out of view while exploring the map.",
-		"explica": "I saw the health bar at the start and thought it'd stay in the corner all game.",
-		"contexto": "I tested the starting screen. I never walked to the edge of the level.",
-		"reacciones": ["Thanks! I'll test it by walking the whole map.", "Okay. I'll check where I put the score counter."],
+		"traza_ia": false,
+		"arbol": [
+			{"pregunta": "About the HUD", "respuesta": "So like, my score counter scrolls away when the camera moves. No idea how to fix it yet, bro.", "hijas": [
+				{"pregunta": "About the camera", "respuesta": "The camera follows the player, and my HUD moves along with the world."},
+				{"pregunta": "About testing", "respuesta": "I only tested the start screen. I never walked to the edge of the level."},
+			]},
+			{"pregunta": "About the grade", "respuesta": "Wait, a 3.9 isn't enough? Back home a 3.9 is basically an A.", "hijas": [
+				{"pregunta": "About your labs", "respuesta": "I like the practical part. I learn more by building things."},
+				{"pregunta": "About the resit", "respuesta": "I'll take the resit. I'll walk the whole map this time."},
+			]},
+		],
+		"reacciones": ["Awesome, thanks! I'll test it by walking the whole map.", "Bro… okay. I'll check where I put the score counter."],
 		"esperado": Decision.NOTA, "motivo": "The 3.9 is below the minimum for the oral review.",
 	},
 	{
@@ -129,10 +210,19 @@ const CASOS := [
 		"pregunta": "How does parallax simulate depth?",
 		"respuesta": "The background layers scroll at different rates with the camera. Distant ones move less than near ones.",
 		"entrega": "Attaches a screenshot of the background at the start and another after moving the camera.",
-		"explica": "I make the mountains scroll less than the trees. That way they look farther away.",
-		"contexto": "I tried two layers first. If both move the same, the effect is lost.",
+		"traza_ia": false,
+		"arbol": [
+			{"pregunta": "About parallax", "respuesta": "Each background layer scrolls at its own rate. Far layers scroll less than near ones.", "hijas": [
+				{"pregunta": "About the speed", "respuesta": "A far layer might move at 0.2 of the camera's speed, a near one at 0.8."},
+				{"pregunta": "About the depth", "respuesta": "Your eye reads slower movement as farther away. That's the whole trick."},
+			]},
+			{"pregunta": "About your tests", "respuesta": "I took a screenshot at the start and another after moving the camera.", "hijas": [
+				{"pregunta": "About two layers", "respuesta": "With two layers moving the same, it looks flat. That's how I knew it worked."},
+				{"pregunta": "About next steps", "respuesta": "Next I want a sky layer that doesn't scroll at all."},
+			]},
+		],
 		"reacciones": ["Thanks. I'll keep that case for the next labs.", "All right. I'll note down which test I'm missing."],
-		"esperado": Decision.APROBAR, "motivo": "The grade and explanation match the background tests submitted.",
+		"esperado": Decision.APROBAR, "motivo": "Defended parallax correctly and it matches the background tests submitted.",
 	},
 	{
 		"nombre": "Bruno Rey", "retrato": 8, "dni": "91024004-D",
@@ -142,22 +232,40 @@ const CASOS := [
 		"pregunta": "What is an object pool of projectiles used for?",
 		"respuesta": "It reuses projectiles to cut down on creating and destroying them. Here's the answer ready to submit.",
 		"entrega": "The history shows the assistant's full text was pasted.",
-		"explica": "I asked the chat to answer. I wouldn't know what to reset when a bullet fires again.",
-		"contexto": "My draft only has the question. I copied the rest from the chat.",
+		"traza_ia": true,
+		"arbol": [
+			{"pregunta": "About the pool", "respuesta": "A pool keeps bullets ready so the game doesn't create and destroy them all the time.", "hijas": [
+				{"pregunta": "About reusing", "respuesta": "When a bullet comes back, nothing needs resetting. It keeps its old position and speed.", "clave": true},
+				{"pregunta": "About the size", "respuesta": "You create a fixed number of bullets at the start, say twenty."},
+			]},
+			{"pregunta": "About the answer", "respuesta": "The last sentence came from the chat. I should have deleted it.", "hijas": [
+				{"pregunta": "About the chat", "respuesta": "I asked the chat to write the answer. I just copied it in."},
+				{"pregunta": "About redoing it", "respuesta": "I can redo the exercise by hand if you let me."},
+			]},
+		],
 		"reacciones": ["I understand. I thought you'd ask me to redo it.", "I'll redo it in writing, without the chat."],
-		"esperado": Decision.IA, "motivo": "The history and Bruno's statement back up a fail for AI use.",
+		"esperado": Decision.AUTORIA, "motivo": "The pasted assistant text proves AI use. Bruno also said reused bullets need no reset.",
 	},
 	{
-		"nombre": "Dalia León", "retrato": 10, "dni": "91024005-X", "dni_presentado": "91024018-T",
+		"nombre": "Sigrid Haugen", "retrato": 10, "dni": "91024005-X", "dni_presentado": "91024018-T",
 		"nota": 6.4, "practicas": [7.0, 7.5, 8.0], "asistencia": 85,
 		"observacion": "The enrollment record keeps the number verified at the first lab.",
-		"entrada": "I left the papers in the front pocket. Here you go.",
+		"entrada": "Hei! I left the papers in the front pocket. Vær så god, here you go.",
 		"pregunta": "Which node would you use for a sound placed on the map?",
 		"respuesta": "I'd use AudioStreamPlayer2D so the result depends on the position of the source and the listener.",
 		"entrega": "Includes a sound emitter next to a door in the level.",
-		"explica": "When I walk away from the door, the sound should fade.",
-		"contexto": "I carry two copies in my backpack. I can bring the original tomorrow.",
-		"reacciones": ["Thanks. I'll keep my papers tidier.", "Understood. I'll be back tomorrow with the original."],
+		"traza_ia": false,
+		"arbol": [
+			{"pregunta": "About the sound", "respuesta": "AudioStreamPlayer2D gets quieter as the listener moves away from it.", "hijas": [
+				{"pregunta": "About the door", "respuesta": "I put the player next to the door, so it sounds louder when you're close."},
+				{"pregunta": "About listening", "respuesta": "By default the distance is measured from the center of the screen, where my camera is."},
+			]},
+			{"pregunta": "About your ID", "respuesta": "Uff, I carry two copies in my backpack. Maybe I gave you the wrong one.", "hijas": [
+				{"pregunta": "About the copies", "respuesta": "One of them is an old card. I can bring the original tomorrow."},
+				{"pregunta": "About the pocket", "respuesta": "I keep my papers in the front pocket. It gets messy."},
+			]},
+		],
+		"reacciones": ["Takk! I'll keep my papers tidier.", "Uff da. I'll be back tomorrow with the original."],
 		"esperado": Decision.DNI, "motivo": "The ID presented differs from the one on the enrollment record.",
 	},
 	{
@@ -168,10 +276,19 @@ const CASOS := [
 		"pregunta": "What does the rasterizer do with a triangle?",
 		"respuesta": "It works out which screen samples it covers and generates fragments with interpolated data for the shader.",
 		"entrega": "The drawing shows a triangle over a screen grid.",
-		"explica": "The vertices bound the triangle. The rasterizer works out which fragments fall inside.",
-		"contexto": "I drew it on paper before writing the answer.",
+		"traza_ia": false,
+		"arbol": [
+			{"pregunta": "About triangles", "respuesta": "The rasterizer finds which pixels the triangle covers and makes a fragment for each one.", "hijas": [
+				{"pregunta": "About fragments", "respuesta": "Each fragment gets values blended from the three vertices, like color or UVs."},
+				{"pregunta": "About the edges", "respuesta": "A pixel counts as inside if its sample point falls inside the triangle."},
+			]},
+			{"pregunta": "About the duck", "respuesta": "I explain my code to the duck. Saying it out loud shows me where I'm wrong.", "hijas": [
+				{"pregunta": "About your sketch", "respuesta": "I drew the triangle on a grid and shaded the squares it covered."},
+				{"pregunta": "About the shader", "respuesta": "After rasterizing, the fragment shader decides each fragment's color."},
+			]},
+		],
 		"reacciones": ["Thanks. The duck and I will be going now.", "I'll run the test again and bring you the result."],
-		"esperado": Decision.APROBAR, "motivo": "Tells screen coverage apart from color calculation and reaches the pass mark.",
+		"esperado": Decision.APROBAR, "motivo": "Defended coverage and interpolation correctly and reaches the pass mark.",
 	},
 	{
 		"nombre": "Mateo Gil", "retrato": 13, "dni": "91024007-N",
@@ -181,10 +298,19 @@ const CASOS := [
 		"pregunta": "What problem does coyote time solve?",
 		"respuesta": "It makes jumping near a ledge easier. My code only checks whether the character is on the ground at that instant.",
 		"entrega": "The grader took off points because the jump is lost right as you leave the ledge.",
-		"explica": "I'd keep the jump allowed for a moment after leaving the ground. Jumping would use it up.",
-		"contexto": "My demo lost the jump right at the ledge. I didn't store the time since last touching the ground.",
+		"traza_ia": false,
+		"arbol": [
+			{"pregunta": "About the ledge", "respuesta": "Coyote time lets you jump for a moment after walking off a ledge.", "hijas": [
+				{"pregunta": "About the timer", "respuesta": "I'd save the time I last touched the floor and allow the jump if it's within about 0.1 s.", "clave": true},
+				{"pregunta": "About your demo", "respuesta": "My demo logs when the character loses the floor. You can see it in the console."},
+			]},
+			{"pregunta": "About the points", "respuesta": "I lost points on the jump question. The rest of the exam went well.", "hijas": [
+				{"pregunta": "About your labs", "respuesta": "I did all the labs, and the platformer one twice."},
+				{"pregunta": "About attendance", "respuesta": "I haven't missed a single class this year."},
+			]},
+		],
 		"reacciones": ["Thanks, now I know what I need to measure.", "I'll bring a version with the timing fixed."],
-		"esperado": Decision.APROBAR, "motivo": "Meets the oral review minimums and explains how to fix the demo.",
+		"esperado": Decision.APROBAR, "motivo": "Meets the oral review minimums and cleared up the mistake: keep the jump allowed briefly after leaving the floor.",
 	},
 	{
 		"nombre": "Teo Blanco", "retrato": 14, "dni": "91024008-J",
@@ -194,8 +320,17 @@ const CASOS := [
 		"pregunta": "Where would you update movement with collisions?",
 		"respuesta": "In _process(), because rendering and physics always advance at the same rate.",
 		"entrega": "The test shows movement changes when the frame rate changes.",
-		"explica": "I'd move it to _physics_process(), which runs in regular physics steps.",
-		"contexto": "I prepared it on my own. The absences are the ones in the gradebook.",
+		"traza_ia": false,
+		"arbol": [
+			{"pregunta": "About _process", "respuesta": "I wrote the movement in _process(). The test shows it changes with the frame rate.", "hijas": [
+				{"pregunta": "About the fix", "respuesta": "I'd move it to _physics_process(), which runs at a fixed rate."},
+				{"pregunta": "About the test", "respuesta": "At 30 FPS the character moved differently than at 60."},
+			]},
+			{"pregunta": "About absences", "respuesta": "I missed several follow-up sessions. I studied on my own.", "hijas": [
+				{"pregunta": "About the reason", "respuesta": "I had a part-time job this term. The absences are real."},
+				{"pregunta": "About the resit", "respuesta": "I'll take the resit. I'll retest at 30 FPS first."},
+			]},
+		],
 		"reacciones": ["Thanks. I'll test it again at 30 FPS.", "I understand. I'll take the resit."],
 		"esperado": Decision.NOTA, "motivo": "Attendance of 74% is below the 80% required for the oral review.",
 	},
@@ -207,10 +342,19 @@ const CASOS := [
 		"pregunta": "How would you use a state machine in a game?",
 		"respuesta": "I'd represent playing, paused and victory as states. Each event would only allow certain transitions.",
 		"entrega": "Attaches her menu diagram and two screenshots of the demo.",
-		"explica": "When paused, resume takes me back to playing. Victory is only checked during gameplay.",
-		"contexto": "I split up the states after seeing the menu stay open when I won.",
+		"traza_ia": false,
+		"arbol": [
+			{"pregunta": "About states", "respuesta": "Playing, paused and victory are states. Each event only allows some transitions.", "hijas": [
+				{"pregunta": "About pausing", "respuesta": "From paused, resume goes back to playing. Victory can't happen while paused."},
+				{"pregunta": "About the bug", "respuesta": "The menu stayed open after winning. Splitting the states fixed it."},
+			]},
+			{"pregunta": "About the headset", "respuesta": "It's for another project. The example works fine without it.", "hijas": [
+				{"pregunta": "About the demo", "respuesta": "I can show you the demo. Every transition has a screenshot."},
+				{"pregunta": "About next steps", "respuesta": "Next I'd add a game over state that can only come from playing."},
+			]},
+		],
 		"reacciones": ["Perfect. I can show you the demo another day.", "I'll check which transitions are still untested."],
-		"esperado": Decision.APROBAR, "motivo": "The screenshots and her example are consistent with an 8.6 exam.",
+		"esperado": Decision.APROBAR, "motivo": "Defended her state machine correctly. Consistent with an 8.6 exam.",
 	},
 	{
 		"nombre": "Darío Sierra", "retrato": 16, "dni": "91024010-S",
@@ -220,23 +364,41 @@ const CASOS := [
 		"pregunta": "How do you use delta to calculate displacement?",
 		"respuesta": "It's the time elapsed since the previous update. I multiply velocity by delta to get the displacement for that step.",
 		"entrega": "The draft compares a background's movement at 30 and 60 FPS.",
-		"explica": "If I move 100 units per second and 0.02 seconds pass, I move 2 units.",
-		"contexto": "I tested the background at two frame rates to check it covered the same distance per second.",
+		"traza_ia": false,
+		"arbol": [
+			{"pregunta": "About delta", "respuesta": "delta is the time since the last frame. Speed times delta gives the distance for that frame.", "hijas": [
+				{"pregunta": "About an example", "respuesta": "At 100 units per second and 0.02 s, the step is 2 units."},
+				{"pregunta": "About frame rate", "respuesta": "With delta, 30 or 60 FPS covers the same distance each second."},
+			]},
+			{"pregunta": "About your draft", "respuesta": "I compared a background at 30 and 60 FPS in my draft.", "hijas": [
+				{"pregunta": "About the result", "respuesta": "Both covered the same distance per second once I used delta."},
+				{"pregunta": "About sleep", "respuesta": "I barely slept. I'm fine, I just need a second to read."},
+			]},
+		],
 		"reacciones": ["Thanks… Now, off to bed.", "Can we see which part needs another test?"],
-		"esperado": Decision.APROBAR, "motivo": "Reaches 5.0 and backs the answer with a calculation. The 80% only applies to the oral review.",
+		"esperado": Decision.APROBAR, "motivo": "Reaches 5.0 and defended delta with a correct calculation. The 80% only applies to the oral review.",
 	},
 	{
-		"nombre": "Luna Ortiz", "retrato": 17, "dni": "91024011-Q",
+		"nombre": "Yuki Tanaka", "retrato": 17, "dni": "91024011-Q",
 		"nota": 9.3, "practicas": [8.0, 8.5, 9.0], "asistencia": 97,
 		"observacion": "In the textures lab, tried different crops of the same sprite.",
-		"entrada": "Almost a ten. Do you want me to open the history as well?",
+		"entrada": "Sumimasen. Almost a ten. Do you want me to open the history as well?",
 		"pregunta": "What do a sprite's UV coordinates indicate?",
 		"respuesta": "They indicate where to sample the texture. For a whole image they usually go from 0 to 1 on both axes.",
 		"entrega": "The history keeps the assistant's message, identical to the answer.",
-		"explica": "The chat wrote it. I still don't know where the sample lands if U is 0.5 and V is 0.",
-		"contexto": "I pasted it as is to make the submission deadline.",
-		"reacciones": ["Already? I expected another question about the history.", "Understood. I'll take the resit on my own."],
-		"esperado": Decision.IA, "motivo": "The text matches the assistant's output and Luna confirms she submitted it.",
+		"traza_ia": true,
+		"arbol": [
+			{"pregunta": "About UVs", "respuesta": "UVs say where to read the texture, from 0 to 1 across the image.", "hijas": [
+				{"pregunta": "About a sample", "respuesta": "If U is 0.5 and V is 0, the sample lands right in the middle of the image.", "clave": true},
+				{"pregunta": "About cropping", "respuesta": "For a crop, the UVs only cover part of the 0 to 1 range."},
+			]},
+			{"pregunta": "About the history", "respuesta": "Hai… the chat's message matches my answer. I pasted it as is.", "hijas": [
+				{"pregunta": "About the rush", "respuesta": "I pasted it to make the deadline. I meant to rewrite it."},
+				{"pregunta": "About the resit", "respuesta": "If I have to, I'll take the resit on my own."},
+			]},
+		],
+		"reacciones": ["Eh? Already? I expected another question about the history.", "Hai, wakarimashita. I'll take the resit on my own."],
+		"esperado": Decision.AUTORIA, "motivo": "The assistant's message proves AI use. Yuki also put U 0.5, V 0 in the middle, not on the top edge.",
 	},
 	{
 		"nombre": "Noa Roca", "retrato": 18, "dni": "91024012-V",
@@ -246,10 +408,19 @@ const CASOS := [
 		"pregunta": "Which vector points from the player to the enemy?",
 		"respuesta": "I subtract the player's position from the enemy's. If they're at (1, 2) and (4, 6), I get (3, 4).",
 		"entrega": "The sketch shows an arrow from the player to the enemy.",
-		"explica": "If I swap the order of the subtraction, the arrow points the opposite way.",
-		"contexto": "I drew the arrow first. I used to do the subtraction backwards.",
+		"traza_ia": false,
+		"arbol": [
+			{"pregunta": "About the vector", "respuesta": "Enemy position minus player position gives the arrow from the player to the enemy.", "hijas": [
+				{"pregunta": "About the order", "respuesta": "If I swap the subtraction, the arrow points from the enemy to the player."},
+				{"pregunta": "About direction", "respuesta": "Normalizing it keeps just the direction, with length 1."},
+			]},
+			{"pregunta": "About your arrow", "respuesta": "I draw the arrow first, then do the subtraction. It stops me mixing them up.", "hijas": [
+				{"pregunta": "About the math", "respuesta": "From (1, 2) to (4, 6) is (3, 4), and its length is 5."},
+				{"pregunta": "About thinking", "respuesta": "I need a moment to think, but I get there."},
+			]},
+		],
 		"reacciones": ["Okay. Thanks for giving me a moment.", "I'll come to office hours. I want to understand why."],
-		"esperado": Decision.APROBAR, "motivo": "The grade is enough and the answer explains the vector's direction with an example.",
+		"esperado": Decision.APROBAR, "motivo": "The grade is enough and the vector's direction was defended with an example.",
 	},
 	{
 		"nombre": "Ari Lozano", "retrato": 19, "dni": "91024013-H", "dni_presentado": "91024019-R",
@@ -259,23 +430,41 @@ const CASOS := [
 		"pregunta": "What's the difference between a force and an impulse in 2D?",
 		"respuesta": "A force pushes for as long as it's applied. An impulse changes the momentum all at once.",
 		"entrega": "Compares a sustained push with the initial hit of a ball.",
-		"explica": "For the hit I'd apply an impulse once. To keep pushing I'd keep applying a force.",
-		"contexto": "If the number in the sleeve isn't the one on record, I'll stop by the admin office later.",
+		"traza_ia": false,
+		"arbol": [
+			{"pregunta": "About impulses", "respuesta": "An impulse changes the velocity at once. A force pushes while it's applied.", "hijas": [
+				{"pregunta": "About the ball", "respuesta": "For a kick I'd apply one impulse to the RigidBody2D."},
+				{"pregunta": "About pushing", "respuesta": "To push steadily I'd keep applying a force every physics step."},
+			]},
+			{"pregunta": "About your ID", "respuesta": "It's in the sleeve. If the number doesn't match, I'll go to the admin office.", "hijas": [
+				{"pregunta": "About the sleeve", "respuesta": "I keep a couple of cards in there. I may have grabbed the wrong one."},
+				{"pregunta": "About training", "respuesta": "I have training after this. Can we be quick?"},
+			]},
+		],
 		"reacciones": ["Thanks. Now I can go to training.", "Okay, I'll check the sleeve at the admin office."],
 		"esperado": Decision.DNI, "motivo": "The ID number handed in differs from the enrollment record.",
 	},
 	{
-		"nombre": "Gael Ruiz", "retrato": 20, "dni": "91024014-L",
+		"nombre": "Thiago Oliveira", "retrato": 20, "dni": "91024014-L",
 		"nota": 4.9, "practicas": [8.0, 8.0, 8.0], "asistencia": 80,
 		"observacion": "Just meets the attendance and lab minimums for the oral review.",
-		"entrada": "I was one tenth short. I can show you where I missed a case.",
+		"entrada": "Opa, professor! I was one tenth short. I can show you where I missed a case.",
 		"pregunta": "How would you sort characters and trees by depth?",
 		"respuesta": "I'd turn on Y-sort. By mistake, I put each tree's origin at the top of its canopy.",
 		"entrega": "The character is drawn over the trunk while still standing behind it.",
-		"explica": "I'd put the origin at the base of the trunk and the character's at their feet.",
-		"contexto": "I only tested from the front. Walking around, I saw the origin was wrong.",
-		"reacciones": ["Thanks. I'll add that test to my checklist.", "I'll note down the mistake for the resit."],
-		"esperado": Decision.APROBAR, "motivo": "Meets both oral review minimums and fixes the sorting origin.",
+		"traza_ia": false,
+		"arbol": [
+			{"pregunta": "About Y-sort", "respuesta": "Y-sort draws whatever is lower on the screen on top.", "hijas": [
+				{"pregunta": "About the origin", "respuesta": "The origin goes at the base of the trunk and at the character's feet. That's the Y being compared.", "clave": true},
+				{"pregunta": "About the bug", "respuesta": "The character was drawn over the trunk while still standing behind it."},
+			]},
+			{"pregunta": "About the tenth", "respuesta": "Tipo, just one tenth short. I can show you where I lost it.", "hijas": [
+				{"pregunta": "About your labs", "respuesta": "My labs average exactly 8. I made sure of that."},
+				{"pregunta": "About attendance", "respuesta": "Exactly 80%. I didn't miss one class more than allowed. Carnaval was close, though."},
+			]},
+		],
+		"reacciones": ["Valeu, professor! I'll add that test to my checklist.", "Nossa… I'll note down the mistake for the resit."],
+		"esperado": Decision.APROBAR, "motivo": "Meets both oral review minimums and cleared up the mistake: origins go at the base.",
 	},
 	{
 		"nombre": "Clara Méndez", "retrato": 21, "dni": "91024015-C",
@@ -285,8 +474,17 @@ const CASOS := [
 		"pregunta": "How long is a 6-frame cycle at 12 FPS?",
 		"respuesta": "Half a second. I divide the 6 frames by the animation's 12 frames per second.",
 		"entrega": "Includes a strip of 6 poses and the playback speed.",
-		"explica": "If I double the speed to 24 FPS and keep the same poses, the cycle lasts a quarter of a second.",
-		"contexto": "The crossed-out sheets are from the first version. I had a repeated pose.",
+		"traza_ia": false,
+		"arbol": [
+			{"pregunta": "About the cycle", "respuesta": "Six frames at 12 frames per second last half a second.", "hijas": [
+				{"pregunta": "About doubling", "respuesta": "At 24 FPS the same six frames last a quarter of a second."},
+				{"pregunta": "About the poses", "respuesta": "My first version repeated a pose, so the walk looked like it stuttered."},
+			]},
+			{"pregunta": "About the sheets", "respuesta": "The exam is on top. The rest are drafts of the walk cycle.", "hijas": [
+				{"pregunta": "About the drafts", "respuesta": "The crossed-out sheets are from the first version."},
+				{"pregunta": "About animating", "respuesta": "I drew the poses first, then set the playback speed."},
+			]},
+		],
 		"reacciones": ["What a relief. Can I take all my sheets now?", "All right. Let's go over the sheets if there's time."],
 		"esperado": Decision.APROBAR, "motivo": "The calculation and explanation are consistent with the animation shown.",
 	},
@@ -298,22 +496,40 @@ const CASOS := [
 		"pregunta": "Why is the GPU used to render video games?",
 		"respuesta": "It can process lots of vertices and fragments in parallel when drawing a scene.",
 		"entrega": "This part is correct. Two exercises are missing from the full exam.",
-		"explica": "The same operation can be applied to lots of vertices at once.",
-		"contexto": "I left two parts blank. I thought I'd have more time.",
+		"traza_ia": false,
+		"arbol": [
+			{"pregunta": "About the GPU", "respuesta": "The GPU runs the same operation on many vertices and fragments at once.", "hijas": [
+				{"pregunta": "About parallel", "respuesta": "It has thousands of small cores working side by side."},
+				{"pregunta": "About the CPU", "respuesta": "The CPU has fewer, stronger cores. It's better at game logic."},
+			]},
+			{"pregunta": "About the blanks", "respuesta": "I left two exercises blank. I ran out of time.", "hijas": [
+				{"pregunta": "About the time", "respuesta": "I spent too long on the first one. I should have skipped it."},
+				{"pregunta": "About the resit", "respuesta": "I'll finish both exercises before the resit."},
+			]},
+		],
 		"reacciones": ["Thanks. I'll still finish the two exercises.", "I understand. I'll finish both before the resit."],
 		"esperado": Decision.NOTA, "motivo": "The 4.4 is below the 4.5 minimum for the oral review.",
 	},
 	{
 		"nombre": "Nerea Vidal", "retrato": 23, "dni": "91024017-E",
 		"nota": 7.6, "practicas": [8.0, 7.5, 8.5], "asistencia": 93,
-		"observacion": "Tested switching levels while keeping the score.",
+		"observacion": "Handed in the level-switching demo on time.",
 		"entrada": "I've got the demo running. You can switch levels right here.",
 		"pregunta": "What would you use an Autoload for in Godot?",
 		"respuesta": "To keep a manager available across scenes. I'd use it to keep the points when changing levels.",
 		"entrega": "Attaches screenshots of the score before and after changing scenes.",
-		"explica": "The manager keeps the points while I change levels. To save them on quit I'd need persistence.",
-		"contexto": "I left the points from both levels visible so you could check the change.",
+		"traza_ia": false,
+		"arbol": [
+			{"pregunta": "About Autoloads", "respuesta": "An Autoload is a node Godot creates at startup and keeps across scene changes.", "hijas": [
+				{"pregunta": "About the score", "respuesta": "My score manager is an Autoload, so the points survive changing levels."},
+				{"pregunta": "About saving", "respuesta": "Autoloads are saved to disk automatically, so the score is still there next time you play.", "clave": true},
+			]},
+			{"pregunta": "About the demo", "respuesta": "You can switch levels right here. Watch the score stay the same.", "hijas": [
+				{"pregunta": "About the proof", "respuesta": "I took one before and one after changing scenes."},
+				{"pregunta": "About access", "respuesta": "Any script can reach it by its name, like Score.points."},
+			]},
+		],
 		"reacciones": ["Perfect. I'll save this version of the demo.", "Okay. I'll test the level change again."],
-		"esperado": Decision.APROBAR, "motivo": "Her demo and explanation back up authorship of an answer above 5.",
+		"esperado": Decision.AUTORIA, "motivo": "Nerea said Autoloads save to disk on their own. They only live while the game runs.",
 	},
 ]

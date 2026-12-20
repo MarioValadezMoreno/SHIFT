@@ -1,6 +1,7 @@
 extends Control
 
 const Expedientes = preload("res://expedientes.gd")
+const Conversacion = preload("res://conversacion.gd")
 const ALUMNOS = preload("res://assets/alumnos.jpg")
 const PROFESOR = preload("res://assets/profesor.jpg")
 const CROMA = preload("res://assets/croma.gdshader")
@@ -26,6 +27,7 @@ var indice := 0
 var resultados: Array[int] = []
 var dictamen := -1
 var dialogo := ""
+var conversacion: Conversacion
 var etiqueta_dialogo: Label
 var etiqueta_intervencion: Label
 var botones_preguntas: Array[Button] = []
@@ -53,6 +55,7 @@ func _mostrar_caso() -> void:
 	dictamen = -1
 	var caso: Dictionary = turno[indice]
 	dialogo = caso.entrada
+	conversacion = Conversacion.new(caso.arbol)
 	_nueva_pagina()
 	_cabecera("FILE %02d / %02d" % [indice + 1, turno.size()])
 	_panel(pagina, Rect2(32, 121, 1376, 50), Color("#263239"), BORDE, 6)
@@ -110,8 +113,9 @@ func _estudiante(caso: Dictionary) -> void:
 	_panel(pagina, Rect2(48, 515, 300, 145), Color("#172129"), BORDE, 5)
 	etiqueta_intervencion = _texto(pagina, Rect2(62, 523, 270, 20), "HANDING OVER THE PAPERS", 12, DORADO, mono)
 	etiqueta_dialogo = _texto(pagina, Rect2(62, 550, 272, 103), dialogo, 16, TEXTO, null, true)
-	botones_preguntas.append(_boton(pagina, Rect2(48, 674, 146, 42), "Ask to explain", _preguntar.bind("explica"), TEXTO, 15))
-	botones_preguntas.append(_boton(pagina, Rect2(202, 674, 146, 42), "Ask for context", _preguntar.bind("contexto"), TEXTO, 15))
+	var preguntas := conversacion.ofrecidas()
+	botones_preguntas.append(_boton(pagina, Rect2(48, 674, 146, 42), preguntas[0], _preguntar.bind(0), TEXTO, 15))
+	botones_preguntas.append(_boton(pagina, Rect2(202, 674, 146, 42), preguntas[1], _preguntar.bind(1), TEXTO, 15))
 	for boton in botones_preguntas:
 		boton.toggle_mode = true
 
@@ -170,22 +174,30 @@ func _documentos(caso: Dictionary) -> void:
 func _dictamenes() -> void:
 	var barra := _panel(pagina, Rect2(32, 756, 1376, 112), PANEL, BORDE, 7)
 	_texto(barra, Rect2(18, 12, 1290, 25), "RECORD VERDICT", 14, DORADO, mono)
-	var nombres := ["1   Pass", "2   Fail: grade", "3   Fail: AI use", "4   Fail: ID mismatch"]
+	var nombres := ["1   Pass", "2   Fail: grade", "3   Fail: authorship", "4   Fail: ID mismatch"]
 	for opcion in range(nombres.size()):
 		var color := VERDE if opcion == 0 else ROJO
 		var boton := _boton(barra, Rect2(18 + opcion * 338, 48, 326, 46), nombres[opcion], _registrar.bind(opcion), color)
 		botones_dictamen.append(boton)
 
 
-func _preguntar(clave: String) -> void:
-	if dictamen >= 0 or is_instance_valid(reglas):
+func _preguntar(elegida: int) -> void:
+	if dictamen >= 0 or is_instance_valid(reglas) or not conversacion.elegir(elegida):
 		return
-	var caso: Dictionary = turno[indice]
-	dialogo = caso[clave]
-	etiqueta_intervencion.text = "REPLY · EXPLANATION" if clave == "explica" else "REPLY · CONTEXT"
-	etiqueta_dialogo.text = dialogo
-	botones_preguntas[0].set_pressed_no_signal(clave == "explica")
-	botones_preguntas[1].set_pressed_no_signal(clave == "contexto")
+	etiqueta_intervencion.text = conversacion.camino[-1].to_upper()
+	etiqueta_dialogo.text = conversacion.respuesta
+	var siguientes := conversacion.ofrecidas()
+	if siguientes.is_empty():
+		for boton in botones_preguntas:
+			boton.disabled = true
+			boton.hide()
+		_panel(pagina, Rect2(48, 674, 300, 42), Color("#172129"), BORDE, 5)
+		var aviso := _texto(pagina, Rect2(48, 674, 300, 42), "No more questions", 15, TENUE)
+		aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		return
+	for i in range(botones_preguntas.size()):
+		botones_preguntas[i].text = siguientes[i]
+		botones_preguntas[i].set_pressed_no_signal(false)
 
 
 func _registrar(opcion: int) -> void:
@@ -193,6 +205,7 @@ func _registrar(opcion: int) -> void:
 		return
 	dictamen = opcion
 	resultados.append(opcion)
+	conversacion.cerrar()
 	for boton in botones_preguntas:
 		boton.disabled = true
 	for boton in botones_dictamen:
@@ -241,16 +254,20 @@ func _mostrar_balance() -> void:
 		var caso: Dictionary = turno[i]
 		var correcto: bool = resultados[i] == caso.esperado
 		var color := VERDE if correcto else ROJO
+		var pista := Conversacion.pista(caso.arbol)
 		var fila := Panel.new()
-		fila.custom_minimum_size.y = 71
+		fila.custom_minimum_size.y = 71 if pista.is_empty() else 117
 		fila.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		fila.add_theme_stylebox_override("panel", _estilo(Color("#19232a"), BORDE, 5))
 		filas.add_child(fila)
-		_panel(fila, Rect2(1, 9, 3, 53), color)
+		_panel(fila, Rect2(1, 9, 3, fila.custom_minimum_size.y - 18), color)
 		_texto(fila, Rect2(19, 5, 168, 60), caso.nombre, 22, TEXTO, serif)
 		_texto(fila, Rect2(201, 12, 334, 22), "Your verdict · %s" % Expedientes.DICTAMENES[resultados[i]], 16, color)
 		_texto(fila, Rect2(201, 38, 334, 22), "Expected · %s" % Expedientes.DICTAMENES[caso.esperado], 16, TENUE)
 		_texto(fila, Rect2(542, 12, 730, 53), caso.motivo, 17, TEXTO, null, true)
+		if not pista.is_empty():
+			var camino := " › ".join(PackedStringArray(pista.preguntas))
+			_texto(fila, Rect2(542, 66, 730, 44), "%s  —  \"%s\"" % [camino, pista.respuesta], 15, DORADO, null, true)
 
 
 func _reiniciar() -> void:
@@ -272,7 +289,7 @@ func _abrir_reglas() -> void:
 	_texto(ventana, Rect2(32, 117, 616, 28), "Identity", 19, DORADO)
 	_texto(ventana, Rect2(32, 154, 616, 62), "The ID must match the enrollment record in the gradebook. If there is any mismatch, record a fail for ID.", 19, TEXTO, null, true)
 	_texto(ventana, Rect2(32, 222, 616, 28), "Authorship", 19, DORADO)
-	_texto(ventana, Rect2(32, 259, 616, 62), "Fail for AI use if the submission, the history or what the student says backs up the suspicion.", 19, TEXTO, null, true)
+	_texto(ventana, Rect2(32, 259, 616, 62), "Fail for authorship if the exam shows AI use, or if a student graded 5+ says something technically wrong when questioned.", 19, TEXTO, null, true)
 	_texto(ventana, Rect2(32, 327, 616, 28), "Grade and oral review", 19, DORADO)
 	_texto(ventana, Rect2(32, 364, 616, 92), "The pass mark is 5. With 4.5–4.9 you may pass the student if their lab average is at least 8, attendance reaches 80% and their explanation clears up the mistake.", 19, TEXTO, null, true)
 	var cerrar := _boton(ventana, Rect2(415, 454, 233, 48), "Back to the desk", _cerrar_reglas, DORADO)
