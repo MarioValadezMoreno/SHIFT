@@ -12,5 +12,6 @@ Todas con licencia SIL Open Font License 1.1. El texto de cada licencia está en
 
 ## Arte
 
-- `assets/alumnos.jpg` y `assets/profesor.jpg`: retratos aportados por el equipo en el commit 706be8b. Falta anotar su origen y licencia.
+Todas las imágenes y sprites del juego se han generado con IA. Eso incluye `assets/alumnos.jpg` (retratos de los alumnos), `assets/profesor.jpg` (retrato del profesor) y los retratos de `docs/personajes/retratos/`.
+
 - La estética toma como referencia el estilo de *Papers, Please* (Lucas Pope, 3909 LLC), pero no usa ningún recurso de ese juego.
