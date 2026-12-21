@@ -6,7 +6,7 @@ Juego de revisión de exámenes en Godot 4.7 (GDScript tipado). Eres un profesor
 
 - Arrastra los papeles por la mesa.
 - Haz clic en una pregunta del test para recorregirla, o en una respuesta corta para anularla por IA. La calculadora recoge esas correcciones.
-- **PREGUNTAR** saca más diálogo del alumno. **ACEPTAR TRATO** solo aparece si el alumno ofrece uno.
+- Los dos botones de pregunta ("Sobre…") recorren el árbol de conversación del alumno: tras la primera respuesta aparecen dos preguntas nuevas; con la segunda, el árbol se acaba (dos preguntas por alumno). Es ambientación: no cambia el veredicto. **ACEPTAR TRATO** solo aparece si el alumno ofrece uno.
 - Haz clic en una regla de la normativa para señalársela al alumno.
 - Sella con **APTO [1]** o **NO APTO [2]** y pasa al siguiente con **Enter**. F1 muestra el veredicto esperado (solo en builds de depuración) y Esc vuelve al menú.
 
@@ -15,13 +15,14 @@ Juego de revisión de exámenes en Godot 4.7 (GDScript tipado). Eres un profesor
 ```
 autoload/   Events, ContentDB, GameState
 systems/    RuleValidator (la normativa), ExamGenerator (PCG), StudentBrain y behavior_tree/,
+            ConversationTree (árbol de preguntas),
             DayEvaluation (árbol de decisión) y UiKit (paleta, fuentes y tema)
 scenes/     title/, office/ (despacho y DayManager), student/ (alumno y su FSM), documents/, ending/
 data/       exam.json, day.json, balance.json, students.json, moods.json y cases/ (16 casos)
 tests/      test_rules (16 veredictos), test_playthrough (partida completa) y test_ai (IA y PCG)
 ```
 
-Todo el contenido está en `data/`. Para cambiar un caso no hace falta tocar código. Cada caso declara su veredicto en `expected`, y el test comprueba que coincide con el que calcula `RuleValidator`.
+Todo el contenido está en `data/`. Para cambiar un caso no hace falta tocar código. Cada caso declara su veredicto en `expected`, y el test comprueba que coincide con el que calcula `RuleValidator`. Las preguntas van en `dialogue.tree`: dos nodos `{"q": etiqueta, "a": respuesta, "next": [dos nodos]}`. El texto está en español y su traducción, en `autoload/english.po`.
 
 ## IA del juego
 

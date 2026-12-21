@@ -78,9 +78,35 @@
       "Profe, son siete centésimas.",
       "Siete. Centésimas. De nada."
     ],
-    "ask": [
-      "Si le enseño la práctica de colisiones, ¿me las sube?",
-      "Por favor. Mis padres creen que ya he aprobado."
+    "tree": [
+      {
+        "q": "Sobre las centésimas",
+        "a": "Siete centésimas, profe. Eso es redondear y ya.",
+        "next": [
+          {
+            "q": "Sobre redondear",
+            "a": "Si le enseño la práctica de colisiones, ¿me las sube?"
+          },
+          {
+            "q": "Sobre la normativa",
+            "a": "Ya sé lo que pone. Pero la normativa no tiene corazón."
+          }
+        ]
+      },
+      {
+        "q": "Sobre tu casa",
+        "a": "Por favor. Mis padres creen que ya he aprobado.",
+        "next": [
+          {
+            "q": "Sobre tus padres",
+            "a": "Les dije que me había salido bien. No mentí del todo: me salió casi bien."
+          },
+          {
+            "q": "Sobre el verano",
+            "a": "Si voy a la extraordinaria, adiós al viaje de fin de curso."
+          }
+        ]
+      }
     ],
     "approved": [
       "¡Gracias! No se arrepentirá."

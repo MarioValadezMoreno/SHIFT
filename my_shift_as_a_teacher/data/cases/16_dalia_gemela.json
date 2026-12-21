@@ -76,9 +76,35 @@
       "Este es el examen de mi gemela.",
       "Pero revísemelo igual, que somos casi iguales."
     ],
-    "ask": [
-      "Ella no ha podido venir. Le hago el favor.",
-      "Venga, profe, que es fin de jornada."
+    "tree": [
+      {
+        "q": "Sobre tu gemela",
+        "a": "Ella no ha podido venir. Le hago el favor.",
+        "next": [
+          {
+            "q": "Sobre ella",
+            "a": "Se llama Delia. Dalia, Delia. Mis padres no se complicaron."
+          },
+          {
+            "q": "Sobre el parecido",
+            "a": "Somos idénticas. Bueno, ella lleva gafas. Y es más alta."
+          }
+        ]
+      },
+      {
+        "q": "Sobre las prisas",
+        "a": "Venga, profe, que es fin de jornada.",
+        "next": [
+          {
+            "q": "Sobre la normativa",
+            "a": "La normativa es para los exámenes normales. Esto es un favor familiar."
+          },
+          {
+            "q": "Sobre tu examen",
+            "a": "¿El mío? Ese ya lo aprobé. Bueno, creo."
+          }
+        ]
+      }
     ],
     "approved": [
       "¡Se lo diré! Bueno, no se lo diré."

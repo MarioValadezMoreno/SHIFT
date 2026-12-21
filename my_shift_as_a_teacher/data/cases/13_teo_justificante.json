@@ -90,9 +90,35 @@
       "Buenos días. Traigo un justificante del hospital.",
       "Mi madre estuvo ingresada en noviembre."
     ],
-    "ask": [
-      "El día 14 fue el alta. Estuve allí toda la mañana con los papeles.",
-      "No pedí otro justificante. No pensé que hiciera falta."
+    "tree": [
+      {
+        "q": "Sobre el justificante",
+        "a": "Lo firmó la doctora que la atendió. Tiene el sello del hospital.",
+        "next": [
+          {
+            "q": "Sobre las fechas",
+            "a": "El día 14 fue el alta. Estuve allí toda la mañana con los papeles."
+          },
+          {
+            "q": "Sobre otro papel",
+            "a": "No pedí otro justificante. No pensé que hiciera falta."
+          }
+        ]
+      },
+      {
+        "q": "Sobre tu madre",
+        "a": "Ya está en casa. Recuperándose, poco a poco.",
+        "next": [
+          {
+            "q": "Sobre las clases",
+            "a": "Seguí las clases con los apuntes de un compañero."
+          },
+          {
+            "q": "Sobre el examen",
+            "a": "Estudié en la sala de espera. No es el mejor sitio, pero salió."
+          }
+        ]
+      }
     ],
     "approved": [
       "Gracias. De verdad."

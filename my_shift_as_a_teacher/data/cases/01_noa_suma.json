@@ -77,8 +77,35 @@
       "Buenos días. Creo que me sumaron mal...",
       "A mí me salen más puntos que ese {nota_escrita}."
     ],
-    "ask": [
-      "Sume las preguntas una a una, por favor. Yo lo hice tres veces."
+    "tree": [
+      {
+        "q": "Sobre la suma",
+        "a": "Sume las preguntas una a una, por favor. Yo lo hice tres veces.",
+        "next": [
+          {
+            "q": "Sobre tus cuentas",
+            "a": "Las hice con la calculadora del móvil. Y luego a mano, por si acaso."
+          },
+          {
+            "q": "Sobre el corrector",
+            "a": "No digo que lo hiciera mal. Solo que eran muchos exámenes."
+          }
+        ]
+      },
+      {
+        "q": "Sobre la nota",
+        "a": "Solo quiero que esté bien sumado. Lo demás ya lo verá usted.",
+        "next": [
+          {
+            "q": "Sobre las prácticas",
+            "a": "Un 6. No es mucho, pero lo entregué todo a tiempo."
+          },
+          {
+            "q": "Sobre el examen",
+            "a": "El test me salió mejor de lo que pone. Eso seguro."
+          }
+        ]
+      }
     ],
     "approved": [
       "¡Lo sabía! Gracias, profe."

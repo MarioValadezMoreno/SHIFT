@@ -76,9 +76,35 @@
       "Vengo como delegado. Y como alumno.",
       "Tengo un 9 en prácticas, eso tiene que contar."
     ],
-    "ask": [
-      "Si esto sigue así, la clase va a poner una queja colectiva.",
-      "Se lo digo con todo el cariño."
+    "tree": [
+      {
+        "q": "Sobre la clase",
+        "a": "Si esto sigue así, la clase va a poner una queja colectiva.",
+        "next": [
+          {
+            "q": "Sobre la queja",
+            "a": "Se lo digo con todo el cariño."
+          },
+          {
+            "q": "Sobre ser delegado",
+            "a": "Me votaron por unanimidad. Bueno, votaron tres, pero por unanimidad."
+          }
+        ]
+      },
+      {
+        "q": "Sobre las prácticas",
+        "a": "Un 9. El mejor del grupo. Eso compensa cualquier examen.",
+        "next": [
+          {
+            "q": "Sobre el examen",
+            "a": "No me fue bien, vale. Pero el examen era muy largo."
+          },
+          {
+            "q": "Sobre compensar",
+            "a": "¿Mínimo en el examen? Eso no lo dijo nadie en clase."
+          }
+        ]
+      }
     ],
     "approved": [
       "Sabía que era razonable. Se lo diré a la clase."

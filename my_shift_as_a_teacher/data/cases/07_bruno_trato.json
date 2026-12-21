@@ -78,8 +78,35 @@
       "Profe, vengo a proponerle algo.",
       "Usted necesita una web para el grupo de investigación, ¿no?"
     ],
-    "ask": [
-      "Si me sube un punto, se la hago. Gratis. Con animaciones."
+    "tree": [
+      {
+        "q": "Sobre la web",
+        "a": "Si me sube un punto, se la hago. Gratis. Con animaciones.",
+        "next": [
+          {
+            "q": "Sobre el diseño",
+            "a": "Modo oscuro, partículas, un logo que gira. Lo que usted quiera."
+          },
+          {
+            "q": "Sobre el precio",
+            "a": "Normalmente cobro. Para usted, un punto. Es una ganga."
+          }
+        ]
+      },
+      {
+        "q": "Sobre la pregunta 8",
+        "a": "La de los grupos. Me quedó muy bien redactada, ¿verdad?",
+        "next": [
+          {
+            "q": "Sobre la redacción",
+            "a": "Bueno... tuve ayuda. Pero la idea era mía."
+          },
+          {
+            "q": "Sobre la práctica 3",
+            "a": "¿La de los tanques? La hice... en parte. Mi grupo hizo el resto."
+          }
+        ]
+      }
     ],
     "approved": [
       "Trato hecho. Le paso presupuesto... digo, la web."

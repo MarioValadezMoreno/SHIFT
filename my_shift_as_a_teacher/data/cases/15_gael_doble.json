@@ -80,8 +80,35 @@
     "enter": [
       "Me faltó una décima... o eso pone ahí."
     ],
-    "ask": [
-      "La 3 era _physics_process(), ¿no? Puse la c."
+    "tree": [
+      {
+        "q": "Sobre la pregunta 3",
+        "a": "La 3 era _physics_process(), ¿no? Puse la c.",
+        "next": [
+          {
+            "q": "Sobre la física",
+            "a": "Va en _physics_process() porque corre a paso fijo. Así no tiembla."
+          },
+          {
+            "q": "Sobre la suma",
+            "a": "Y la suma tampoco me cuadra. Yo cuento más puntos."
+          }
+        ]
+      },
+      {
+        "q": "Sobre la décima",
+        "a": "Una décima. Lo que pesa un tachón mal puesto.",
+        "next": [
+          {
+            "q": "Sobre las prácticas",
+            "a": "Un 6. Justito, pero cuenta, ¿no?"
+          },
+          {
+            "q": "Sobre la asistencia",
+            "a": "Un 80 % exacto. No falté ni un día más de la cuenta."
+          }
+        ]
+      }
     ],
     "approved": [
       "¡Toma! Gracias por revisarlo todo."

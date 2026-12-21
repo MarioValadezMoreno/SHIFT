@@ -82,8 +82,35 @@
     "enter": [
       "Dormí poquísimo. ¿Esto va rápido?"
     ],
-    "ask": [
-      "¿Faltas? Bueno... los lunes a primera hora no hay quien llegue."
+    "tree": [
+      {
+        "q": "Sobre las faltas",
+        "a": "¿Faltas? Bueno... los lunes a primera hora no hay quien llegue.",
+        "next": [
+          {
+            "q": "Sobre los lunes",
+            "a": "El bus de las siete pasa cuando quiere. Y yo me duermo cuando quiero."
+          },
+          {
+            "q": "Sobre un justificante",
+            "a": "¿Justificante? No... ¿el despertador cuenta?"
+          }
+        ]
+      },
+      {
+        "q": "Sobre el sueño",
+        "a": "Ayer estuve jugando hasta las cuatro. Investigación, ¿eh? Es la asignatura.",
+        "next": [
+          {
+            "q": "Sobre el juego",
+            "a": "Un roguelike. Quería ver cómo hacían la generación procedural."
+          },
+          {
+            "q": "Sobre el examen",
+            "a": "El examen me salió decente. Eso tiene que contar más que las faltas, ¿no?"
+          }
+        ]
+      }
     ],
     "approved": [
       "¡Bien! Ni lo esperaba."

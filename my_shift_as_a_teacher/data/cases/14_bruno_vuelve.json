@@ -91,9 +91,35 @@
       "Otra vez yo. Me olvidé de darle esto.",
       "Un justificante. Totalmente oficial."
     ],
-    "ask": [
-      "¿La firma? Es de... un profesional. Yo mismo.",
-      "La oferta de la web sigue en pie, ¿eh?"
+    "tree": [
+      {
+        "q": "Sobre el justificante",
+        "a": "Indisposición general. Es un diagnóstico muy serio.",
+        "next": [
+          {
+            "q": "Sobre la firma",
+            "a": "¿La firma? Es de... un profesional. Yo mismo."
+          },
+          {
+            "q": "Sobre el sello",
+            "a": "El sello lo hice con una goma de borrar. Queda muy profesional."
+          }
+        ]
+      },
+      {
+        "q": "Sobre la web",
+        "a": "La oferta de la web sigue en pie, ¿eh?",
+        "next": [
+          {
+            "q": "Sobre la oferta",
+            "a": "Ahora con dos idiomas y formulario de contacto. Mejorada."
+          },
+          {
+            "q": "Sobre volver",
+            "a": "Pensé que con un justificante cambiaría todo. Soy optimista."
+          }
+        ]
+      }
     ],
     "approved": [
       "Sabía que nos entenderíamos."

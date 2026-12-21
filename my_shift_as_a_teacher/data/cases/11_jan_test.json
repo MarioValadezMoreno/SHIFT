@@ -77,8 +77,35 @@
     "enter": [
       "La de move_and_collide la tengo bien. Seguro."
     ],
-    "ask": [
-      "Devuelve un KinematicCollision2D. Lo usé en la práctica 3."
+    "tree": [
+      {
+        "q": "Sobre la pregunta 2",
+        "a": "Devuelve un KinematicCollision2D. Lo usé en la práctica 3.",
+        "next": [
+          {
+            "q": "Sobre la colisión",
+            "a": "Si choca, te da un objeto con la normal y el collider. Si no, null."
+          },
+          {
+            "q": "Sobre la práctica 3",
+            "a": "Los tanques rebotaban con la normal de la colisión. Quedó precioso."
+          }
+        ]
+      },
+      {
+        "q": "Sobre el corrector",
+        "a": "Me la tacharon sin mirar. Lo sé.",
+        "next": [
+          {
+            "q": "Sobre tu enfado",
+            "a": "No estoy enfadado. Estoy en lo cierto, que es distinto."
+          },
+          {
+            "q": "Sobre las prácticas",
+            "a": "Un 8,3. Y lo saqué solo, sin grupo."
+          }
+        ]
+      }
     ],
     "approved": [
       "¡Gracias! Sabía que la 2 estaba bien."

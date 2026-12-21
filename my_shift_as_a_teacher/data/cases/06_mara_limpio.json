@@ -72,8 +72,35 @@
     "enter": [
       "Traigo el borrador por si quiere ver cómo llegué a la respuesta."
     ],
-    "ask": [
-      "La 7 la repasé mucho. Me salía hasta en sueños."
+    "tree": [
+      {
+        "q": "Sobre la pregunta 7",
+        "a": "La 7 la repasé mucho. Me salía hasta en sueños.",
+        "next": [
+          {
+            "q": "Sobre la física",
+            "a": "RigidBody2D lo simula el motor. CharacterBody2D lo controlas tú en _physics_process()."
+          },
+          {
+            "q": "Sobre tus sueños",
+            "a": "Soñé que era un CharacterBody2D y no paraba de chocar con las paredes."
+          }
+        ]
+      },
+      {
+        "q": "Sobre el borrador",
+        "a": "Aquí está todo: primero el esquema, luego la respuesta limpia.",
+        "next": [
+          {
+            "q": "Sobre los grupos",
+            "a": "Los grupos los entendí con la práctica 3. Etiquetas y listo."
+          },
+          {
+            "q": "Sobre tu método",
+            "a": "Hago un borrador de todo. Hasta de la lista de la compra."
+          }
+        ]
+      }
     ],
     "approved": [
       "¡Genial! Gracias."

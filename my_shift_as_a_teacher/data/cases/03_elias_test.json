@@ -75,8 +75,35 @@
       "En la 4 puse la b. Juraría que era la b.",
       "Pero me la han tachado."
     ],
-    "ask": [
-      "Mire el solucionario. Es la b, ¿no?"
+    "tree": [
+      {
+        "q": "Sobre la pregunta 4",
+        "a": "Mire el solucionario. Es la b, ¿no?",
+        "next": [
+          {
+            "q": "Sobre el impulso",
+            "a": "Un golpe puntual es un impulso. La fuerza es para algo continuo, como un motor."
+          },
+          {
+            "q": "Sobre la práctica",
+            "a": "En la práctica 2 lo usé para el salto del tanque. Funcionaba."
+          }
+        ]
+      },
+      {
+        "q": "Sobre el tachón",
+        "a": "Alguien la tachó con mucha seguridad. Yo dudé un segundo, pero no.",
+        "next": [
+          {
+            "q": "Sobre el resto",
+            "a": "El resto lo veo bien corregido. Solo esa."
+          },
+          {
+            "q": "Sobre tu nota",
+            "a": "Con esa pregunta cambia bastante. Por eso he venido."
+          }
+        ]
+      }
     ],
     "approved": [
       "Uf. Gracias por mirarlo."

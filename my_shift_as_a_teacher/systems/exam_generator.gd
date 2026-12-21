@@ -160,6 +160,9 @@ static func _resolve_dialogue(dialogue: Dictionary, exam: Dictionary) -> Diction
 	var written: String = UiKit.num(exam["total_written"])
 	var out: Dictionary = {}
 	for k: String in dialogue:
+		if k == "tree":
+			out[k] = (dialogue[k] as Array).duplicate(true)  # el árbol no lleva {nota_escrita}
+			continue
 		var lines: Array = []
 		for line: String in dialogue[k]:
 			lines.append(line.replace("{nota_escrita}", written))

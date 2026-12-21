@@ -78,9 +78,35 @@
     "enter": [
       "Perdone la cara. Trabajo de noche en un almacén."
     ],
-    "ask": [
-      "No llegué a estudiar. Usé el asistente en la 7.",
-      "Lo siento. Necesito aprobar para la beca."
+    "tree": [
+      {
+        "q": "Sobre la pregunta 7",
+        "a": "No llegué a estudiar. Usé el asistente en la 7.",
+        "next": [
+          {
+            "q": "Sobre el asistente",
+            "a": "Le pedí que me lo explicara. Al final copié lo que salió."
+          },
+          {
+            "q": "Sobre el resto",
+            "a": "El test y la 8 son míos. Se nota: tienen menos nota."
+          }
+        ]
+      },
+      {
+        "q": "Sobre tu trabajo",
+        "a": "Turnos de diez de la noche a seis. Vengo directo a clase.",
+        "next": [
+          {
+            "q": "Sobre la beca",
+            "a": "Lo siento. Necesito aprobar para la beca."
+          },
+          {
+            "q": "Sobre dormir",
+            "a": "Duermo en el autobús. Mi récord son cuarenta minutos."
+          }
+        ]
+      }
     ],
     "approved": [
       "No sabe lo que significa esto. Gracias."

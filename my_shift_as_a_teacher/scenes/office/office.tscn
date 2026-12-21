@@ -84,7 +84,7 @@ layout_mode = 0
 offset_left = 6.0
 offset_top = 150.0
 offset_right = 154.0
-offset_bottom = 262.0
+offset_bottom = 246.0
 
 [node name="SpeechLabel" type="Label" parent="Booth/Speech"]
 unique_name_in_owner = true
@@ -96,18 +96,27 @@ vertical_alignment = 0
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 6.0
-offset_top = 266.0
+offset_top = 250.0
 offset_right = 154.0
-offset_bottom = 282.0
+offset_bottom = 266.0
+text = "PREGUNTAR"
+
+[node name="AskButton2" type="Button" parent="Booth"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 270.0
+offset_right = 154.0
+offset_bottom = 286.0
 text = "PREGUNTAR"
 
 [node name="DealButton" type="Button" parent="Booth"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 6.0
-offset_top = 286.0
+offset_top = 290.0
 offset_right = 154.0
-offset_bottom = 302.0
+offset_bottom = 306.0
 text = "ACEPTAR TRATO"
 
 [node name="BribePanel" type="HBoxContainer" parent="Booth"]
@@ -115,9 +124,9 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 0
 offset_left = 6.0
-offset_top = 286.0
+offset_top = 290.0
 offset_right = 154.0
-offset_bottom = 302.0
+offset_bottom = 306.0
 
 [node name="BribeAccept" type="Button" parent="Booth/BribePanel"]
 unique_name_in_owner = true

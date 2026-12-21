@@ -75,8 +75,35 @@
       "Tengo otra clase en cinco minutos.",
       "¿Puedo dejar aquí los papeles?"
     ],
-    "ask": [
-      "¿La matrícula? Será un error de la impresora. Siempre falla."
+    "tree": [
+      {
+        "q": "Sobre la matrícula",
+        "a": "¿La matrícula? Será un error de la impresora. Siempre falla.",
+        "next": [
+          {
+            "q": "Sobre la impresora",
+            "a": "La de conserjería imprime lo que quiere. Una vez me cambió el apellido."
+          },
+          {
+            "q": "Sobre los números",
+            "a": "Cuatro, dos, ocho... se parecen todos, ¿no?"
+          }
+        ]
+      },
+      {
+        "q": "Sobre la prisa",
+        "a": "Tengo Física en cinco minutos y el profesor cierra la puerta.",
+        "next": [
+          {
+            "q": "Sobre el examen",
+            "a": "Es mi letra, ¿eh? Bueno, se parece mucho a mi letra."
+          },
+          {
+            "q": "Sobre los papeles",
+            "a": "Déjelos ahí y ya me dice algo por correo."
+          }
+        ]
+      }
     ],
     "approved": [
       "Gracias. Me voy antes de que cierren el aula."

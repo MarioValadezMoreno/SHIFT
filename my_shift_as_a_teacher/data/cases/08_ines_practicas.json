@@ -75,8 +75,35 @@
       "Sé que el examen no me salió bien.",
       "Pero en prácticas tengo un 9."
     ],
-    "ask": [
-      "¿Las prácticas no cuentan un 30 %?"
+    "tree": [
+      {
+        "q": "Sobre las prácticas",
+        "a": "¿Las prácticas no cuentan un 30 %?",
+        "next": [
+          {
+            "q": "Sobre tu nota",
+            "a": "Un 9. Me pasé muchas tardes en el laboratorio."
+          },
+          {
+            "q": "Sobre la normativa",
+            "a": "Lo pone en la guía: 70 % examen, 30 % prácticas. Lo he mirado."
+          }
+        ]
+      },
+      {
+        "q": "Sobre el examen",
+        "a": "Me puse nerviosa y me quedé en blanco en el test.",
+        "next": [
+          {
+            "q": "Sobre los nervios",
+            "a": "En prácticas programo tranquila. En un examen, no sé por qué, me bloqueo."
+          },
+          {
+            "q": "Sobre repasar",
+            "a": "Pase lo que pase, voy a repasar el test. No quiero que se repita."
+          }
+        ]
+      }
     ],
     "approved": [
       "Gracias por dejarme explicarlo."

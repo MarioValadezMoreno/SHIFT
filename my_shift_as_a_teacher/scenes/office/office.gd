@@ -11,6 +11,7 @@ extends Control
 @onready var _speech_panel: PanelContainer = %Speech
 @onready var _speech: Label = %SpeechLabel
 @onready var _ask: Button = %AskButton
+@onready var _ask2: Button = %AskButton2
 @onready var _deal: Button = %DealButton
 @onready var _bribe_panel: HBoxContainer = %BribePanel
 @onready var _coordinator_note: PanelContainer = %CoordinatorNote
@@ -27,7 +28,7 @@ var _case: Dictionary = {}
 var _case_docs: Array[Document] = []
 var _exam_doc: ExamDoc
 var _calculator: CalculatorDoc
-var _ask_index: int = 0
+var _conversation: ConversationTree
 var _asked: bool = false
 var _deal_accepted: bool = false
 var _stamped: bool = false
@@ -39,7 +40,8 @@ func _ready() -> void:
 	theme = UiKit.build_theme()
 	_style_static_ui()
 	_place_permanent_docs()
-	_ask.pressed.connect(_on_ask)
+	_ask.pressed.connect(_on_ask.bind(0))
+	_ask2.pressed.connect(_on_ask.bind(1))
 	_deal.pressed.connect(_on_deal)
 	_approve.pressed.connect(_stamp.bind(RuleValidator.APTO))
 	_fail.pressed.connect(_stamp.bind(RuleValidator.NO_APTO))
@@ -80,7 +82,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func _on_case_ready(c: Dictionary, index: int, total: int) -> void:
 	_case = c
-	_ask_index = 0
+	_conversation = ConversationTree.new(c["dialogue"].get("tree", []))
 	_asked = false
 	_deal_accepted = false
 	_stamped = false
@@ -93,7 +95,7 @@ func _on_case_ready(c: Dictionary, index: int, total: int) -> void:
 	_bribe_panel.visible = false
 	_coordinator_note.visible = false
 	_say("\n".join(c["dialogue"].get("enter", [])))
-	_ask.disabled = (c["dialogue"].get("ask", []) as Array).is_empty()
+	_show_questions()
 	_deal.visible = not String(c.get("offer", "")).is_empty()
 	_deal.disabled = false
 	_deal.text = UiKit.translate("ACEPTAR TRATO")
@@ -105,15 +107,28 @@ func _on_case_ready(c: Dictionary, index: int, total: int) -> void:
 	_update_debug()
 
 
-func _on_ask() -> void:
-	var lines: Array = _case["dialogue"].get("ask", [])
-	if _ask_index >= lines.size():
+## Elige la pregunta `index` del árbol (0 o 1). Sin argumento, la primera.
+func _on_ask(index: int = 0) -> void:
+	if _stamped:
 		return
-	_say(lines[_ask_index])
-	_ask_index += 1
+	var answer: String = _conversation.choose(index)
+	if answer.is_empty():
+		return
+	_say(answer)
 	_asked = true
-	_ask.disabled = _ask_index >= lines.size()
+	_show_questions()
 	Events.student_asked.emit()
+
+
+## Pone en los botones las preguntas disponibles. Cuando el árbol se acaba, deja uno
+## desactivado que lo dice y oculta el otro.
+func _show_questions() -> void:
+	var options: PackedStringArray = _conversation.options()
+	var buttons: Array[Button] = [_ask, _ask2]
+	for i: int in buttons.size():
+		buttons[i].visible = i < options.size() or (i == 0 and options.is_empty())
+		buttons[i].disabled = i >= options.size()
+		buttons[i].text = options[i].to_upper() if i < options.size() else UiKit.translate("SIN MÁS PREGUNTAS")
 
 
 func _on_deal() -> void:
@@ -131,6 +146,7 @@ func _stamp(verdict: String) -> void:
 	_approve.disabled = true
 	_fail.disabled = true
 	_ask.disabled = true
+	_ask2.disabled = true
 	_deal.disabled = true
 	# El veredicto llega a la máquina de estados por Events.verdict_given: el ánimo cambia
 	# antes de que el árbol de comportamiento decida la reacción.

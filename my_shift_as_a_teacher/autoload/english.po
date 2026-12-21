@@ -810,3 +810,443 @@ msgstr "OUTRAGED"
 msgid "EUFÓRICO"
 msgstr "THRILLED"
 
+
+# Árboles de conversación (PREGUNTAR)
+
+msgid "SIN MÁS PREGUNTAS"
+msgstr "NO MORE QUESTIONS"
+
+msgid "Sobre la suma"
+msgstr "About the sum"
+
+msgid "Sobre tus cuentas"
+msgstr "About your maths"
+
+msgid "Las hice con la calculadora del móvil. Y luego a mano, por si acaso."
+msgstr "I used my phone calculator. Then by hand, just in case."
+
+msgid "Sobre el corrector"
+msgstr "About the marker"
+
+msgid "No digo que lo hiciera mal. Solo que eran muchos exámenes."
+msgstr "I'm not saying they did it wrong. It was just a lot of exams."
+
+msgid "Sobre la nota"
+msgstr "About the grade"
+
+msgid "Solo quiero que esté bien sumado. Lo demás ya lo verá usted."
+msgstr "I just want it added up properly. You can judge the rest."
+
+msgid "Sobre las prácticas"
+msgstr "About your labs"
+
+msgid "Un 6. No es mucho, pero lo entregué todo a tiempo."
+msgstr "A 6. Not much, but I handed everything in on time."
+
+msgid "Sobre el examen"
+msgstr "About the exam"
+
+msgid "El test me salió mejor de lo que pone. Eso seguro."
+msgstr "The quiz went better than that score says. I'm sure of it."
+
+msgid "Sobre las centésimas"
+msgstr "About the points"
+
+msgid "Siete centésimas, profe. Eso es redondear y ya."
+msgstr "Seven hundredths, Professor. Just round it up."
+
+msgid "Sobre redondear"
+msgstr "About rounding"
+
+msgid "Sobre la normativa"
+msgstr "About the rules"
+
+msgid "Ya sé lo que pone. Pero la normativa no tiene corazón."
+msgstr "I know what it says. But the rules don't have a heart."
+
+msgid "Sobre tu casa"
+msgstr "About home"
+
+msgid "Sobre tus padres"
+msgstr "About your parents"
+
+msgid "Les dije que me había salido bien. No mentí del todo: me salió casi bien."
+msgstr "I told them it went well. Not a total lie: it went almost well."
+
+msgid "Sobre el verano"
+msgstr "About the summer"
+
+msgid "Si voy a la extraordinaria, adiós al viaje de fin de curso."
+msgstr "If I have to resit, goodbye end-of-year trip."
+
+msgid "Sobre la pregunta 4"
+msgstr "About question 4"
+
+msgid "Sobre el impulso"
+msgstr "About impulses"
+
+msgid "Un golpe puntual es un impulso. La fuerza es para algo continuo, como un motor."
+msgstr "A single hit is an impulse. Force is for something continuous, like an engine."
+
+msgid "Sobre la práctica"
+msgstr "About the lab"
+
+msgid "En la práctica 2 lo usé para el salto del tanque. Funcionaba."
+msgstr "I used it for the tank's jump in lab 2. It worked."
+
+msgid "Sobre el tachón"
+msgstr "About the cross"
+
+msgid "Alguien la tachó con mucha seguridad. Yo dudé un segundo, pero no."
+msgstr "Someone crossed it out very confidently. I doubted for a second, but no."
+
+msgid "Sobre el resto"
+msgstr "About the rest"
+
+msgid "El resto lo veo bien corregido. Solo esa."
+msgstr "The rest looks fairly marked. Just that one."
+
+msgid "Sobre tu nota"
+msgstr "About your grade"
+
+msgid "Con esa pregunta cambia bastante. Por eso he venido."
+msgstr "That one question makes quite a difference. That's why I came."
+
+msgid "Sobre la pregunta 7"
+msgstr "About question 7"
+
+msgid "Está perfecta. Rigid lo mueve la física, Character lo mueves tú. Fin."
+msgstr "It's perfect. Rigid is moved by physics, Character you move yourself. Done."
+
+msgid "Sobre los corchetes"
+msgstr "About the brackets"
+
+msgid "Sobre tus palabras"
+msgstr "About your wording"
+
+msgid "¿Mis palabras? Son las de cualquiera que sepa Godot."
+msgstr "My wording? It's what anyone who knows Godot would write."
+
+msgid "He sacado lo que he sacado. ¿Algún problema?"
+msgstr "I got what I got. Any problem?"
+
+msgid "Sobre el asistente"
+msgstr "About the assistant"
+
+msgid "Sobre las prisas"
+msgstr "About the rush"
+
+msgid "Tengo cosas que hacer, profe. Esto era un trámite."
+msgstr "I've got things to do, Professor. This was a formality."
+
+msgid "Sobre la matrícula"
+msgstr "About your ID"
+
+msgid "Sobre la impresora"
+msgstr "About the printer"
+
+msgid "La de conserjería imprime lo que quiere. Una vez me cambió el apellido."
+msgstr "The one at reception prints whatever it likes. It once changed my surname."
+
+msgid "Sobre los números"
+msgstr "About the numbers"
+
+msgid "Cuatro, dos, ocho... se parecen todos, ¿no?"
+msgstr "Four, two, eight... they all look alike, right?"
+
+msgid "Sobre la prisa"
+msgstr "About the hurry"
+
+msgid "Tengo Física en cinco minutos y el profesor cierra la puerta."
+msgstr "I've got Physics in five minutes and the teacher locks the door."
+
+msgid "Es mi letra, ¿eh? Bueno, se parece mucho a mi letra."
+msgstr "It's my handwriting, okay? Well, it looks a lot like it."
+
+msgid "Sobre los papeles"
+msgstr "About the papers"
+
+msgid "Déjelos ahí y ya me dice algo por correo."
+msgstr "Just leave them there and email me."
+
+msgid "Sobre la física"
+msgstr "About physics"
+
+msgid "RigidBody2D lo simula el motor. CharacterBody2D lo controlas tú en _physics_process()."
+msgstr "RigidBody2D is simulated by the engine. CharacterBody2D you control in _physics_process()."
+
+msgid "Sobre tus sueños"
+msgstr "About your dreams"
+
+msgid "Soñé que era un CharacterBody2D y no paraba de chocar con las paredes."
+msgstr "I dreamt I was a CharacterBody2D and kept bumping into walls."
+
+msgid "Sobre el borrador"
+msgstr "About the draft"
+
+msgid "Aquí está todo: primero el esquema, luego la respuesta limpia."
+msgstr "It's all here: the outline first, then the clean answer."
+
+msgid "Sobre los grupos"
+msgstr "About groups"
+
+msgid "Los grupos los entendí con la práctica 3. Etiquetas y listo."
+msgstr "Groups clicked for me in lab 3. Tags, and that's it."
+
+msgid "Sobre tu método"
+msgstr "About your method"
+
+msgid "Hago un borrador de todo. Hasta de la lista de la compra."
+msgstr "I draft everything. Even my shopping list."
+
+msgid "Sobre la web"
+msgstr "About the website"
+
+msgid "Sobre el diseño"
+msgstr "About the design"
+
+msgid "Modo oscuro, partículas, un logo que gira. Lo que usted quiera."
+msgstr "Dark mode, particles, a spinning logo. Whatever you want."
+
+msgid "Sobre el precio"
+msgstr "About the price"
+
+msgid "Normalmente cobro. Para usted, un punto. Es una ganga."
+msgstr "Normally I charge. For you, one point. It's a bargain."
+
+msgid "Sobre la pregunta 8"
+msgstr "About question 8"
+
+msgid "La de los grupos. Me quedó muy bien redactada, ¿verdad?"
+msgstr "The groups one. Nicely worded, right?"
+
+msgid "Sobre la redacción"
+msgstr "About the wording"
+
+msgid "Bueno... tuve ayuda. Pero la idea era mía."
+msgstr "Well... I had some help. But the idea was mine."
+
+msgid "Sobre la práctica 3"
+msgstr "About lab 3"
+
+msgid "¿La de los tanques? La hice... en parte. Mi grupo hizo el resto."
+msgstr "The tank one? I did... part of it. My group did the rest."
+
+msgid "Un 9. Me pasé muchas tardes en el laboratorio."
+msgstr "A 9. I spent a lot of afternoons in the lab."
+
+msgid "Lo pone en la guía: 70 % examen, 30 % prácticas. Lo he mirado."
+msgstr "It's in the course guide: 70% exam, 30% labs. I checked."
+
+msgid "Me puse nerviosa y me quedé en blanco en el test."
+msgstr "I got nervous and went blank on the quiz."
+
+msgid "Sobre los nervios"
+msgstr "About the nerves"
+
+msgid "En prácticas programo tranquila. En un examen, no sé por qué, me bloqueo."
+msgstr "In the lab I code calmly. In exams, I don't know why, I freeze."
+
+msgid "Sobre repasar"
+msgstr "About revising"
+
+msgid "Pase lo que pase, voy a repasar el test. No quiero que se repita."
+msgstr "Whatever happens, I'll revise the quiz. I don't want it to happen again."
+
+msgid "Sobre las faltas"
+msgstr "About absences"
+
+msgid "Sobre los lunes"
+msgstr "About Mondays"
+
+msgid "El bus de las siete pasa cuando quiere. Y yo me duermo cuando quiero."
+msgstr "The 7 a.m. bus comes when it feels like it. And I sleep when I feel like it."
+
+msgid "Sobre un justificante"
+msgstr "About a note"
+
+msgid "¿Justificante? No... ¿el despertador cuenta?"
+msgstr "A note? No... does my alarm clock count?"
+
+msgid "Sobre el sueño"
+msgstr "About sleep"
+
+msgid "Ayer estuve jugando hasta las cuatro. Investigación, ¿eh? Es la asignatura."
+msgstr "I played until 4 a.m. yesterday. Research, okay? It's the subject."
+
+msgid "Sobre el juego"
+msgstr "About the game"
+
+msgid "Un roguelike. Quería ver cómo hacían la generación procedural."
+msgstr "A roguelike. I wanted to see how they did procedural generation."
+
+msgid "El examen me salió decente. Eso tiene que contar más que las faltas, ¿no?"
+msgstr "The exam went okay. That should count more than absences, right?"
+
+msgid "Sobre la clase"
+msgstr "About the class"
+
+msgid "Sobre la queja"
+msgstr "About the complaint"
+
+msgid "Sobre ser delegado"
+msgstr "About being rep"
+
+msgid "Me votaron por unanimidad. Bueno, votaron tres, pero por unanimidad."
+msgstr "I was elected unanimously. Well, three people voted, but unanimously."
+
+msgid "Un 9. El mejor del grupo. Eso compensa cualquier examen."
+msgstr "A 9. Best in the group. That makes up for any exam."
+
+msgid "No me fue bien, vale. Pero el examen era muy largo."
+msgstr "It didn't go well, fine. But the exam was very long."
+
+msgid "Sobre compensar"
+msgstr "About making up"
+
+msgid "¿Mínimo en el examen? Eso no lo dijo nadie en clase."
+msgstr "A minimum on the exam? Nobody said that in class."
+
+msgid "Sobre la pregunta 2"
+msgstr "About question 2"
+
+msgid "Sobre la colisión"
+msgstr "About collisions"
+
+msgid "Si choca, te da un objeto con la normal y el collider. Si no, null."
+msgstr "If it hits something, you get an object with the normal and the collider. If not, null."
+
+msgid "Los tanques rebotaban con la normal de la colisión. Quedó precioso."
+msgstr "The tanks bounced off the collision normal. It looked great."
+
+msgid "Me la tacharon sin mirar. Lo sé."
+msgstr "They crossed it out without looking. I know it."
+
+msgid "Sobre tu enfado"
+msgstr "About your temper"
+
+msgid "No estoy enfadado. Estoy en lo cierto, que es distinto."
+msgstr "I'm not angry. I'm right, which is different."
+
+msgid "Un 8,3. Y lo saqué solo, sin grupo."
+msgstr "An 8.3. And I did it alone, no group."
+
+msgid "Le pedí que me lo explicara. Al final copié lo que salió."
+msgstr "I asked it to explain. In the end I copied what came out."
+
+msgid "El test y la 8 son míos. Se nota: tienen menos nota."
+msgstr "The quiz and question 8 are mine. You can tell: they scored lower."
+
+msgid "Sobre tu trabajo"
+msgstr "About your job"
+
+msgid "Turnos de diez de la noche a seis. Vengo directo a clase."
+msgstr "Shifts from 10 p.m. to 6 a.m. I come straight to class."
+
+msgid "Sobre la beca"
+msgstr "About your grant"
+
+msgid "Sobre dormir"
+msgstr "About sleep"
+
+msgid "Duermo en el autobús. Mi récord son cuarenta minutos."
+msgstr "I sleep on the bus. My record is forty minutes."
+
+msgid "Sobre el justificante"
+msgstr "About the note"
+
+msgid "Lo firmó la doctora que la atendió. Tiene el sello del hospital."
+msgstr "The doctor who treated her signed it. It has the hospital stamp."
+
+msgid "Sobre las fechas"
+msgstr "About the dates"
+
+msgid "Sobre otro papel"
+msgstr "About another note"
+
+msgid "Sobre tu madre"
+msgstr "About your mother"
+
+msgid "Ya está en casa. Recuperándose, poco a poco."
+msgstr "She's home now. Recovering, little by little."
+
+msgid "Sobre las clases"
+msgstr "About classes"
+
+msgid "Seguí las clases con los apuntes de un compañero."
+msgstr "I kept up with classes through a classmate's notes."
+
+msgid "Estudié en la sala de espera. No es el mejor sitio, pero salió."
+msgstr "I studied in the waiting room. Not the best place, but it worked out."
+
+msgid "Indisposición general. Es un diagnóstico muy serio."
+msgstr "General indisposition. It's a very serious diagnosis."
+
+msgid "Sobre la firma"
+msgstr "About the signature"
+
+msgid "Sobre el sello"
+msgstr "About the stamp"
+
+msgid "El sello lo hice con una goma de borrar. Queda muy profesional."
+msgstr "I made the stamp with an eraser. Looks very professional."
+
+msgid "Sobre la oferta"
+msgstr "About the offer"
+
+msgid "Ahora con dos idiomas y formulario de contacto. Mejorada."
+msgstr "Now with two languages and a contact form. Upgraded."
+
+msgid "Sobre volver"
+msgstr "About coming back"
+
+msgid "Pensé que con un justificante cambiaría todo. Soy optimista."
+msgstr "I thought a note would change everything. I'm an optimist."
+
+msgid "Sobre la pregunta 3"
+msgstr "About question 3"
+
+msgid "Va en _physics_process() porque corre a paso fijo. Así no tiembla."
+msgstr "It goes in _physics_process() because it runs at a fixed step. No jitter."
+
+msgid "Y la suma tampoco me cuadra. Yo cuento más puntos."
+msgstr "And the total doesn't add up either. I count more points."
+
+msgid "Sobre la décima"
+msgstr "About the tenth"
+
+msgid "Una décima. Lo que pesa un tachón mal puesto."
+msgstr "One tenth. About the weight of a misplaced cross."
+
+msgid "Un 6. Justito, pero cuenta, ¿no?"
+msgstr "A 6. Just enough, but it counts, right?"
+
+msgid "Sobre la asistencia"
+msgstr "About attendance"
+
+msgid "Un 80 % exacto. No falté ni un día más de la cuenta."
+msgstr "Exactly 80%. Not one day more than allowed."
+
+msgid "Sobre tu gemela"
+msgstr "About your twin"
+
+msgid "Sobre ella"
+msgstr "About her"
+
+msgid "Se llama Delia. Dalia, Delia. Mis padres no se complicaron."
+msgstr "Her name's Delia. Dalia, Delia. My parents kept it simple."
+
+msgid "Sobre el parecido"
+msgstr "About the likeness"
+
+msgid "Somos idénticas. Bueno, ella lleva gafas. Y es más alta."
+msgstr "We're identical. Well, she wears glasses. And she's taller."
+
+msgid "La normativa es para los exámenes normales. Esto es un favor familiar."
+msgstr "The rules are for normal exams. This is a family favour."
+
+msgid "Sobre tu examen"
+msgstr "About your exam"
+
+msgid "¿El mío? Ese ya lo aprobé. Bueno, creo."
+msgstr "Mine? I already passed that. Well, I think so."
