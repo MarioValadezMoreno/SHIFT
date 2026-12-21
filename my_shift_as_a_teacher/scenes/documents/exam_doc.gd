@@ -14,7 +14,7 @@ var _test_rows: Array[Control] = []
 
 
 func _init(exam: Dictionary) -> void:
-	super("EXAMEN · DESARROLLO DE VIDEOJUEGOS", 200)
+	super(UiKit.translate("EXAMEN · DESARROLLO DE VIDEOJUEGOS"), 200)
 	_exam = exam
 	add_line("%s   %s" % [exam["name"], exam["student_id"]], UiKit.BLUE_INK)
 	add_rule()
@@ -33,7 +33,7 @@ func _init(exam: Dictionary) -> void:
 	total.add_child(spacer)
 	total.add_child(UiKit.label(UiKit.num(exam["total_written"]), &"type", 16, UiKit.RED))
 	body.add_child(total)
-	add_line("Clic en una pregunta: recorregir o anular por IA", UiKit.INK_SOFT, &"body", 8)
+	add_line(UiKit.translate("Clic en una pregunta: recorregir o anular por IA"), UiKit.INK_SOFT, &"body", 8)
 	var noise := ExamNoise.new()
 	noise.name = "Noise"
 	overlay.add_child(noise)
@@ -121,11 +121,11 @@ func _on_short_click(event: InputEvent, n: int) -> void:
 	if _struck.has(n):
 		_struck.erase(n)
 		answer.add_theme_color_override(&"font_color", UiKit.BLUE_INK)
-		answer.text = answer.text.trim_prefix("[ANULADA IA] ")
+		answer.text = answer.text.trim_prefix(UiKit.translate("[ANULADA IA] "))
 	else:
 		_struck[n] = true
 		answer.add_theme_color_override(&"font_color", UiKit.PAPER_LINE)
-		answer.text = "[ANULADA IA] " + answer.text
+		answer.text = UiKit.translate("[ANULADA IA] ") + answer.text
 		Events.ai_flagged.emit(n, _is_ai(n))
 	accept_event()
 	changed.emit()

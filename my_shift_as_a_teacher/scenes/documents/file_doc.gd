@@ -4,7 +4,7 @@ extends Document
 
 
 func _init(file: Dictionary, portrait: Texture2D) -> void:
-	super("FICHA DEL ALUMNO", 112, Color("#c9d2c4"))
+	super(UiKit.translate("FICHA DEL ALUMNO"), 112, Color("#c9d2c4"))
 	var row := HBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override(&"separation", 4)
@@ -19,9 +19,9 @@ func _init(file: Dictionary, portrait: Texture2D) -> void:
 	var data := VBoxContainer.new()
 	data.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	data.add_theme_constant_override(&"separation", 0)
-	data.add_child(UiKit.label("NOMBRE", &"head", 8, UiKit.INK_SOFT))
+	data.add_child(UiKit.label(UiKit.translate("NOMBRE"), &"head", 8, UiKit.INK_SOFT))
 	data.add_child(UiKit.label(file["name"], &"body", 8, UiKit.INK, true))
-	data.add_child(UiKit.label("MATRÍCULA", &"head", 8, UiKit.INK_SOFT))
+	data.add_child(UiKit.label(UiKit.translate("MATRÍCULA"), &"head", 8, UiKit.INK_SOFT))
 	data.add_child(UiKit.label(file["student_id"], &"body", 8, UiKit.INK))
 	data.custom_minimum_size.x = 74
 	row.add_child(data)

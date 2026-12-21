@@ -12,15 +12,15 @@ const RULE_TEXT := {
 
 
 func _init(rules: Array) -> void:
-	super("NORMATIVA DEL DEPARTAMENTO", 150, Color("#b9c4c9"))
+	super(UiKit.translate("NORMATIVA DEL DEPARTAMENTO"), 150, Color("#b9c4c9"))
 	for rule: Dictionary in rules:
-		var line: Label = add_line("· " + RULE_TEXT.get(rule["id"], rule["id"]), UiKit.INK, &"body", 8, true)
+		var line: Label = add_line("· " + tr(RULE_TEXT.get(rule["id"], rule["id"])), UiKit.INK, &"body", 8, true)
 		line.custom_minimum_size.x = 140
 		line.mouse_filter = Control.MOUSE_FILTER_STOP
 		line.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		line.tooltip_text = "Clic: señalarle esta regla al alumno"
+		line.tooltip_text = UiKit.translate("Clic: señalarle esta regla al alumno")
 		line.gui_input.connect(_on_rule_click.bind(String(rule["id"]), line))
-	add_line("Clic en una regla: señalársela al alumno", UiKit.INK_SOFT, &"body", 8)
+	add_line(UiKit.translate("Clic en una regla: señalársela al alumno"), UiKit.INK_SOFT, &"body", 8)
 
 
 func _on_rule_click(event: InputEvent, rule_id: String, line: Label) -> void:

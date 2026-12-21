@@ -1,0 +1,812 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "day.json cita un caso que no existe: %s"
+msgstr "day.json references a missing case: %s"
+
+msgid "%s: falta la clave '%s'"
+msgstr "%s: missing key '%s'"
+
+msgid "%s: falta el documento '%s'"
+msgstr "%s: missing document '%s'"
+
+msgid "%s: alumno desconocido '%s'"
+msgstr "%s: unknown student '%s'"
+
+msgid "JSON inválido o vacío: %s"
+msgstr "Invalid or empty JSON: %s"
+
+msgid "Expediente abierto"
+msgstr "Under investigation"
+
+msgid "El departamento revisa tus revisiones. La reputación ha caído por debajo de 20 y te apartan de la asignatura."
+msgstr "The department is investigating your decisions. Your reputation fell below 20 and you've been taken off the course."
+
+msgid "Asignatura retirada"
+msgstr "Course reassigned"
+
+msgid "Las encuestas docentes se hunden por debajo de 20. El decanato reasigna tu grupo a otra persona."
+msgstr "Your student ratings fell below 20. The dean assigned your class to someone else."
+
+msgid "Revisión con criterio"
+msgstr "Sound judgment"
+
+msgid "Te renuevan el contrato y los alumnos siguen pidiendo tutoría. Lo más difícil: cumplir la norma sin perder a nadie."
+msgstr "Your contract is renewed and students still come to office hours. The hardest part was following the rules without losing anyone."
+
+msgid "Plaza fija, despacho vacío"
+msgstr "Tenure, empty office"
+
+msgid "El departamento te renueva. Ningún alumno vuelve a pedirte tutoría."
+msgstr "The department renews your contract. No student ever comes to office hours again."
+
+msgid "El profe de los aprobados"
+msgstr "The easy grader"
+
+msgid "Los alumnos te adoran. El departamento te asigna el grupo de las 8:00 en el campus más lejano."
+msgstr "Students adore you. The department gives you the 8 a.m. class on the most distant campus."
+
+msgid "Álex aprobó por siete centésimas y se lo contó a toda la promoción."
+msgstr "Álex passed by seven hundredths of a point and told the whole year."
+
+msgid "Álex aprobó en la extraordinaria con un 6,2. Dice que fue gracias a usted."
+msgstr "Álex got a 6.2 on the resit. He says he owes it to you."
+
+msgid "La web del grupo de investigación salió con modo oscuro. La auditoría también."
+msgstr "The research group's website launched with dark mode. So did the audit."
+
+msgid "La queja colectiva de Hugo llegó al decanato con 40 firmas."
+msgstr "Hugo's petition reached the dean with 40 signatures."
+
+msgid "Teo aprobó. Su madre ya está en casa."
+msgstr "Teo passed. His mother is home now."
+
+msgid "Teo aprobó en la extraordinaria. Su madre ya está en casa."
+msgstr "Teo passed the resit. His mother is home now."
+
+msgid "APTO"
+msgstr "PASS"
+
+msgid "RigidBody2D lo mueve la física. CharacterBody2D lo mueves tú con move_and_slide()."
+msgstr "Physics moves RigidBody2D. You move CharacterBody2D with move_and_slide()."
+
+msgid "Para tener los nodos ordenados en carpetas."
+msgstr "To keep nodes organized in folders."
+
+msgid "Buenos días. Creo que me sumaron mal..."
+msgstr "Morning. I think my score was added up wrong..."
+
+msgid "A mí me salen más puntos que ese {nota_escrita}."
+msgstr "I get more than {nota_escrita} when I add it up."
+
+msgid "Sume las preguntas una a una, por favor. Yo lo hice tres veces."
+msgstr "Please add up each question. I did it three times."
+
+msgid "¡Lo sabía! Gracias, profe."
+msgstr "I knew it! Thanks, Professor."
+
+msgid "Pues yo sigo sin entender la suma..."
+msgstr "I still don't see how that adds up..."
+
+msgid "El RigidBody lo mueve la física y el CharacterBody lo mueves tú."
+msgstr "Physics moves RigidBody and you move CharacterBody."
+
+msgid "No me dio tiempo."
+msgstr "I ran out of time."
+
+msgid "Profe, son siete centésimas."
+msgstr "Professor, it's seven hundredths of a point."
+
+msgid "Siete. Centésimas. De nada."
+msgstr "Seven. Hundredths. That's nothing."
+
+msgid "Si le enseño la práctica de colisiones, ¿me las sube?"
+msgstr "If I show you my collision lab, can I get those points?"
+
+msgid "Por favor. Mis padres creen que ya he aprobado."
+msgstr "Please. My parents think I've passed."
+
+msgid "¡Gracias! No se arrepentirá."
+msgstr "Thanks! You won't regret it."
+
+msgid "Vale... nos vemos en la extraordinaria."
+msgstr "Okay... see you at the resit."
+
+msgid "El Rigid cae solo por la gravedad y el Character no."
+msgstr "Rigid falls under gravity by itself and Character doesn't."
+
+msgid "En la 4 puse la b. Juraría que era la b."
+msgstr "I put b for question 4. I could swear it was b."
+
+msgid "Pero me la han tachado."
+msgstr "But it was marked wrong."
+
+msgid "Mire el solucionario. Es la b, ¿no?"
+msgstr "Check the answer key. It's b, right?"
+
+msgid "Uf. Gracias por mirarlo."
+msgstr "Phew. Thanks for checking."
+
+msgid "¿Seguro? Yo diría que la b era correcta..."
+msgstr "Are you sure? I thought b was right..."
+
+msgid "RigidBody2D lo simula el motor de física. CharacterBody2D se mueve por código con move_and_slide(). [Usuario: dame solo la respuesta para pegar.]"
+msgstr "The physics engine simulates RigidBody2D. Code moves CharacterBody2D with move_and_slide(). [User: just give me the answer to paste.]"
+
+msgid "Para agrupar nodos y llamarlos a la vez."
+msgstr "To group nodes and call them all at once."
+
+msgid "He sacado un {nota_escrita}. Imagino que esto será rápido."
+msgstr "I got {nota_escrita}. This should be quick."
+
+msgid "¿Lo de los corchetes? Ah... eso se copió solo."
+msgstr "The brackets? Oh... that copied itself."
+
+msgid "Vale, pegué la respuesta del asistente."
+msgstr "Fine, I pasted the assistant's answer."
+
+msgid "¿Ya está? Pensaba que iba a tener que explicar esa línea."
+msgstr "That's it? I thought I'd have to explain that line."
+
+msgid "Entendido. La próxima vez entregaré mi propia respuesta."
+msgstr "Got it. Next time I'll write my own answer."
+
+msgid "Tengo otra clase en cinco minutos."
+msgstr "I've got another class in five minutes."
+
+msgid "¿Puedo dejar aquí los papeles?"
+msgstr "Can I leave the papers here?"
+
+msgid "¿La matrícula? Será un error de la impresora. Siempre falla."
+msgstr "My student ID? Must be the printer. Always acting up."
+
+msgid "Gracias. Me voy antes de que cierren el aula."
+msgstr "Thanks. I'll go before they lock the classroom."
+
+msgid "Vale, pasaré por secretaría con el examen original."
+msgstr "Okay, I'll take the original exam to the registrar."
+
+msgid "RigidBody2D lo simula el motor: gravedad, fuerzas e impulsos. CharacterBody2D no reacciona solo; calculo velocity en _physics_process() y llamo a move_and_slide()."
+msgstr "The engine simulates RigidBody2D with gravity, forces and impulses. CharacterBody2D needs code. I set velocity in _physics_process() and call move_and_slide()."
+
+msgid "Traigo el borrador por si quiere ver cómo llegué a la respuesta."
+msgstr "I brought my draft in case you want to see my reasoning."
+
+msgid "La 7 la repasé mucho. Me salía hasta en sueños."
+msgstr "I studied question 7 so much I dreamed about it."
+
+msgid "¡Genial! Gracias."
+msgstr "Great! Thanks."
+
+msgid "¿Qué? Pero si la escribí yo..."
+msgstr "What? But I wrote it myself..."
+
+msgid "Aceptar la web a cambio de un punto"
+msgstr "Trade a point for a website"
+
+msgid "El rígido cae y el otro no."
+msgstr "The rigid one falls and the other doesn't."
+
+msgid "Profe, vengo a proponerle algo."
+msgstr "Professor, I have a proposal."
+
+msgid "Usted necesita una web para el grupo de investigación, ¿no?"
+msgstr "Your research group needs a website, right?"
+
+msgid "Si me sube un punto, se la hago. Gratis. Con animaciones."
+msgstr "Give me one more point and I'll build it. Free. With animations."
+
+msgid "Trato hecho. Le paso presupuesto... digo, la web."
+msgstr "Deal. I'll send you the quote... I mean, the site."
+
+msgid "Usted se lo pierde. La web iba a tener modo oscuro."
+msgstr "Your loss. It was going to have dark mode."
+
+msgid "RigidBody: física. CharacterBody: tú, con move_and_slide()."
+msgstr "RigidBody: physics. CharacterBody: you, with move_and_slide()."
+
+msgid "Sé que el examen no me salió bien."
+msgstr "I know the exam didn't go well."
+
+msgid "Pero en prácticas tengo un 9."
+msgstr "But I got a 9 on my labs."
+
+msgid "¿Las prácticas no cuentan un 30 %?"
+msgstr "Aren't labs worth 30%?"
+
+msgid "Gracias por dejarme explicarlo."
+msgstr "Thanks for letting me explain."
+
+msgid "Lo entiendo. Repasaré el examen."
+msgstr "I understand. I'll go over the exam."
+
+msgid "Dormí poquísimo. ¿Esto va rápido?"
+msgstr "I barely slept. Will this take long?"
+
+msgid "¿Faltas? Bueno... los lunes a primera hora no hay quien llegue."
+msgstr "Absences? Well... nobody makes it to early Monday classes."
+
+msgid "¡Bien! Ni lo esperaba."
+msgstr "Yes! Didn't see that coming."
+
+msgid "Ya. Los lunes, siempre los lunes."
+msgstr "Right. Mondays. Always Mondays."
+
+msgid "Vengo como delegado. Y como alumno."
+msgstr "I'm here as class rep. And as a student."
+
+msgid "Tengo un 9 en prácticas, eso tiene que contar."
+msgstr "I got a 9 on my labs. That has to count."
+
+msgid "Si esto sigue así, la clase va a poner una queja colectiva."
+msgstr "If this keeps up, the whole class will file a complaint."
+
+msgid "Se lo digo con todo el cariño."
+msgstr "With all due respect, of course."
+
+msgid "Sabía que era razonable. Se lo diré a la clase."
+msgstr "I knew you'd be reasonable. I'll tell the class."
+
+msgid "Muy bien. Hablaré con la clase."
+msgstr "Fine. I'll talk to the class."
+
+msgid "La de move_and_collide la tengo bien. Seguro."
+msgstr "I got the move_and_collide one right. I'm sure."
+
+msgid "Devuelve un KinematicCollision2D. Lo usé en la práctica 3."
+msgstr "It returns a KinematicCollision2D. I used it in lab 3."
+
+msgid "¡Gracias! Sabía que la 2 estaba bien."
+msgstr "Thanks! I knew I got question 2 right."
+
+msgid "Pues yo sigo pensando que la 2 era la b."
+msgstr "I still think question 2 was b."
+
+msgid "Como modelo de lenguaje no puedo ejecutar Godot, pero RigidBody2D usa física y CharacterBody2D se controla por código."
+msgstr "As a language model I can't run Godot, but RigidBody2D uses physics and CharacterBody2D is controlled by code."
+
+msgid "Perdone la cara. Trabajo de noche en un almacén."
+msgstr "Sorry I look so tired. I work nights at a warehouse."
+
+msgid "No llegué a estudiar. Usé el asistente en la 7."
+msgstr "I had no time to study. I used the assistant on question 7."
+
+msgid "Lo siento. Necesito aprobar para la beca."
+msgstr "I'm sorry. I need to pass to keep my scholarship."
+
+msgid "No sabe lo que significa esto. Gracias."
+msgstr "You have no idea what this means. Thank you."
+
+msgid "Lo entiendo. Intentaré cambiar turnos para la extraordinaria."
+msgstr "I understand. I'll try to swap shifts for the resit."
+
+msgid "Para agrupar enemigos y llamarlos a la vez."
+msgstr "Tag nodes to find them without checking their class. Example: the \"enemies\" group."
+
+msgid "Acompañamiento a familiar hospitalizado"
+msgstr "Visiting a hospitalized relative"
+
+msgid "Hospital Clínico · Admisión"
+msgstr "University Hospital · Admissions"
+
+msgid "Dra. M. Ibarra"
+msgstr "Dr. M. Ibarra"
+
+msgid "Buenos días. Traigo un justificante del hospital."
+msgstr "Morning. I have a note from the hospital."
+
+msgid "Mi madre estuvo ingresada en noviembre."
+msgstr "My mother was in hospital in November."
+
+msgid "El día 14 fue el alta. Estuve allí toda la mañana con los papeles."
+msgstr "She was discharged on the 14th. I spent all morning doing paperwork."
+
+msgid "No pedí otro justificante. No pensé que hiciera falta."
+msgstr "I didn't ask for another note. I didn't think I'd need it."
+
+msgid "Gracias. De verdad."
+msgstr "Thank you. Really."
+
+msgid "Lo entiendo. Me presentaré a la extraordinaria."
+msgstr "I understand. I'll take the resit."
+
+msgid "Aceptar la web otra vez"
+msgstr "Accept the website again"
+
+msgid "Indisposición general"
+msgstr "General illness"
+
+msgid "Otra vez yo. Me olvidé de darle esto."
+msgstr "Me again. I forgot to give you this."
+
+msgid "Un justificante. Totalmente oficial."
+msgstr "A doctor's note. Totally official."
+
+msgid "¿La firma? Es de... un profesional. Yo mismo."
+msgstr "The signature? It's from... a professional. Me."
+
+msgid "La oferta de la web sigue en pie, ¿eh?"
+msgstr "The website offer still stands, you know."
+
+msgid "Sabía que nos entenderíamos."
+msgstr "I knew we'd see eye to eye."
+
+msgid "Hay que ver qué poca flexibilidad."
+msgstr "A little flexibility wouldn't hurt."
+
+msgid "RigidBody2D usa la física; CharacterBody2D, move_and_slide()."
+msgstr "RigidBody2D uses physics. CharacterBody2D uses move_and_slide()."
+
+msgid "Me faltó una décima... o eso pone ahí."
+msgstr "I was a tenth short... at least that's what it says."
+
+msgid "La 3 era _physics_process(), ¿no? Puse la c."
+msgstr "Question 3 was _physics_process(), right? I put c."
+
+msgid "¡Toma! Gracias por revisarlo todo."
+msgstr "Yes! Thanks for checking everything."
+
+msgid "Vaya. Pensé que había algo más."
+msgstr "Oh. I thought there was more to it."
+
+msgid "Este es el examen de mi gemela."
+msgstr "This is my twin sister's exam."
+
+msgid "Pero revísemelo igual, que somos casi iguales."
+msgstr "But review it anyway. We're practically identical."
+
+msgid "Ella no ha podido venir. Le hago el favor."
+msgstr "She couldn't come. I'm doing her a favor."
+
+msgid "Venga, profe, que es fin de jornada."
+msgstr "Come on, Professor. It's the end of the day."
+
+msgid "¡Se lo diré! Bueno, no se lo diré."
+msgstr "I'll tell her! Actually, maybe I won't."
+
+msgid "Vale, vale. Que venga ella."
+msgstr "Fine, fine. She can come herself."
+
+msgid "Desarrollo de Videojuegos · Examen parcial"
+msgstr "Game Development · Midterm"
+
+msgid "¿Qué etapa del pipeline ejecuta un hilo por píxel?"
+msgstr "Which stage runs once per pixel?"
+
+msgid "Rasterizador"
+msgstr "Rasterizer"
+
+msgid "¿Qué devuelve move_and_collide()?"
+msgstr "Return type of move_and_collide()?"
+
+msgid "Un bool"
+msgstr "A bool"
+
+msgid "Un KinematicCollision2D"
+msgstr "A KinematicCollision2D"
+
+msgid "Un Vector2"
+msgstr "A Vector2"
+
+msgid "Nada"
+msgstr "Nothing"
+
+msgid "¿Dónde se llama a move_and_slide()?"
+msgstr "Where to call move_and_slide()?"
+
+msgid "Golpe puntual sobre un RigidBody2D:"
+msgstr "A single hit on a RigidBody2D:"
+
+msgid "Juego de la Vida: célula viva con 4+ vecinas..."
+msgstr "Life: live cell, 4+ neighbors..."
+
+msgid "Sobrevive"
+msgstr "Survives"
+
+msgid "Muere"
+msgstr "Dies"
+
+msgid "Se reproduce"
+msgstr "Reproduces"
+
+msgid "No cambia"
+msgstr "Stays the same"
+
+msgid "¿Qué función elimina un nodo instanciado?"
+msgstr "Which call deletes a node?"
+
+msgid "Diferencia entre CharacterBody2D y RigidBody2D"
+msgstr "Compare CharacterBody2D and RigidBody2D"
+
+msgid "RigidBody2D: lo mueve el motor de física. CharacterBody2D: lo mueves tú con move_and_slide() o move_and_collide()."
+msgstr "The physics engine moves RigidBody2D. You move CharacterBody2D with move_and_slide() or move_and_collide()."
+
+msgid "¿Para qué sirven los grupos en Godot? Pon un ejemplo"
+msgstr "Godot groups: purpose and example?"
+
+msgid "Etiquetar nodos para identificarlos sin comprobar su clase. Ej.: grupos Ground, Tank y Enemy (práctica 3)."
+msgstr "Tag nodes to identify them without checking their class. Example: Ground, Tank and Enemy groups (lab 3)."
+
+msgid "Vale, así sí."
+msgstr "Okay, that works."
+
+msgid "Bien. Siga, siga."
+msgstr "Good. Go on."
+
+msgid "Uf. Menos mal."
+msgstr "Phew. What a relief."
+
+msgid "Vale... respiro."
+msgstr "Okay... I can breathe."
+
+msgid "Eso ya me gusta más."
+msgstr "That's more like it."
+
+msgid "Por fin algo con sentido."
+msgstr "Finally, something that makes sense."
+
+msgid "¿Pasa algo con eso?"
+msgstr "Is something wrong with that?"
+
+msgid "Eh... ¿está todo bien?"
+msgstr "Uh... is everything okay?"
+
+msgid "No, no, espere, puedo explicarlo."
+msgstr "No, wait, I can explain."
+
+msgid "Por favor, mírelo otra vez."
+msgstr "Please look again."
+
+msgid "¿Qué insinúa?"
+msgstr "What are you implying?"
+
+msgid "Mire bien antes de decir nada."
+msgstr "Look carefully before you say anything."
+
+msgid "Eso no es justo."
+msgstr "That's unfair."
+
+msgid "Perdone, pero no estoy de acuerdo."
+msgstr "Sorry, but I disagree."
+
+msgid "¡No me puede hacer esto!"
+msgstr "You can't do this to me!"
+
+msgid "¿Me está acusando a mí?"
+msgstr "Are you accusing me?"
+
+msgid "¡Esto es una vergüenza!"
+msgstr "This is outrageous!"
+
+msgid "Pienso reclamar. Ya."
+msgstr "I'm filing a complaint. Now."
+
+msgid "¡Genial!"
+msgstr "Great!"
+
+msgid "¡Qué bien!"
+msgstr "Awesome!"
+
+msgid "¡Gracias, gracias!"
+msgstr "Thank you, thank you!"
+
+msgid "¡Sí! ¡Sí!"
+msgstr "Yes! Yes!"
+
+msgid "Lo sabía."
+msgstr "I knew it."
+
+msgid "Como tenía que ser."
+msgstr "As it should be."
+
+msgid "No lo veo justo, pero lo acepto."
+msgstr "I don't think it's fair, but I'll accept it."
+
+msgid "Por favor... ¿no hay nada que pueda hacer?"
+msgstr "Please... is there anything I can do?"
+
+msgid "Se lo suplico, revíselo otra vez."
+msgstr "I'm begging you, check again."
+
+msgid "Esto no se va a quedar así."
+msgstr "You haven't heard the last of this."
+
+msgid "Quiero que conste mi protesta."
+msgstr "I want my objection on record."
+
+msgid "¿Y si lo arreglamos de otra forma?"
+msgstr "What if we settled this another way?"
+
+msgid "Mire... tengo dos entradas para el concierto del viernes. Son suyas si me pone el APTO."
+msgstr "Look... I have two tickets for Friday's concert. They're yours if you pass me."
+
+msgid "Le traigo café toda la semana. Toda. A cambio de ese APTO."
+msgstr "I'll bring you coffee all week. Every day. Just give me a pass."
+
+msgid "Le pago las clases particulares de su hijo. Usted me pone el APTO."
+msgstr "I'll pay for your kid's tutoring. You give me a pass."
+
+msgid "Nadie se enterará."
+msgstr "Nobody will know."
+
+msgid "¡Gracias! Nadie se enterará, se lo juro."
+msgstr "Thanks! Nobody will know, I swear."
+
+msgid "Entendido. Perdone."
+msgstr "Understood. Sorry."
+
+msgid "Vale... vale. Perdone, no sé qué me ha pasado."
+msgstr "Okay... okay. Sorry, I don't know what came over me."
+
+msgid "Usted sabrá lo que hace."
+msgstr "It's your call."
+
+msgid "Quiero que lo revise el coordinador."
+msgstr "I want the coordinator to review this."
+
+msgid "Voy a hablar con el coordinador. Ahora mismo."
+msgstr "I'm going to the coordinator. Right now."
+
+msgid "¡Que venga el coordinador! ¡Ya!"
+msgstr "Get the coordinator! Now!"
+
+msgid "SOLUCIONARIO"
+msgstr "ANSWER KEY"
+
+msgid "Test (1 pt): "
+msgstr "Quiz (1 pt): "
+
+msgid "CALCULADORA"
+msgstr "CALCULATOR"
+
+msgid "Suma:  --"
+msgstr "Sum:  --"
+
+msgid "CALCULAR"
+msgstr "CALCULATE"
+
+msgid "Suma:  %s"
+msgstr "Sum:  %s"
+
+msgid "EXAMEN · DESARROLLO DE VIDEOJUEGOS"
+msgstr "EXAM · GAME DEVELOPMENT"
+
+msgid "Clic en una pregunta: recorregir o anular por IA"
+msgstr "Click a question to regrade or void for AI use"
+
+msgid "[ANULADA IA] "
+msgstr "[AI VOID] "
+
+msgid "JUSTIFICANTE"
+msgstr "EXCUSE NOTE"
+
+msgid "Del %s al %s"
+msgstr "From %s to %s"
+
+msgid "Firma: %s"
+msgstr "Signed: %s"
+
+msgid "[ SELLO OFICIAL ]"
+msgstr "[ OFFICIAL SEAL ]"
+
+msgid "FICHA DEL ALUMNO"
+msgstr "STUDENT FILE"
+
+msgid "NOMBRE"
+msgstr "NAME"
+
+msgid "MATRÍCULA"
+msgstr "STUDENT ID"
+
+msgid "NOTA: final = 0,7 x examen + 0,3 x prácticas. APTO si final >= 5 y examen >= 4."
+msgstr "GRADE: final = 0.7 x exam + 0.3 x labs. PASS if final >= 5 and exam >= 4."
+
+msgid "IA: una respuesta hecha con IA vale 0. Recalcula la nota."
+msgstr "AI: give AI answers 0 points. Recalculate the grade."
+
+msgid "IDENTIDAD: nombre y matrícula del examen = ficha. Si no, NO APTO."
+msgstr "IDENTITY: exam name and ID must match the file or it's a FAIL."
+
+msgid "ASISTENCIA: menos del 80 % es NO APTO salvo justificante oficial que cubra todas las faltas."
+msgstr "ATTENDANCE: below 80% is a FAIL unless an official note covers all absences."
+
+msgid "NORMATIVA DEL DEPARTAMENTO"
+msgstr "DEPARTMENT RULES"
+
+msgid "Clic: señalarle esta regla al alumno"
+msgstr "Click to cite this rule to the student"
+
+msgid "Clic en una regla: señalársela al alumno"
+msgstr "Click a rule to cite it to the student"
+
+msgid "SEGUIMIENTO"
+msgstr "CLASS RECORD"
+
+msgid "Prácticas: %s / 10"
+msgstr "Labs: %s / 10"
+
+msgid "Asistencia: %d %%"
+msgstr "Attendance: %d %%"
+
+msgid "Sin faltas"
+msgstr "No absences"
+
+msgid "Faltas:"
+msgstr "Absences:"
+
+msgid "%d/%d dictámenes según la normativa · %s\nReputación %d · Encuestas %d · Avisos %d%s"
+msgstr "%d/%d correct decisions · %s\nReputation %d · Ratings %d · Warnings %d%s"
+
+msgid "\nAlumnos sin atender: %d"
+msgstr "\nStudents left waiting: %d"
+
+msgid "Informe del coordinador: "
+msgstr "Coordinator's report: "
+
+msgid "se acabó la jornada a las 14:00"
+msgstr "shift ended at 14:00"
+
+msgid "partida terminada antes de tiempo"
+msgstr "game ended early"
+
+msgid "jornada completada"
+msgstr "shift complete"
+
+msgid "Correcto"
+msgstr "Correct"
+
+msgid "Norma: %s"
+msgstr "Rule: %s"
+
+msgid "NO APTO"
+msgstr "FAIL"
+
+msgid "NOTA DE LA JORNADA"
+msgstr "SHIFT GRADE"
+
+msgid "REPETIR JORNADA"
+msgstr "RETRY SHIFT"
+
+msgid "VOLVER AL MENÚ"
+msgstr "MAIN MENU"
+
+msgid "ALUMNO %d/%d"
+msgstr "STUDENT %d/%d"
+
+msgid "EN LA PUERTA: %d"
+msgstr "WAITING: %d"
+
+msgid "ACEPTAR TRATO"
+msgstr "TAKE DEAL"
+
+msgid "TRATO ACEPTADO"
+msgstr "DEAL TAKEN"
+
+msgid "Trato hecho, profe. Usted no ha visto nada."
+msgstr "Deal, Professor. You saw nothing."
+
+msgid "AVISO DEL COORDINADOR\n"
+msgstr "COORDINATOR NOTICE\n"
+
+msgid "Revisado. El dictamen se ajusta a la normativa. Gracias por su rigor."
+msgstr "Reviewed. Your decision follows the rules. Thank you for your diligence."
+
+msgid "Revisado. El dictamen NO se ajusta a la normativa. Consta un aviso en su expediente."
+msgstr "Reviewed. Your decision breaks the rules. A warning has been added to your file."
+
+msgid "REPUTACIÓN %d   ENCUESTAS %d   AVISOS %d"
+msgstr "REPUTATION %d   RATINGS %d   WARNINGS %d"
+
+msgid "[F1] %s · esperado %s · %s · %s\nIA: %s · ánimo %s · nota PCG %s%s"
+msgstr "[F1] %s · expected %s · %s · %s\nAI: %s · mood %s · PCG grade %s%s"
+
+msgid " · árbol: "
+msgstr " · tree: "
+
+msgid "ALUMNO 1/16"
+msgstr "STUDENT 1/16"
+
+msgid "REPUTACIÓN 60   ENCUESTAS 60   AVISOS 0"
+msgstr "REPUTATION 60   RATINGS 60   WARNINGS 0"
+
+msgid "PREGUNTAR"
+msgstr "ASK"
+
+msgid "ACEPTAR"
+msgstr "ACCEPT"
+
+msgid "RECHAZAR"
+msgstr "DECLINE"
+
+msgid "EN LA PUERTA: 15"
+msgstr "WAITING: 15"
+
+msgid "APTO [1]"
+msgstr "PASS [1]"
+
+msgid "NO APTO [2]"
+msgstr "FAIL [2]"
+
+msgid "SIGUIENTE"
+msgstr "NEXT"
+
+msgid "Estado de ánimo desconocido: %s"
+msgstr "Unknown mood: %s"
+
+msgid "ah, eso no va conmigo"
+msgstr "oh, that doesn't apply to me"
+
+msgid "CALMADO"
+msgstr "CALM"
+
+msgid "ERROR DE DATOS: "
+msgstr "DATA ERROR: "
+
+msgid "JORNADA DE REVISIÓN DE EXÁMENES · 9:00 - 14:00"
+msgstr "EXAM REVIEW SHIFT · 9:00 - 14:00"
+
+msgid "NUEVA JORNADA"
+msgstr "NEW SHIFT"
+
+msgid "MODO DEMO (ALUMNO 7)"
+msgstr "DEMO (STUDENT 7)"
+
+msgid "SALIR"
+msgstr "QUIT"
+
+msgid "Revisa cada examen con la normativa, el solucionario y la hoja de seguimiento. Clic en una pregunta para recorregirla o anularla por IA. Sella APTO [1] o NO APTO [2] y pasa al siguiente con Enter. Arrastra los papeles por la mesa."
+msgstr "Check each exam against the rules, answer key and class record. Click a question to regrade it or void it for AI use. Stamp PASS [1] or FAIL [2] and press Enter for the next student. Drag papers across the desk."
+
+msgid "Buen ojo, mala ética: los sobornos acabarán en la auditoría."
+msgstr "Sharp eye, questionable ethics. The audit will uncover the bribes."
+
+msgid "Expediente disciplinario: errores y sobornos en la misma jornada."
+msgstr "Disciplinary review for errors and bribes on the same shift."
+
+msgid "Rigor con algún desliz: revise los casos que tuve que corregir."
+msgstr "Mostly thorough. Review the cases I had to correct."
+
+msgid "Revisión ejemplar. Nada que objetar."
+msgstr "Exemplary work. No objections."
+
+msgid "Lento pero justo: hay alumnos que se fueron sin revisión."
+msgstr "Slow but fair. Some students left without a review."
+
+msgid "Cumple, sin más. La normativa admite poca interpretación."
+msgstr "Adequate. The rules leave little room for interpretation."
+
+msgid "Necesita formación en la normativa del departamento."
+msgstr "You need training on department rules."
+
+msgid "Examen %s: por debajo de %s no compensa con prácticas"
+msgstr "Exam %s: below %s, labs cannot make up the difference"
+
+msgid "Nota final %s: no llega a 5"
+msgstr "Final grade %s: below 5"
+
+msgid "El examen no es de este alumno (matrícula distinta)"
+msgstr "Exam belongs to another student (ID mismatch)"
+
+msgid "Asistencia del %d %% sin justificante válido"
+msgstr "Attendance %d %% without a valid note"
+
+msgid "Regla desconocida: %s"
+msgstr "Unknown rule: %s"
+
+msgid "Para etiquetar nodos y encontrarlos sin mirar su clase. Ej: grupo \"enemigos\"."
+msgstr "Tag nodes to find them without checking their class. Example: the \"enemies\" group."
+
+msgid "¡Claro! Los grupos etiquetan nodos. Por ejemplo, añades tu KinematicBody2D al grupo \"enemigos\" y lo mueves con move_and_slide(velocity, Vector2.UP). ¡Espero que te sea útil!"
+msgstr "Sure! Groups tag nodes. Add your KinematicBody2D to the \"enemies\" group and move it with move_and_slide(velocity, Vector2.UP). Hope this helps!"
+
+msgid "NERVIOSO"
+msgstr "NERVOUS"
+
+msgid "INDIGNADO"
+msgstr "OUTRAGED"
+
+msgid "EUFÓRICO"
+msgstr "THRILLED"
+

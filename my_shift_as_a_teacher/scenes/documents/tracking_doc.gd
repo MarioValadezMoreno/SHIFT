@@ -4,15 +4,15 @@ extends Document
 
 
 func _init(tracking: Dictionary) -> void:
-	super("SEGUIMIENTO", 112, Color("#d6d0bd"))
-	add_line("Prácticas: %s / 10" % UiKit.num(tracking["practice_grade"]))
+	super(UiKit.translate("SEGUIMIENTO"), 112, Color("#d6d0bd"))
+	add_line(UiKit.translate("Prácticas: %s / 10") % UiKit.num(tracking["practice_grade"]))
 	var pct: float = tracking["attendance"]
-	add_line("Asistencia: %d %%" % roundi(pct), UiKit.RED if pct < 80.0 else UiKit.INK)
+	add_line(UiKit.translate("Asistencia: %d %%") % roundi(pct), UiKit.RED if pct < 80.0 else UiKit.INK)
 	var absences: Array = tracking.get("absences", [])
 	if absences.is_empty():
-		add_line("Sin faltas", UiKit.INK_SOFT)
+		add_line(UiKit.translate("Sin faltas"), UiKit.INK_SOFT)
 	else:
-		add_line("Faltas:", UiKit.INK_SOFT)
+		add_line(UiKit.translate("Faltas:"), UiKit.INK_SOFT)
 		var dates: PackedStringArray = []
 		for d: String in absences:
 			dates.append(_short_date(d))

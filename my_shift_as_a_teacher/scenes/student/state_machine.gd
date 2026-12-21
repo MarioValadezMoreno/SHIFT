@@ -59,7 +59,7 @@ func handle(event: StringName, data: Dictionary = {}) -> void:
 
 func transition_to(state_name: StringName, cause: StringName = &"") -> void:
 	if not _states.has(state_name):
-		push_error("Estado de ánimo desconocido: %s" % state_name)
+		push_error(UiKit.translate("Estado de ánimo desconocido: %s") % state_name)
 		return
 	var previous: StringName = current.name
 	current.exit()

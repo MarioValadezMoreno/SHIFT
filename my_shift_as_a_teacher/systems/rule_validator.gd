@@ -24,24 +24,24 @@ static func evaluate(c: Dictionary, rules: Array, key: Dictionary) -> Dictionary
 				final_grade = final_grade_of(exam_grade, practice, p)
 				var min_exam: float = p.get("min_exam", 4.0)
 				if exam_grade < min_exam:
-					reasons.append("Examen %s: por debajo de %s no compensa con prácticas" % [UiKit.num(exam_grade, 2), UiKit.num(min_exam)])
+					reasons.append(UiKit.translate("Examen %s: por debajo de %s no compensa con prácticas") % [UiKit.num(exam_grade, 2), UiKit.num(min_exam)])
 					failed.append(rule["id"])
 				elif final_grade < p.get("min", 5.0):
-					reasons.append("Nota final %s: no llega a 5" % UiKit.num(final_grade, 2))
+					reasons.append(UiKit.translate("Nota final %s: no llega a 5") % UiKit.num(final_grade, 2))
 					failed.append(rule["id"])
 			"ia_anula":
 				pass  # no suspende por sí sola: se aplica dentro de real_grade()
 			"identidad":
 				if docs["exam"]["student_id"] != docs["file"]["student_id"]:
-					reasons.append("El examen no es de este alumno (matrícula distinta)")
+					reasons.append(UiKit.translate("El examen no es de este alumno (matrícula distinta)"))
 					failed.append(rule["id"])
 			"asistencia_minima":
 				var pct: float = docs["tracking"]["attendance"]
 				if pct < p.get("min", 80.0) and not excuse_valid(docs):
-					reasons.append("Asistencia del %d %% sin justificante válido" % roundi(pct))
+					reasons.append(UiKit.translate("Asistencia del %d %% sin justificante válido") % roundi(pct))
 					failed.append(rule["id"])
 			_:
-				push_warning("Regla desconocida: %s" % rule["id"])
+				push_warning(UiKit.translate("Regla desconocida: %s") % rule["id"])
 	return {
 		"verdict": APTO if reasons.is_empty() else NO_APTO,
 		"reasons": reasons,

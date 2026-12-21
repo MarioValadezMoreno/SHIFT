@@ -85,8 +85,8 @@ func _on_case_ready(c: Dictionary, index: int, total: int) -> void:
 	_deal_accepted = false
 	_stamped = false
 	var student: Dictionary = ContentDB.student(c["student"])
-	_counter.text = "ALUMNO %d/%d" % [index + 1, total]
-	_queue.text = "EN LA PUERTA: %d" % (total - index - 1)
+	_counter.text = UiKit.translate("ALUMNO %d/%d") % [index + 1, total]
+	_queue.text = UiKit.translate("EN LA PUERTA: %d") % (total - index - 1)
 	_name.text = student.get("name", "?")
 	_bribe_pending = false
 	_reaction = {}
@@ -96,7 +96,7 @@ func _on_case_ready(c: Dictionary, index: int, total: int) -> void:
 	_ask.disabled = (c["dialogue"].get("ask", []) as Array).is_empty()
 	_deal.visible = not String(c.get("offer", "")).is_empty()
 	_deal.disabled = false
-	_deal.text = "ACEPTAR TRATO"
+	_deal.text = UiKit.translate("ACEPTAR TRATO")
 	_approve.disabled = false
 	_fail.disabled = false
 	_next.visible = false
@@ -119,8 +119,8 @@ func _on_ask() -> void:
 func _on_deal() -> void:
 	_deal_accepted = true
 	_deal.disabled = true
-	_deal.text = "TRATO ACEPTADO"
-	_say("Trato hecho, profe. Usted no ha visto nada.")
+	_deal.text = UiKit.translate("TRATO ACEPTADO")
+	_say(UiKit.translate("Trato hecho, profe. Usted no ha visto nada."))
 	Events.deal_accepted.emit(_case["id"])
 
 
@@ -165,9 +165,9 @@ func _answer_bribe(accepted: bool) -> void:
 
 
 func _show_coordinator(backed: bool) -> void:
-	_coordinator_label.text = "AVISO DEL COORDINADOR\n" + (
-		"Revisado. El dictamen se ajusta a la normativa. Gracias por su rigor." if backed
-		else "Revisado. El dictamen NO se ajusta a la normativa. Consta un aviso en su expediente.")
+	_coordinator_label.text = UiKit.translate("AVISO DEL COORDINADOR\n") + (
+		UiKit.translate("Revisado. El dictamen se ajusta a la normativa. Gracias por su rigor.") if backed
+		else UiKit.translate("Revisado. El dictamen NO se ajusta a la normativa. Consta un aviso en su expediente."))
 	_coordinator_label.add_theme_color_override(&"font_color", UiKit.GREEN_DARK if backed else UiKit.RED_DARK)
 	_coordinator_note.visible = true
 
@@ -216,7 +216,7 @@ func _add_doc(doc: Document, pos: Vector2) -> Document:
 func _stamp_mark(approved: bool) -> void:
 	var mark := PanelContainer.new()
 	mark.add_theme_stylebox_override(&"panel", UiKit.box(Color(0, 0, 0, 0), UiKit.GREEN if approved else UiKit.RED, 2, 3))
-	mark.add_child(UiKit.label("APTO" if approved else "NO APTO", &"title", 16, UiKit.GREEN if approved else UiKit.RED))
+	mark.add_child(UiKit.label(UiKit.translate("APTO") if approved else UiKit.translate("NO APTO"), &"title", 16, UiKit.GREEN if approved else UiKit.RED))
 	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	mark.rotation_degrees = -8.0
 	_exam_doc.overlay.add_child(mark)
@@ -241,15 +241,15 @@ func _say(text: String) -> void:
 
 
 func _on_metrics(reputation: int, surveys: int, warnings: int) -> void:
-	_metrics.text = "REPUTACIÓN %d   ENCUESTAS %d   AVISOS %d" % [reputation, surveys, warnings]
+	_metrics.text = UiKit.translate("REPUTACIÓN %d   ENCUESTAS %d   AVISOS %d") % [reputation, surveys, warnings]
 
 
 func _update_debug() -> void:
 	var r: Dictionary = RuleValidator.evaluate(_case, ContentDB.rules(), ContentDB.exam["key"])
-	_debug.text = "[F1] %s · esperado %s · %s · %s\nIA: %s · ánimo %s · nota PCG %s%s" % [
+	_debug.text = UiKit.translate("[F1] %s · esperado %s · %s · %s\nIA: %s · ánimo %s · nota PCG %s%s") % [
 		_case["id"], r["verdict"], ", ".join(_case["casuisticas"]), " · ".join(r["reasons"]),
 		_student.personality, _student.mood(), UiKit.num(r["exam_grade"], 2),
-		"" if _reaction.is_empty() else " · árbol: " + " > ".join(_reaction["trace"])]
+		"" if _reaction.is_empty() else UiKit.translate(" · árbol: ") + " > ".join(_reaction["trace"])]
 
 
 func _style_static_ui() -> void:

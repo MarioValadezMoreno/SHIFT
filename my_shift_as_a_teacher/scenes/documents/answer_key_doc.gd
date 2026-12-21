@@ -4,12 +4,12 @@ extends Document
 
 
 func _init(exam: Dictionary) -> void:
-	super("SOLUCIONARIO", 132, Color("#d9c9a8"))
+	super(UiKit.translate("SOLUCIONARIO"), 132, Color("#d9c9a8"))
 	var key: Dictionary = exam["key"]
 	var letters: PackedStringArray = []
 	for i: int in range(1, 7):
 		letters.append("%d-%s" % [i, key[str(i)]])
-	add_line("Test (1 pt): " + "  ".join(letters.slice(0, 3)))
+	add_line(UiKit.translate("Test (1 pt): ") + "  ".join(letters.slice(0, 3)))
 	add_line("             " + "  ".join(letters.slice(3, 6)))
 	add_rule()
 	for q: Dictionary in exam["short"]:

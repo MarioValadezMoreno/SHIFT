@@ -117,6 +117,10 @@ static func button(text: String, on_pressed: Callable) -> Button:
 	return b
 
 
-## Formato español con coma decimal: 4.93 -> "4,93".
+
 static func num(value: float, decimals: int = 1) -> String:
-	return (("%." + str(decimals) + "f") % value).replace(".", ",")
+	return (("%." + str(decimals) + "f") % value).replace(".", "," if TranslationServer.get_locale() == "es" else ".")
+
+
+static func translate(source: String) -> String:
+	return String(TranslationServer.translate(source))

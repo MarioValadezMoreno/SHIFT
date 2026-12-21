@@ -16,11 +16,11 @@ func _ready() -> void:
 	%Grade.add_theme_font_size_override(&"font_size", 32)
 	%Grade.add_theme_color_override(&"font_color", UiKit.GREEN if grade >= 5.0 else UiKit.RED)
 	var total: int = ContentDB.day_cases().size() - GameState.start_index
-	%Summary.text = "%d/%d dictámenes según la normativa · %s\nReputación %d · Encuestas %d · Avisos %d%s" % [
+	%Summary.text = UiKit.translate("%d/%d dictámenes según la normativa · %s\nReputación %d · Encuestas %d · Avisos %d%s") % [
 		GameState.hits(), total, _reason_text(),
 		GameState.reputation, GameState.surveys, GameState.warnings,
-		"\nAlumnos sin atender: %d" % GameState.unattended if GameState.unattended > 0 else ""]
-	var report: String = "Informe del coordinador: " + DayEvaluation.evaluate(DayEvaluation.stats_from_game())
+		UiKit.translate("\nAlumnos sin atender: %d") % GameState.unattended if GameState.unattended > 0 else ""]
+	var report: String = UiKit.translate("Informe del coordinador: ") + tr(DayEvaluation.evaluate(DayEvaluation.stats_from_game()))
 	%Epilogue.text = "\n".join([report] + Array(GameState.epilogue()))
 	%Epilogue.add_theme_color_override(&"font_color", UiKit.TEXT_DIM)
 	%EndingText.add_theme_color_override(&"font_color", UiKit.TEXT)
@@ -32,11 +32,11 @@ func _ready() -> void:
 func _reason_text() -> String:
 	match GameState.end_reason:
 		"hora":
-			return "se acabó la jornada a las 14:00"
+			return UiKit.translate("se acabó la jornada a las 14:00")
 		"expediente", "encuestas":
-			return "partida terminada antes de tiempo"
+			return UiKit.translate("partida terminada antes de tiempo")
 		_:
-			return "jornada completada"
+			return UiKit.translate("jornada completada")
 
 
 func _fill_results() -> void:
@@ -52,7 +52,7 @@ func _fill_results() -> void:
 		var stamp := UiKit.label(_verdict_text(r["player"]), &"head", 8, UiKit.GREEN if ok else UiKit.RED)
 		stamp.custom_minimum_size.x = 52
 		row.add_child(stamp)
-		var why: String = "Correcto" if ok else "Norma: %s" % _verdict_text(r["expected"])
+		var why: String = UiKit.translate("Correcto") if ok else UiKit.translate("Norma: %s") % _verdict_text(r["expected"])
 		var reasons: PackedStringArray = r["reasons"]
 		if not reasons.is_empty():
 			why += " · " + reasons[0]
@@ -63,4 +63,4 @@ func _fill_results() -> void:
 
 
 static func _verdict_text(v: String) -> String:
-	return "APTO" if v == RuleValidator.APTO else "NO APTO"
+	return UiKit.translate("APTO") if v == RuleValidator.APTO else UiKit.translate("NO APTO")

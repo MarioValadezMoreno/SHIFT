@@ -16,9 +16,11 @@ func _ready() -> void:
 	%Help.add_theme_color_override(&"font_color", UiKit.TEXT_DIM)
 	%NewButton.pressed.connect(GameState.new_game.bind(false))
 	%DemoButton.pressed.connect(GameState.new_game.bind(true))
+	%Language.text = "Language: English" if ContentDB.language == "en" else "Idioma: Español"
+	%Language.pressed.connect(_switch_language)
 	%QuitButton.pressed.connect(get_tree().quit)
 	if not ContentDB.errors.is_empty():
-		%Help.text = "ERROR DE DATOS: " + ContentDB.errors[0]
+		%Help.text = UiKit.translate("ERROR DE DATOS: ") + ContentDB.errors[0]
 		%Help.add_theme_color_override(&"font_color", UiKit.RED)
 
 
@@ -27,3 +29,8 @@ func _professor_crop() -> AtlasTexture:
 	t.atlas = PROFESSOR
 	t.region = Rect2(1376, 0, 1376, 1536)
 	return t
+
+
+func _switch_language() -> void:
+	ContentDB.set_language("es" if ContentDB.language == "en" else "en")
+	%Language.text = "Language: English" if ContentDB.language == "en" else "Idioma: Español"

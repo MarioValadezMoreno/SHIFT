@@ -49,7 +49,7 @@ text = "JORNADA DE REVISIÓN DE EXÁMENES · 9:00 - 14:00"
 [node name="Menu" type="VBoxContainer" parent="."]
 layout_mode = 0
 offset_left = 42.0
-offset_top = 130.0
+offset_top = 120.0
 offset_right = 202.0
 offset_bottom = 210.0
 theme_override_constants/separation = 6
@@ -65,6 +65,12 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 text = "MODO DEMO (ALUMNO 7)"
+
+[node name="Language" type="Button" parent="Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+text = "English / Español"
 
 [node name="QuitButton" type="Button" parent="Menu"]
 unique_name_in_owner = true

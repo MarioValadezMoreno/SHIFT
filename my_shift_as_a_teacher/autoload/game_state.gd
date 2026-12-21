@@ -149,31 +149,31 @@ func hits() -> int:
 func ending() -> Dictionary:
 	var limit: int = int(ContentDB.balance.get("good_ending_min", 50))
 	if end_reason == "expediente":
-		return {"title": "Expediente abierto", "text": "El departamento revisa tus revisiones. La reputación ha caído por debajo de 20 y te apartan de la asignatura."}
+		return {"title": UiKit.translate("Expediente abierto"), "text": UiKit.translate("El departamento revisa tus revisiones. La reputación ha caído por debajo de 20 y te apartan de la asignatura.")}
 	if end_reason == "encuestas":
-		return {"title": "Asignatura retirada", "text": "Las encuestas docentes se hunden por debajo de 20. El decanato reasigna tu grupo a otra persona."}
+		return {"title": UiKit.translate("Asignatura retirada"), "text": UiKit.translate("Las encuestas docentes se hunden por debajo de 20. El decanato reasigna tu grupo a otra persona.")}
 	if reputation >= limit and surveys >= limit:
-		return {"title": "Revisión con criterio", "text": "Te renuevan el contrato y los alumnos siguen pidiendo tutoría. Lo más difícil: cumplir la norma sin perder a nadie."}
+		return {"title": UiKit.translate("Revisión con criterio"), "text": UiKit.translate("Te renuevan el contrato y los alumnos siguen pidiendo tutoría. Lo más difícil: cumplir la norma sin perder a nadie.")}
 	if reputation >= surveys:
-		return {"title": "Plaza fija, despacho vacío", "text": "El departamento te renueva. Ningún alumno vuelve a pedirte tutoría."}
-	return {"title": "El profe de los aprobados", "text": "Los alumnos te adoran. El departamento te asigna el grupo de las 8:00 en el campus más lejano."}
+		return {"title": UiKit.translate("Plaza fija, despacho vacío"), "text": UiKit.translate("El departamento te renueva. Ningún alumno vuelve a pedirte tutoría.")}
+	return {"title": UiKit.translate("El profe de los aprobados"), "text": UiKit.translate("Los alumnos te adoran. El departamento te asigna el grupo de las 8:00 en el campus más lejano.")}
 
 
 ## Líneas de epílogo según los flags de los alumnos con historia.
 func epilogue() -> PackedStringArray:
 	var lines: PackedStringArray = []
 	if flags.has("alex_regalado"):
-		lines.append("Álex aprobó por siete centésimas y se lo contó a toda la promoción.")
+		lines.append(UiKit.translate("Álex aprobó por siete centésimas y se lo contó a toda la promoción."))
 	elif flags.has("alex_suspendido"):
-		lines.append("Álex aprobó en la extraordinaria con un 6,2. Dice que fue gracias a usted.")
+		lines.append(UiKit.translate("Álex aprobó en la extraordinaria con un 6,2. Dice que fue gracias a usted."))
 	if flags.has("bruno_trato"):
-		lines.append("La web del grupo de investigación salió con modo oscuro. La auditoría también.")
+		lines.append(UiKit.translate("La web del grupo de investigación salió con modo oscuro. La auditoría también."))
 	if flags.has("hugo_queja"):
-		lines.append("La queja colectiva de Hugo llegó al decanato con 40 firmas.")
+		lines.append(UiKit.translate("La queja colectiva de Hugo llegó al decanato con 40 firmas."))
 	if flags.has("teo_aprobado"):
-		lines.append("Teo aprobó. Su madre ya está en casa.")
+		lines.append(UiKit.translate("Teo aprobó. Su madre ya está en casa."))
 	elif flags.has("teo_suspendido"):
-		lines.append("Teo aprobó en la extraordinaria. Su madre ya está en casa.")
+		lines.append(UiKit.translate("Teo aprobó en la extraordinaria. Su madre ya está en casa."))
 	return lines
 
 

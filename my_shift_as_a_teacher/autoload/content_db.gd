@@ -16,8 +16,42 @@ var raw_cases: Dictionary = {}  # id del caso -> Dictionary tal cual está en el
 var errors: PackedStringArray = []
 
 
+const SETTINGS := "user://language.cfg"
+var language := "en"
+
+
 func _ready() -> void:
+	var config := ConfigFile.new()
+	if config.load(SETTINGS) == OK and config.get_value("game", "language", "en") == "es":
+		language = "es"
+	TranslationServer.set_locale(language)
 	reload()
+
+
+func set_language(code: String) -> void:
+	if code not in ["en", "es"] or code == language:
+		return
+	language = code
+	TranslationServer.set_locale(language)
+	reload()
+	var config := ConfigFile.new()
+	config.set_value("game", "language", language)
+	if config.save(SETTINGS) != OK:
+		push_warning("Could not save language preference")
+
+
+# Translate prose before ExamGenerator substitutes scores. Preserve IDs and keys.
+func _localize(value: Variant) -> Variant:
+	if value is Dictionary:
+		for key: String in value:
+			if key != "expected":
+				value[key] = _localize(value[key])
+	elif value is Array:
+		for i: int in value.size():
+			value[i] = _localize(value[i])
+	elif value is String and not value.is_empty():
+		return tr(value)
+	return value
 
 
 func reload() -> void:
@@ -36,7 +70,7 @@ func reload() -> void:
 			cases[c["id"]] = ExamGenerator.generate(c, rules(), exam.get("key", {}), int(day.get("pcg_salt", 0)))
 	for id: String in day.get("cases", []):
 		if not cases.has(id):
-			_fail("day.json cita un caso que no existe: %s" % id)
+			_fail(UiKit.translate("day.json cita un caso que no existe: %s") % id)
 
 
 ## Casos en el orden de la jornada.
@@ -59,14 +93,14 @@ func student(id: String) -> Dictionary:
 func _validate_case(c: Dictionary, path: String) -> bool:
 	for key: String in CASE_KEYS:
 		if not c.has(key):
-			_fail("%s: falta la clave '%s'" % [path, key])
+			_fail(UiKit.translate("%s: falta la clave '%s'") % [path, key])
 			return false
 	for key: String in DOC_KEYS:
 		if not (c["documents"] as Dictionary).has(key):
-			_fail("%s: falta el documento '%s'" % [path, key])
+			_fail(UiKit.translate("%s: falta el documento '%s'") % [path, key])
 			return false
 	if not students.has(c["student"]):
-		_fail("%s: alumno desconocido '%s'" % [path, c["student"]])
+		_fail(UiKit.translate("%s: alumno desconocido '%s'") % [path, c["student"]])
 		return false
 	return true
 
@@ -74,8 +108,8 @@ func _validate_case(c: Dictionary, path: String) -> bool:
 func _load_json(path: String) -> Dictionary:
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if parsed is Dictionary:
-		return parsed
-	_fail("JSON inválido o vacío: %s" % path)
+		return _localize(parsed)
+	_fail(UiKit.translate("JSON inválido o vacío: %s") % path)
 	return {}
 
 
