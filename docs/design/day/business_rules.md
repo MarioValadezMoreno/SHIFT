@@ -29,6 +29,10 @@ Numbers in brackets are the current values in `balance.json` and `day.json`.
 - DAY-R14 — The ending is picked in this order: game over on reputation, game over on ratings, both ≥ 50, reputation ≥ ratings, and otherwise ratings.
 - DAY-R15 — The epilogue adds one line for each active story flag.
 
+## Window
+
+- DAY-R17 — F11 toggles full screen from any screen. The 640×360 image scales to fill the window while keeping its aspect ratio.
+
 ## Language
 
 - DAY-R16 — English is the default language. The menu button switches between English and Spanish, reloads the data and saves the choice in `user://language.cfg`.

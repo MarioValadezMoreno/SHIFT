@@ -35,6 +35,8 @@ From the terminal:
 godot --path my_shift_as_a_teacher
 ```
 
+Press **F11** to toggle full screen. The game scales to any resolution; on screens that are not 16:9 it adds thin bars to keep the aspect ratio.
+
 In the editor, **F1** shows each student's expected verdict (debug builds only).
 
 ## Build the executable

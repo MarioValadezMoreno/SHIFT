@@ -43,6 +43,19 @@ func go_to_title() -> void:
 	get_tree().change_scene_to_file(TITLE_SCENE)
 
 
+## F11 alterna entre ventana y pantalla completa en cualquier pantalla.
+func _unhandled_key_input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if key and key.pressed and not key.echo and key.keycode == KEY_F11:
+		toggle_fullscreen()
+		get_viewport().set_input_as_handled()
+
+
+func toggle_fullscreen() -> void:
+	var fullscreen: bool = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if fullscreen else DisplayServer.WINDOW_MODE_FULLSCREEN)
+
+
 ## Registra el sello del jugador, aplica el balance y los efectos narrativos.
 ## Devuelve el resultado del validador con "correct" añadido.
 func register_verdict(c: Dictionary, player_verdict: String, asked: bool, deal_accepted: bool) -> Dictionary:

@@ -33,7 +33,7 @@ ContentDB catches malformed cases (a missing key, an unknown student, or a case 
 ## Constraints
 
 - Godot 4.7, statically typed GDScript, GL Compatibility renderer.
-- Renders at 640×360 with integer scaling (1280×720 window) and OFL pixel fonts.
+- Renders at 640×360 and scales to fill the window or screen (fractional scaling, aspect ratio kept). The window opens at 1280×720 and F11 toggles full screen. Uses OFL pixel fonts.
 - All content lives in `data/`: changing a case needs no code changes.
 - No save games. The only thing that persists is the language (`user://language.cfg`).
 - The data is written in Spanish, and the English translation lives in `autoload/english.po`. English is the default language and can be switched from the menu.

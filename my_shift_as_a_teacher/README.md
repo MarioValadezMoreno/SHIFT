@@ -8,7 +8,7 @@ An exam review game in Godot 4.7 (statically typed GDScript). You are a teacher 
 - Click a multiple-choice question to regrade it, or a short answer to void it as AI. The calculator picks up those corrections.
 - The two question buttons ("About…") walk through the student's conversation tree: after the first answer, two new questions appear; after the second, the tree ends (two questions per student). It is flavour: it does not change the verdict. **TAKE DEAL** only appears if the student offers one.
 - Click a rule in the rulebook to point it out to the student.
-- Stamp with **PASS [1]** or **FAIL [2]** and move to the next student with **Enter**. F1 shows the expected verdict (debug builds only) and Esc goes back to the menu.
+- Stamp with **PASS [1]** or **FAIL [2]** and move to the next student with **Enter**. F1 shows the expected verdict (debug builds only), F11 toggles full screen and Esc goes back to the menu.
 
 ## Structure
 
