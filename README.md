@@ -1,58 +1,58 @@
 # SHIFT · My Shift as a Teacher
 
-Juego de revisión de exámenes estilo *Papers, Please*, hecho en Godot 4.7 con GDScript. Eres un profesor en su jornada de revisión, de 9:00 a 14:00. Recibes a 16 alumnos, cruzas sus papeles con la normativa y sellas APTO o NO APTO. Una partida dura unos 20 minutos.
+An exam review game in the style of *Papers, Please*, made in Godot 4.7 with GDScript. You are a teacher working an exam review shift from 9:00 to 14:00. Sixteen students come in, you check their papers against the rules, and you stamp PASS or FAIL. A game takes about 20 minutes.
 
-## Contenido del repositorio
+## What's in the repository
 
 ```
-my_shift_as_a_teacher/   el juego (proyecto de Godot)
-docs/design/             diseño: componentes y reglas del juego
-docs/personajes/         ficha de personajes de la versión anterior (24 alumnos)
-shift/                   esqueleto inicial, no forma parte del juego
+my_shift_as_a_teacher/   the game (Godot project)
+docs/design/             design: game components and rules
+docs/personajes/         character sheet from the previous version (24 students)
+shift/                   original skeleton, not part of the game
 ```
 
-Cómo se juega, la estructura del código y la IA del juego están en [`my_shift_as_a_teacher/README.md`](my_shift_as_a_teacher/README.md). Los créditos, en [`my_shift_as_a_teacher/CREDITS.md`](my_shift_as_a_teacher/CREDITS.md).
+How to play, the code structure and the game's AI are described in [`my_shift_as_a_teacher/README.md`](my_shift_as_a_teacher/README.md). Credits are in [`my_shift_as_a_teacher/CREDITS.md`](my_shift_as_a_teacher/CREDITS.md).
 
-## Jugar con el ejecutable (Windows, sin Godot)
+## Play with the executable (Windows, no Godot needed)
 
-1. Descarga `SHIFT-windows.zip` y descomprímelo.
-2. Haz doble clic en `SHIFT.exe`.
+1. Download `SHIFT-windows.zip` and unzip it.
+2. Double-click `SHIFT.exe`.
 
-El `.exe` lleva el juego dentro: no hace falta instalar Godot ni nada más. Requiere Windows de 64 bits con OpenGL 3.3. Como el ejecutable no está firmado, Windows puede mostrar el aviso de SmartScreen; en ese caso pulsa **Más información → Ejecutar de todas formas**.
+The `.exe` contains the whole game: you don't need to install Godot or anything else. It needs 64-bit Windows with OpenGL 3.3. The executable is not signed, so Windows may show a SmartScreen warning; if it does, click **More info → Run anyway**.
 
-El ejecutable no está en el repositorio. Se reparte aparte (por ejemplo, adjunto a una *release* de GitHub) y se genera como se explica abajo.
+The executable is not in the repository. It is shared separately (for example, attached to a GitHub release) and built as explained below.
 
-## Jugar desde Godot
+## Play from Godot
 
-1. Instala [Godot 4.7](https://godotengine.org/download) (versión estándar, no la de .NET).
-2. Abre Godot, pulsa **Importar** y elige `my_shift_as_a_teacher/project.godot`.
-3. La primera vez el editor importa los recursos; tarda unos segundos.
-4. Pulsa **F5** (o el botón ▶ de arriba a la derecha) para jugar.
+1. Install [Godot 4.7](https://godotengine.org/download) (the standard version, not .NET).
+2. Open Godot, click **Import** and pick `my_shift_as_a_teacher/project.godot`.
+3. The first time, the editor imports the assets; this takes a few seconds.
+4. Press **F5** (or the ▶ button at the top right) to play.
 
-Desde la terminal:
+From the terminal:
 
 ```bash
 godot --path my_shift_as_a_teacher
 ```
 
-En el editor, **F1** muestra el veredicto esperado de cada alumno (solo en builds de depuración).
+In the editor, **F1** shows each student's expected verdict (debug builds only).
 
-## Generar el ejecutable
+## Build the executable
 
-El proyecto incluye el preset de exportación **Windows Desktop** (`export_presets.cfg`), con el juego empaquetado dentro del `.exe` y los `*.json` de `data/` incluidos.
+The project includes the **Windows Desktop** export preset (`export_presets.cfg`). It packs the game inside the `.exe` and includes the `*.json` files in `data/`.
 
-Una sola vez, instala las plantillas de exportación: en el editor, **Editor → Gestionar plantillas de exportación → Descargar e instalar**.
+Once, install the export templates: in the editor, **Editor → Manage Export Templates → Download and Install**.
 
-Después, desde el editor: **Proyecto → Exportar… → Windows Desktop → Exportar proyecto**, y desactiva **Exportar con depuración** para la versión final.
+Then, from the editor: **Project → Export… → Windows Desktop → Export Project**, and untick **Export With Debug** for the final version.
 
-O desde la terminal:
+Or from the terminal:
 
 ```bash
 cd my_shift_as_a_teacher
 godot --headless --export-release "Windows Desktop" build/windows/SHIFT.exe
 ```
 
-El resultado queda en `my_shift_as_a_teacher/build/windows/SHIFT.exe`. La carpeta `build/` está en `.gitignore`.
+The result goes to `my_shift_as_a_teacher/build/windows/SHIFT.exe`. The `build/` folder is in `.gitignore`.
 
 ## Tests
 
@@ -63,4 +63,4 @@ godot --headless --path . res://tests/test_playthrough.tscn
 godot --headless --path . res://tests/test_ai.tscn
 ```
 
-Los tres terminan con código de salida 0 si todo va bien.
+All three exit with code 0 when everything passes.

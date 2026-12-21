@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alumnos del turno</title>
+<title>Students on the shift</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -64,8 +64,8 @@ article figure img{width:100%;height:100%;object-fit:cover;object-position:50% 0
 <body>
 <header class="band">
  <div class="wrap">
-  <h1>Los 24 alumnos del turno</h1>
-  <p>Quién es cada uno, qué veredicto merece y dónde está la prueba. La clave es el camino de preguntas que revela la verdad en la conversación. Siete son Erasmus y hablan con alguna palabra de su idioma.</p>
+  <h1>The 24 students on the shift</h1>
+  <p>Who each student is, what verdict they deserve and where the evidence is. The key is the path of questions that reveals the truth in the conversation. Seven are Erasmus students and drop the odd word in their own language.</p>
   <div class="faces" id="faces"></div>
  </div>
 </header>
@@ -79,54 +79,54 @@ article figure img{width:100%;height:100%;object-fit:cover;object-position:50% 0
 <main id="main"></main>
 <section class="band notes" id="revisar">
  <div class="wrap">
-  <h2>Cosas que quizá queráis revisar</h2>
+  <h2>Things you may want to review</h2>
   <ol>
-   <li><strong>El reparto se inclina hacia el suspenso.</strong> Aprueban 10 de 24; 7 suspenden por autoría. Si aprobar debe ser lo normal, algún caso de autoría podría volver a aprobado.</li>
-   <li><strong>La actitud delata los casos de DNI.</strong> Dos de tres (Jonas y Ari) tienen prisa por irse. Un jugador atento puede asociar "tiene prisa" con "mira el DNI".</li>
-   <li><strong>Nota muy alta = sospecha.</strong> Los cuatro casos con rastro de IA tienen entre 8,5 y 9,3. Algún aprobado limpio de 9 o más podría parecer sospechoso sin serlo.</li>
-   <li><strong>La clave siempre está en el segundo nivel.</strong> En los 8 casos que tienen clave hay que acertar las dos preguntas; nunca basta con la primera.</li>
+   <li><strong>The mix leans towards failing.</strong> 10 of 24 pass; 7 fail on authorship. If passing should be the norm, some authorship cases could go back to passing.</li>
+   <li><strong>Attitude gives away the ID cases.</strong> Two of three (Jonas and Ari) are in a hurry to leave. An attentive player can link "in a hurry" with "check the ID".</li>
+   <li><strong>Very high grade = suspicion.</strong> The four cases with traces of AI score between 8.5 and 9.3. A clean pass with 9 or more could look suspicious without being so.</li>
+   <li><strong>The key is always on the second level.</strong> In the 8 cases with a key you have to pick both questions right; the first one is never enough.</li>
   </ol>
-  <small>Datos tomados de my_shift_as_a_teacher/expedientes.gd. Retratos recortados de assets/alumnos.jpg.</small>
+  <small>Data taken from my_shift_as_a_teacher/expedientes.gd (previous version). Portraits cropped from assets/alumnos.jpg.</small>
  </div>
 </section>
 <script>
 {
 const G = {
- pass: {t: "Aprueban", c: "#87c8ab"},
- nota: {t: "Suspenso por nota", c: "#e7bd77"},
- aut: {t: "Suspenso por autoría", c: "#eb9d8b"},
- dni: {t: "Suspenso por DNI", c: "#b4ceca"}
+ pass: {t: "Pass", c: "#87c8ab"},
+ nota: {t: "Fail on grade", c: "#e7bd77"},
+ aut: {t: "Fail on authorship", c: "#eb9d8b"},
+ dni: {t: "Fail on ID", c: "#b4ceca"}
 };
 const A = [
- {g:"pass",s:"Aprobado normal: nota de 5 o más y defienden bien en todas las ramas",r:9,n:"Mara Ríos",nota:9.4,tema:"move_and_slide()",who:"Metódica; trae su borrador para enseñar cómo llegó a la respuesta.",how:"Ninguna respuesta es incorrecta."},
- {g:"pass",r:7,n:"Kenji Mori",nota:8.1,tema:"Parallax",who:"Organizado; trae sus casos de prueba.",how:"Ninguna respuesta es incorrecta."},
- {g:"pass",r:12,n:"Iris Núñez",nota:7.8,tema:"Rasterizador",who:"Peculiar; depura explicándole el código a un patito de goma.",how:"Ninguna respuesta es incorrecta."},
- {g:"pass",r:15,n:"Violeta Serra",nota:8.6,tema:"Máquinas de estados",who:"Entusiasta de la tecnología: trae un visor y lo documenta todo.",how:"Ninguna respuesta es incorrecta."},
- {g:"pass",r:16,n:"Darío Sierra",nota:5.0,tema:"delta",who:"Agotado; apenas ha dormido y pide leer antes de explicar.",how:"Ninguna respuesta es incorrecta.",trap:"79 % de asistencia, pero el 80 % solo se exige en la revisión oral."},
- {g:"pass",r:18,n:"Noa Roca",nota:6.9,tema:"Vectores",who:"Reflexivo; pide un segundo para pensar.",how:"Ninguna respuesta es incorrecta."},
- {g:"pass",r:21,n:"Clara Méndez",nota:9.8,tema:"Ciclos de animación",who:"Perfeccionista; trae demasiadas hojas.",how:"Ninguna respuesta es incorrecta."},
- {g:"pass",s:"Revisión oral (4,5–4,9): aprueban solo si se encuentra su aclaración",r:3,n:"Amélie Laurent",nota:4.7,tema:"Jump buffer",who:"Erasmus de Francia. Honesta, quiere explicar su error: \"Bonjour… s'il vous plaît?\". Si suspende: \"Oh là là…\".",how:"Aclara que la pulsación guardada debe caducar con un temporizador corto.",key:"About the buffer › About the timing"},
- {g:"pass",r:13,n:"Mateo Gil",nota:4.6,tema:"Coyote time",who:"Constante, 100 % de asistencia; trae una demo.",how:"Aclara que hay que guardar el tiempo desde el último contacto con el suelo.",key:"About the ledge › About the timer"},
- {g:"pass",r:20,n:"Thiago Oliveira",nota:4.9,tema:"Y-sort",who:"Erasmus de Brasil. Calculador, justo en los mínimos (media 8,0 y 80 %): \"Opa, professor!\". El carnaval casi le cuesta la asistencia.",how:"Aclara que el origen va en la base del tronco y en los pies.",key:"About Y-sort › About the origin"},
- {g:"nota",r:4,n:"Lukas Becker",nota:4.8,tema:"Colisión de Sprite2D",who:"Erasmus de Alemania, quemado por el sol. Regatea décimas: \"Prof, bitte!\". Faltó a clase por ir a la playa. Si le suspendes: \"Digga, du Hurensohn!\".",how:"No llega a los mínimos: media 5,5 y 75 % de asistencia."},
- {g:"nota",r:14,n:"Teo Blanco",nota:4.7,tema:"_process vs _physics_process",who:"Autodidacta; trabaja a media jornada.",how:"Media 8,8, pero 74 % de asistencia.",trap:"Prácticas excelentes y explica bien el arreglo; aun así no llega al 80 %."},
- {g:"nota",r:6,n:"Chad Miller",nota:3.9,tema:"HUD y cámara",who:"Erasmus de Estados Unidos. Entusiasta y demasiado confiado: \"Dude! Like, totally\". Cree que un 3,9 es casi un sobresaliente, como en su nota media de allí.",how:"Por debajo de 4,5: no hay revisión oral."},
- {g:"nota",r:22,n:"Jan Torres",nota:4.4,tema:"GPU",who:"Sincero; se quedó sin tiempo y dejó dos ejercicios en blanco.",how:"Por debajo de 4,5: no hay revisión oral."},
- {g:"aut",s:"Solo se descubre hablando: los papeles están limpios",r:0,n:"Nico Vega",nota:6.8,tema:"Señales",who:"Nervioso y tímido; se apoya en su dibujo.",how:"Dice que el marcador comprueba la señal en cada frame.",key:"About the coin › About the score"},
- {g:"aut",r:5,n:"Elías Soto",nota:6.3,tema:"Instanciar escenas",who:"Presume de una segunda solución al margen.",how:"Dice que instantiate() ya añade la copia al nivel.",key:"About instancing › About the tree"},
- {g:"aut",r:23,n:"Nerea Vidal",nota:7.6,tema:"Autoload",who:"Segura de sí misma; trae la demo funcionando.",how:"Dice que los Autoload se guardan solos en disco.",key:"About Autoloads › About saving"},
- {g:"aut",s:"Rastro de IA en los papeles",r:1,n:"Vera Soler",nota:9.2,tema:"Capas y máscaras de colisión",who:"Chulesca: \"esto será rápido\".",how:"Dejó pegada la instrucción al asistente en su respuesta. Hablando se defiende bien: el rastro basta."},
- {g:"aut",r:11,n:"Sam Cruz",nota:8.5,tema:"Uniforms en shaders",who:"Sin dormir y con prisa.",how:"Adjuntó el historial del chat. Hablando se defiende bien: el rastro basta."},
- {g:"aut",r:8,n:"Bruno Rey",nota:9.0,tema:"Object pool",who:"Educado; se ofrece a repetir el ejercicio.",how:"Pegó \"Here's the answer ready to submit\". Además dice que una bala reutilizada no necesita reiniciarse.",key:"About the pool › About reusing"},
- {g:"aut",r:17,n:"Yuki Tanaka",nota:9.3,tema:"Coordenadas UV",who:"Erasmus de Japón. Casi un diez y muy educada: \"Sumimasen\". Si suspende: \"Hai, wakarimashita\".",how:"El historial guarda el mensaje idéntico. Además sitúa U 0,5 V 0 en el centro de la imagen.",key:"About UVs › About a sample"},
- {g:"dni",r:2,n:"Jonas Schmidt",nota:7.4,tema:"TileSet y TileMapLayer",who:"Erasmus de Alemania. Puntual y con prisa: \"In Germany we would be finished already\". Si suspende: \"Ach, Scheiße\".",how:"Libreta 51824076-Q, presenta 51824067-F."},
- {g:"dni",r:10,n:"Sigrid Haugen",nota:6.4,tema:"Sonido 2D",who:"Erasmus de Noruega. Desordenada, lleva dos copias del DNI: \"Hei! Vær så god\". Si suspende: \"Uff da\".",how:"Libreta 91024005-X, presenta 91024018-T."},
- {g:"dni",r:19,n:"Ari Lozano",nota:7.1,tema:"Fuerza e impulso",who:"Deportista; tiene entrenamiento después.",how:"Libreta 91024013-H, presenta 91024019-R."}
+ {g:"pass",s:"Regular pass: grade of 5 or more and they defend well on every branch",r:9,n:"Mara Ríos",nota:9.4,tema:"move_and_slide()",who:"Methodical; brings her draft to show how she got to the answer.",how:"No answer is wrong."},
+ {g:"pass",r:7,n:"Kenji Mori",nota:8.1,tema:"Parallax",who:"Organised; brings his test cases.",how:"No answer is wrong."},
+ {g:"pass",r:12,n:"Iris Núñez",nota:7.8,tema:"Rasterizer",who:"Quirky; debugs by explaining the code to a rubber duck.",how:"No answer is wrong."},
+ {g:"pass",r:15,n:"Violeta Serra",nota:8.6,tema:"State machines",who:"Tech enthusiast: brings a headset and documents everything.",how:"No answer is wrong."},
+ {g:"pass",r:16,n:"Darío Sierra",nota:5.0,tema:"delta",who:"Exhausted; has barely slept and asks to read before explaining.",how:"No answer is wrong.",trap:"79% attendance, but 80% is only required for the oral review."},
+ {g:"pass",r:18,n:"Noa Roca",nota:6.9,tema:"Vectors",who:"Thoughtful; asks for a second to think.",how:"No answer is wrong."},
+ {g:"pass",r:21,n:"Clara Méndez",nota:9.8,tema:"Animation cycles",who:"Perfectionist; brings too many sheets.",how:"No answer is wrong."},
+ {g:"pass",s:"Oral review (4.5–4.9): they pass only if you find their clarification",r:3,n:"Amélie Laurent",nota:4.7,tema:"Jump buffer",who:"Erasmus from France. Honest, wants to explain her mistake: \"Bonjour… s'il vous plaît?\". If she fails: \"Oh là là…\".",how:"Clarifies that the stored press must expire with a short timer.",key:"About the buffer › About the timing"},
+ {g:"pass",r:13,n:"Mateo Gil",nota:4.6,tema:"Coyote time",who:"Steady, 100% attendance; brings a demo.",how:"Clarifies that you must store the time since the last contact with the ground.",key:"About the ledge › About the timer"},
+ {g:"pass",r:20,n:"Thiago Oliveira",nota:4.9,tema:"Y-sort",who:"Erasmus from Brazil. Calculating, right at the minimums (average 8.0 and 80%): \"Opa, professor!\". Carnival almost cost him his attendance.",how:"Clarifies that the origin goes at the base of the trunk and at the feet.",key:"About Y-sort › About the origin"},
+ {g:"nota",r:4,n:"Lukas Becker",nota:4.8,tema:"Sprite2D collision",who:"Erasmus from Germany, sunburnt. Haggles over tenths: \"Prof, bitte!\". Skipped class to go to the beach. If you fail him: \"Digga, du Hurensohn!\".",how:"Does not meet the minimums: average 5.5 and 75% attendance."},
+ {g:"nota",r:14,n:"Teo Blanco",nota:4.7,tema:"_process vs _physics_process",who:"Self-taught; works part-time.",how:"Average 8.8, but 74% attendance.",trap:"Excellent practicals and explains the fix well; still short of 80%."},
+ {g:"nota",r:6,n:"Chad Miller",nota:3.9,tema:"HUD and camera",who:"Erasmus from the United States. Enthusiastic and overconfident: \"Dude! Like, totally\". Thinks a 3.9 is almost an A, like his GPA back home.",how:"Below 4.5: no oral review."},
+ {g:"nota",r:22,n:"Jan Torres",nota:4.4,tema:"GPU",who:"Honest; ran out of time and left two exercises blank.",how:"Below 4.5: no oral review."},
+ {g:"aut",s:"Only found by talking: the papers are clean",r:0,n:"Nico Vega",nota:6.8,tema:"Signals",who:"Nervous and shy; leans on his drawing.",how:"Says the score checks the signal every frame.",key:"About the coin › About the score"},
+ {g:"aut",r:5,n:"Elías Soto",nota:6.3,tema:"Instancing scenes",who:"Shows off a second solution in the margin.",how:"Says instantiate() already adds the copy to the level.",key:"About instancing › About the tree"},
+ {g:"aut",r:23,n:"Nerea Vidal",nota:7.6,tema:"Autoload",who:"Self-assured; brings the demo working.",how:"Says Autoloads save themselves to disk.",key:"About Autoloads › About saving"},
+ {g:"aut",s:"Traces of AI on the papers",r:1,n:"Vera Soler",nota:9.2,tema:"Collision layers and masks",who:"Cocky: \"this will be quick\".",how:"Left the prompt to the assistant pasted in her answer. She defends herself well when talking: the trace is enough."},
+ {g:"aut",r:11,n:"Sam Cruz",nota:8.5,tema:"Shader uniforms",who:"Sleepless and in a hurry.",how:"Attached the chat history. Defends well when talking: the trace is enough."},
+ {g:"aut",r:8,n:"Bruno Rey",nota:9.0,tema:"Object pool",who:"Polite; offers to redo the exercise.",how:"Pasted \"Here's the answer ready to submit\". He also says a reused bullet does not need resetting.",key:"About the pool › About reusing"},
+ {g:"aut",r:17,n:"Yuki Tanaka",nota:9.3,tema:"UV coordinates",who:"Erasmus from Japan. Almost a perfect score and very polite: \"Sumimasen\". If she fails: \"Hai, wakarimashita\".",how:"The history holds the identical message. She also places U 0.5 V 0 at the centre of the image.",key:"About UVs › About a sample"},
+ {g:"dni",r:2,n:"Jonas Schmidt",nota:7.4,tema:"TileSet y TileMapLayer",who:"Erasmus from Germany. Punctual and in a hurry: \"In Germany we would be finished already\". If they fail: \"Ach, Scheiße\".",how:"Register says 51824076-Q, they show 51824067-F."},
+ {g:"dni",r:10,n:"Sigrid Haugen",nota:6.4,tema:"2D sound",who:"Erasmus from Norway. Messy, carries two copies of her ID: \"Hei! Vær så god\". If she fails: \"Uff da\".",how:"Register says 91024005-X, she shows 91024018-T."},
+ {g:"dni",r:19,n:"Ari Lozano",nota:7.1,tema:"Force and impulse",who:"Athlete; has training afterwards.",how:"Register says 91024013-H, they show 91024019-R."}
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const img = a => `retratos/r${String(a.r).padStart(2, "0")}.png`;
 const id = a => a.n.normalize("NFD").replace(/[^\w ]/g, "").toLowerCase().replace(/ /g, "-");
-const dec = x => x.toFixed(1).replace(".", ",");
+const dec = x => x.toFixed(1);
 
 document.getElementById("faces").innerHTML = [...A].sort((x, y) => x.r - y.r)
  .map(a => `<a href="#${id(a)}" title="${esc(a.n)}"><img src="${img(a)}" alt="${esc(a.n)}"></a>`).join("");
@@ -138,20 +138,20 @@ document.getElementById("bar").innerHTML = keys
 document.getElementById("legend").innerHTML = keys
  .map(k => `<span><b>${count(k)}</b> ${G[k].t.toLowerCase()}</span>`).join("");
 document.getElementById("nav").innerHTML = keys
- .map(k => `<a href="#${k}">${G[k].t}</a>`).join("") + `<a href="#revisar">Para revisar</a>`;
+ .map(k => `<a href="#${k}">${G[k].t}</a>`).join("") + `<a href="#revisar">To review</a>`;
 
 const card = a => {
  const ok = a.g === "pass";
  return `<article id="${id(a)}">
-  <figure><img src="${img(a)}" alt="Retrato de ${esc(a.n)}" loading="lazy"></figure>
+  <figure><img src="${img(a)}" alt="Portrait of ${esc(a.n)}" loading="lazy"></figure>
   <div class="body">
    <div class="top"><h3>${esc(a.n)}</h3><span class="grade${a.nota >= 5 ? " ok" : ""}">${dec(a.nota)}</span></div>
-   <span class="chip ${ok ? "pass" : "fail"}">${ok ? "Aprueba" : G[a.g].t}</span>
-   <p class="topic">Examen: ${esc(a.tema)}</p>
+   <span class="chip ${ok ? "pass" : "fail"}">${ok ? "Passes" : G[a.g].t}</span>
+   <p class="topic">Exam: ${esc(a.tema)}</p>
    <p class="who">${esc(a.who)}</p>
    <p class="how">${esc(a.how)}</p>
-   ${a.key ? `<p class="key">Clave: ${esc(a.key)}</p>` : ""}
-   ${a.trap ? `<p class="trap"><b>Trampa:</b> ${esc(a.trap)}</p>` : ""}
+   ${a.key ? `<p class="key">Key: ${esc(a.key)}</p>` : ""}
+   ${a.trap ? `<p class="trap"><b>Trap:</b> ${esc(a.trap)}</p>` : ""}
   </div></article>`;
 };
 
