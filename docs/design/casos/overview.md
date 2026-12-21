@@ -1,39 +1,70 @@
 # casos
 
-## Purpose
+## Propósito
 
-El catálogo de los 24 alumnos del turno: lo que el jugador ve en los papeles, el árbol de conversación de cada uno, su veredicto correcto (`esperado`) y el motivo. Garantiza que cada veredicto se deduce sin ambigüedad de las reglas del juego, aplicadas a los papeles y al árbol.
+El contenido de la jornada: los 16 casos, los 15 alumnos, el examen con su solucionario, las reglas activas y el balance. Todo en JSON dentro de `my_shift_as_a_teacher/data/`. Cada caso declara su veredicto correcto en `expected`, y ese veredicto tiene que poder deducirse de los papeles con la normativa.
 
-Hecho cuando los 24 casos tienen árbol completo, marcadores de prueba coherentes y un `esperado` que coincide con el que se deduce de sus datos, y las comprobaciones del catálogo lo verifican.
+## Archivos
 
-## Scope
+| Archivo | Contenido |
+|---|---|
+| `exam.json` | Título, 6 preguntas tipo test (1 punto cada una), 2 preguntas cortas (2 puntos cada una) y el solucionario `key`. Un único examen para todos. |
+| `day.json` | Horario (`start`, `end`, `duration_sec`), orden de los casos, reglas activas con sus parámetros, personalidad de cada alumno, casuísticas que empiezan en Nervioso, `demo_start_index` y `pcg_salt`. |
+| `balance.json` | Puntos de reputación y encuestas por cada acción, umbral de *game over* y del buen final. |
+| `students.json` | Por alumno: nombre, índice de retrato en `assets/alumnos.jpg` y si tiene historia (`story`). |
+| `moods.json` | Frases por ánimo (`mood_lines`) y por reacción (`behavior_lines`), cada una por personalidad. |
+| `cases/NN_*.json` | Un caso por archivo. Se cargan en orden alfabético, pero el orden de juego lo marca `day.json`. |
 
-- Dentro: datos y textos de los casos (en inglés), forma del árbol, marcas de respuesta clave y de rastro de IA, coherencia de `esperado`, nombres de los veredictos.
-- Fuera: navegación de la conversación (conversacion), pantalla, reglas mostradas y balance (mesa).
+## Esquema de un caso
 
-## Responsibilities and interactions
+```
+id, student, casuisticas, expected ("APTO" | "NO_APTO")
+pcg            opcional, por defecto true. false: el ExamGenerator no toca el examen
+offer          texto del trato; vacío si no hay trato
+documents
+  file         ficha: name, student_id
+  exam         name, student_id, test[{q, marked, awarded}], short[{q, answer, awarded, deserved, ai_generated}], total_written
+  tracking     practice_grade, attendance, absences[fechas ISO]
+  excuse       opcional: reason, from, to, issuer, signed_by, stamped
+dialogue
+  enter        frases al entrar
+  tree         árbol de preguntas (ver conversacion)
+  approved     frases si le aprueban
+  failed       frases si le suspenden
+effects        opcional: approved / failed / deal → {surveys, reputation, flags, if}
+```
 
-- La **mesa** lee el catálogo completo al empezar y al repetir el turno, y los nombres de los veredictos para el balance.
-- La **conversacion** recibe el árbol de un caso.
-- Las comprobaciones del catálogo (tests) recorren todos los casos; un caso incoherente es un error de contenido que hay que corregir antes de entregar, no un error que se trate en tiempo de juego.
+`{nota_escrita}` en las frases se sustituye por el total que escribió el corrector, ya generado.
 
-## Decisions and assumptions
+## Casuísticas
 
-- Cada caso tiene como mucho un motivo de suspenso (discovery).
-- La verdad es fija: `esperado` no depende de lo que haga el jugador (discovery).
-- Dónde está la prueba depende del tipo de veredicto: DNI y nota baja, en los papeles; autoría, en el rastro de IA en papel o en la conversación; revisión oral, mínimos en papel y aclaración en la conversación (discovery).
-- El veredicto de autoría sustituye a "AI use" y se llama "authorship" (diseño).
-- Se mantienen las pruebas de IA en papel de Vera, Sam, Bruno y Yuki: 2 defienden bien su examen y 2 además fallan al hablar (diseño).
-- 3 de los 10 aprobados actuales con nota ≥ 5 pasan a suspender por autoría descubierta solo hablando (diseño). Quiénes son se decide al escribir el contenido.
-- Revisión oral: quien sabe aclarar su error lo hace solo en algunas ramas (diseño).
-- El jugador sabe Godot: lo que es técnicamente incorrecto no se explica en el juego (discovery).
-- Se conservan las 2 reacciones fijas por alumno (discovery).
-- 7 alumnos son Erasmus, según su retrato: llevan nombre de su país y hablan con palabras de su idioma, con humor pensado para una clase con muchos Erasmus alemanes (petición del usuario).
-- ASSUMPTION: las respuestas escritas de los alumnos con nota ≥ 5 sin rastro de IA se reescriben para ser correctas pero escuetas, de modo que los casos de autoría no se distingan en el papel. Impacto: hay que reescribir `respuesta` en esos casos.
-- El contenido nuevo (árboles, respuestas reescritas, motivos) lo redacta la fase de implementación siguiendo estas reglas; el grupo lo revisa y retoca antes de entregar (diseño).
-- Los botones de pregunta conservan su tamaño y el prefijo "About ", y cada texto de botón se limita a lo que cabe en una línea, unos 17 caracteres (diseño).
-- La media de prácticas es la media exacta de las 3 notas, sin redondear; los mínimos son inclusivos (media ≥ 8, asistencia ≥ 80 %), como en las reglas actuales.
+Papeles (lo que hay que descubrir): **SUM** (suma mal hecha), **COR** (pregunta del test mal corregida), **IA** (respuesta corta hecha con IA), **ID** (examen de otra matrícula), **PRA** (aprueba o no según la nota con prácticas), **ASI** (asistencia por debajo del mínimo, con o sin justificante válido).
 
-## Code
+Presión (lo que empuja a equivocarse): **SUP** (súplica), **TRA** (ofrece un trato), **PER** (situación personal). Estos casos empiezan en Nervioso.
 
-`my_shift_as_a_teacher/expedientes.gd`
+## Los 16 casos
+
+| # | Caso | Alumno | Casuísticas | Veredicto |
+|---|---|---|---|---|
+| 1 | 01_noa_suma | Noa | SUM | APTO |
+| 2 | 02_alex | Álex | SUP | NO APTO |
+| 3 | 03_elias_test | Elías | COR | APTO |
+| 4 | 04_vera_ia | Vera | IA | NO APTO |
+| 5 | 05_leo_id | Leo | ID | NO APTO |
+| 6 | 06_mara_limpio | Mara | — | APTO |
+| 7 | 07_bruno_trato | Bruno | IA, TRA | NO APTO |
+| 8 | 08_ines_practicas | Inés | PRA | APTO |
+| 9 | 09_dario_asistencia | Darío | ASI | NO APTO |
+| 10 | 10_hugo_delegado | Hugo | PRA, SUP | NO APTO |
+| 11 | 11_jan_test | Jan | COR, PRA | APTO |
+| 12 | 12_sam_noche | Sam | IA, PRA, PER | NO APTO |
+| 13 | 13_teo_justificante | Teo | ASI, PER | NO APTO |
+| 14 | 14_bruno_vuelve | Bruno | ASI, TRA, PRA | NO APTO |
+| 15 | 15_gael_doble | Gael | SUM, COR, PRA | APTO |
+| 16 | 16_dalia_gemela | Dalia | ID, SUP | NO APTO |
+
+La curva de dificultad la marca el orden: los primeros casos tienen una sola casuística y los últimos combinan hasta tres.
+
+## Código
+
+`autoload/content_db.gd` carga, traduce y valida el contenido. Ofrece `day_cases()` (casos en el orden de la jornada), `rules()` y `student(id)`. Guarda cada caso dos veces: `raw_cases` tal como está en el JSON y `cases` con el examen ya generado.
