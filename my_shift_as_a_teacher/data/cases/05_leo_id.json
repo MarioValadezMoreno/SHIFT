@@ -8,11 +8,11 @@
   "offer": "",
   "documents": {
     "file": {
-      "name": "Leo Vidal Ortega",
+      "name": "Jonas Schmidt",
       "student_id": "U-51824"
     },
     "exam": {
-      "name": "Leo Vidal Ortega",
+      "name": "Jonas Schmidt",
       "student_id": "U-51842",
       "test": [
         {
@@ -72,27 +72,27 @@
   },
   "dialogue": {
     "enter": [
-      "Tengo otra clase en cinco minutos.",
+      "Guten Tag. Tengo otra clase en cinco minutos.",
       "¿Puedo dejar aquí los papeles?"
     ],
     "tree": [
       {
         "q": "Sobre la matrícula",
-        "a": "¿La matrícula? Será un error de la impresora. Siempre falla.",
+        "a": "¿La matrícula? Natürlich es un error de la impresora. Siempre falla.",
         "next": [
           {
             "q": "Sobre la impresora",
-            "a": "La de conserjería imprime lo que quiere. Una vez me cambió el apellido."
+            "a": "La de conserjería imprime lo que quiere. En Alemania esto no pasaría."
           },
           {
             "q": "Sobre los números",
-            "a": "Cuatro, dos, ocho... se parecen todos, ¿no?"
+            "a": "Vier, zwei, acht... se parecen todos, ¿no?"
           }
         ]
       },
       {
         "q": "Sobre la prisa",
-        "a": "Tengo Física en cinco minutos y el profesor cierra la puerta.",
+        "a": "Tengo Física en cinco minutos. La Pünktlichkeit es importante, profe.",
         "next": [
           {
             "q": "Sobre el examen",
@@ -100,16 +100,16 @@
           },
           {
             "q": "Sobre los papeles",
-            "a": "Déjelos ahí y ya me dice algo por correo."
+            "a": "Déjelos ahí y me escribe un correo. Mit freundlichen Grüßen."
           }
         ]
       }
     ],
     "approved": [
-      "Gracias. Me voy antes de que cierren el aula."
+      "Danke. Me voy antes de que cierren el aula."
     ],
     "failed": [
-      "Vale, pasaré por secretaría con el examen original."
+      "Ach, Scheiße. Pasaré por secretaría con el examen original."
     ]
   },
   "effects": {}

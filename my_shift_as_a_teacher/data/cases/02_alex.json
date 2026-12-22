@@ -9,11 +9,11 @@
   "offer": "",
   "documents": {
     "file": {
-      "name": "Álex Pardo Ruiz",
+      "name": "Lukas Becker",
       "student_id": "U-20417"
     },
     "exam": {
-      "name": "Álex Pardo Ruiz",
+      "name": "Lukas Becker",
       "student_id": "U-20417",
       "test": [
         {
@@ -75,44 +75,44 @@
   },
   "dialogue": {
     "enter": [
-      "Profe, son siete centésimas.",
-      "Siete. Centésimas. De nada."
+      "Profe, bitte. Son siete centésimas.",
+      "Siete. Centésimas. Das ist nichts."
     ],
     "tree": [
       {
         "q": "Sobre las centésimas",
-        "a": "Siete centésimas, profe. Eso es redondear y ya.",
+        "a": "Siete centésimas, profe. Eso es redondear und fertig.",
         "next": [
           {
             "q": "Sobre redondear",
-            "a": "Si le enseño la práctica de colisiones, ¿me las sube?"
+            "a": "Si le enseño la práctica de colisiones, ¿me las sube? ¿Ja?"
           },
           {
             "q": "Sobre la normativa",
-            "a": "Ya sé lo que pone. Pero la normativa no tiene corazón."
+            "a": "Ja, ja, ya sé lo que pone. Pero la normativa no tiene corazón."
           }
         ]
       },
       {
         "q": "Sobre tu casa",
-        "a": "Por favor. Mis padres creen que ya he aprobado.",
+        "a": "Bitte. Mis padres en Múnich creen que ya he aprobado.",
         "next": [
           {
             "q": "Sobre tus padres",
-            "a": "Les dije que me había salido bien. No mentí del todo: me salió casi bien."
+            "a": "Les dije «alles gut». No mentí del todo: casi todo fue gut."
           },
           {
             "q": "Sobre el verano",
-            "a": "Si voy a la extraordinaria, adiós al viaje de fin de curso."
+            "a": "Si voy a la extraordinaria, adiós a la playa. Y aún estoy quemado del martes."
           }
         ]
       }
     ],
     "approved": [
-      "¡Gracias! No se arrepentirá."
+      "¡Danke schön! No se arrepentirá."
     ],
     "failed": [
-      "Vale... nos vemos en la extraordinaria."
+      "Digga, du Hurensohn!"
     ]
   },
   "effects": {

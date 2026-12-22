@@ -11,11 +11,11 @@
   "offer": "",
   "documents": {
     "file": {
-      "name": "Gael Ruiz Castro",
+      "name": "Thiago Oliveira",
       "student_id": "U-21290"
     },
     "exam": {
-      "name": "Gael Ruiz Castro",
+      "name": "Thiago Oliveira",
       "student_id": "U-21290",
       "test": [
         {
@@ -78,12 +78,12 @@
   },
   "dialogue": {
     "enter": [
-      "Me faltó una décima... o eso pone ahí."
+      "Opa, professor! Me faltó una décima... o eso pone ahí."
     ],
     "tree": [
       {
         "q": "Sobre la pregunta 3",
-        "a": "La 3 era _physics_process(), ¿no? Puse la c.",
+        "a": "La 3 era _physics_process(), né? Puse la c.",
         "next": [
           {
             "q": "Sobre la física",
@@ -91,30 +91,30 @@
           },
           {
             "q": "Sobre la suma",
-            "a": "Y la suma tampoco me cuadra. Yo cuento más puntos."
+            "a": "Y la suma tampoco me cuadra. Nossa, yo cuento más puntos."
           }
         ]
       },
       {
         "q": "Sobre la décima",
-        "a": "Una décima. Lo que pesa un tachón mal puesto.",
+        "a": "Una décima, cara. Lo que pesa un tachón mal puesto.",
         "next": [
           {
             "q": "Sobre las prácticas",
-            "a": "Un 6. Justito, pero cuenta, ¿no?"
+            "a": "Un 6. Justito, pero cuenta, né?"
           },
           {
             "q": "Sobre la asistencia",
-            "a": "Un 80 % exacto. No falté ni un día más de la cuenta."
+            "a": "Un 80 % exacto. Y eso que el carnaval cayó en semana de clase."
           }
         ]
       }
     ],
     "approved": [
-      "¡Toma! Gracias por revisarlo todo."
+      "Valeu, professor! Gracias por revisarlo todo."
     ],
     "failed": [
-      "Vaya. Pensé que había algo más."
+      "Nossa... Pensé que había algo más."
     ]
   },
   "effects": {}

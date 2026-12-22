@@ -8,11 +8,11 @@
   "offer": "",
   "documents": {
     "file": {
-      "name": "Inés Marín Sanz",
+      "name": "Amélie Laurent",
       "student_id": "U-20562"
     },
     "exam": {
-      "name": "Inés Marín Sanz",
+      "name": "Amélie Laurent",
       "student_id": "U-20562",
       "test": [
         {
@@ -72,17 +72,17 @@
   },
   "dialogue": {
     "enter": [
-      "Sé que el examen no me salió bien.",
+      "Bonjour... Sé que el examen no me salió bien.",
       "Pero en prácticas tengo un 9."
     ],
     "tree": [
       {
         "q": "Sobre las prácticas",
-        "a": "¿Las prácticas no cuentan un 30 %?",
+        "a": "Alors... ¿las prácticas no cuentan un 30 %?",
         "next": [
           {
             "q": "Sobre tu nota",
-            "a": "Un 9. Me pasé muchas tardes en el laboratorio."
+            "a": "Un 9. Muchas tardes en el laboratorio, avec un café."
           },
           {
             "q": "Sobre la normativa",
@@ -92,7 +92,7 @@
       },
       {
         "q": "Sobre el examen",
-        "a": "Me puse nerviosa y me quedé en blanco en el test.",
+        "a": "Me puse nerviosa y, pouf, me quedé en blanco en el test.",
         "next": [
           {
             "q": "Sobre los nervios",
@@ -100,16 +100,16 @@
           },
           {
             "q": "Sobre repasar",
-            "a": "Pase lo que pase, voy a repasar el test. No quiero que se repita."
+            "a": "Pase lo que pase, voy a repasar el test. C'est la vie."
           }
         ]
       }
     ],
     "approved": [
-      "Gracias por dejarme explicarlo."
+      "Merci beaucoup por dejarme explicarlo."
     ],
     "failed": [
-      "Lo entiendo. Repasaré el examen."
+      "Oh là là... Lo entiendo. Repasaré el examen."
     ]
   },
   "effects": {}

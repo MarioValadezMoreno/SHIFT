@@ -48,17 +48,17 @@ msgstr "The easy grader"
 msgid "Los alumnos te adoran. El departamento te asigna el grupo de las 8:00 en el campus más lejano."
 msgstr "Students adore you. The department gives you the 8 a.m. class on the most distant campus."
 
-msgid "Álex aprobó por siete centésimas y se lo contó a toda la promoción."
-msgstr "Álex passed by seven hundredths of a point and told the whole year."
+msgid "Lukas aprobó por siete centésimas y se lo contó a toda la promoción. En alemán."
+msgstr "Lukas passed by seven hundredths of a point and told the whole year. In German."
 
-msgid "Álex aprobó en la extraordinaria con un 6,2. Dice que fue gracias a usted."
-msgstr "Álex got a 6.2 on the resit. He says he owes it to you."
+msgid "Lukas aprobó en la extraordinaria con un 6,2. Dice que fue gracias a usted. Danke."
+msgstr "Lukas got a 6.2 on the resit. He says he owes it to you. Danke."
 
 msgid "La web del grupo de investigación salió con modo oscuro. La auditoría también."
 msgstr "The research group's website launched with dark mode. So did the audit."
 
-msgid "La queja colectiva de Hugo llegó al decanato con 40 firmas."
-msgstr "Hugo's petition reached the dean with 40 signatures."
+msgid "La queja colectiva de Chad llegó al decanato con 40 firmas y un hashtag."
+msgstr "Chad's petition reached the dean with 40 signatures and a hashtag."
 
 msgid "Teo aprobó. Su madre ya está en casa."
 msgstr "Teo passed. His mother is home now."
@@ -96,23 +96,23 @@ msgstr "Physics moves RigidBody and you move CharacterBody."
 msgid "No me dio tiempo."
 msgstr "I ran out of time."
 
-msgid "Profe, son siete centésimas."
-msgstr "Professor, it's seven hundredths of a point."
+msgid "Profe, bitte. Son siete centésimas."
+msgstr "Professor, bitte. It's seven hundredths of a point."
 
-msgid "Siete. Centésimas. De nada."
-msgstr "Seven. Hundredths. That's nothing."
+msgid "Siete. Centésimas. Das ist nichts."
+msgstr "Seven. Hundredths. Das ist nichts."
 
-msgid "Si le enseño la práctica de colisiones, ¿me las sube?"
-msgstr "If I show you my collision lab, can I get those points?"
+msgid "Si le enseño la práctica de colisiones, ¿me las sube? ¿Ja?"
+msgstr "If I show you my collision lab, can I get those points? Ja?"
 
-msgid "Por favor. Mis padres creen que ya he aprobado."
-msgstr "Please. My parents think I've passed."
+msgid "Bitte. Mis padres en Múnich creen que ya he aprobado."
+msgstr "Bitte. My parents in Munich think I've passed."
 
-msgid "¡Gracias! No se arrepentirá."
-msgstr "Thanks! You won't regret it."
+msgid "¡Danke schön! No se arrepentirá."
+msgstr "Danke schön! You won't regret it."
 
-msgid "Vale... nos vemos en la extraordinaria."
-msgstr "Okay... see you at the resit."
+msgid "Digga, du Hurensohn!"
+msgstr "Digga, du Hurensohn!"
 
 msgid "El Rigid cae solo por la gravedad y el Character no."
 msgstr "Rigid falls under gravity by itself and Character doesn't."
@@ -153,20 +153,20 @@ msgstr "That's it? I thought I'd have to explain that line."
 msgid "Entendido. La próxima vez entregaré mi propia respuesta."
 msgstr "Got it. Next time I'll write my own answer."
 
-msgid "Tengo otra clase en cinco minutos."
-msgstr "I've got another class in five minutes."
+msgid "Guten Tag. Tengo otra clase en cinco minutos."
+msgstr "Guten Tag. I've got another class in five minutes."
 
 msgid "¿Puedo dejar aquí los papeles?"
 msgstr "Can I leave the papers here?"
 
-msgid "¿La matrícula? Será un error de la impresora. Siempre falla."
-msgstr "My student ID? Must be the printer. Always acting up."
+msgid "¿La matrícula? Natürlich es un error de la impresora. Siempre falla."
+msgstr "My student ID? Natürlich it's the printer. Always acting up."
 
-msgid "Gracias. Me voy antes de que cierren el aula."
-msgstr "Thanks. I'll go before they lock the classroom."
+msgid "Danke. Me voy antes de que cierren el aula."
+msgstr "Danke. I'm off before they lock the classroom."
 
-msgid "Vale, pasaré por secretaría con el examen original."
-msgstr "Okay, I'll take the original exam to the registrar."
+msgid "Ach, Scheiße. Pasaré por secretaría con el examen original."
+msgstr "Ach, Scheiße. I'll stop by the admin office with the original exam."
 
 msgid "RigidBody2D lo simula el motor: gravedad, fuerzas e impulsos. CharacterBody2D no reacciona solo; calculo velocity en _physics_process() y llamo a move_and_slide()."
 msgstr "The engine simulates RigidBody2D with gravity, forces and impulses. CharacterBody2D needs code. I set velocity in _physics_process() and call move_and_slide()."
@@ -207,20 +207,20 @@ msgstr "Your loss. It was going to have dark mode."
 msgid "RigidBody: física. CharacterBody: tú, con move_and_slide()."
 msgstr "RigidBody: physics. CharacterBody: you, with move_and_slide()."
 
-msgid "Sé que el examen no me salió bien."
-msgstr "I know the exam didn't go well."
+msgid "Bonjour... Sé que el examen no me salió bien."
+msgstr "Bonjour... I know the exam didn't go well."
 
 msgid "Pero en prácticas tengo un 9."
 msgstr "But I got a 9 on my labs."
 
-msgid "¿Las prácticas no cuentan un 30 %?"
-msgstr "Aren't labs worth 30%?"
+msgid "Alors... ¿las prácticas no cuentan un 30 %?"
+msgstr "Alors... aren't labs worth 30%?"
 
-msgid "Gracias por dejarme explicarlo."
-msgstr "Thanks for letting me explain."
+msgid "Merci beaucoup por dejarme explicarlo."
+msgstr "Merci beaucoup for letting me explain."
 
-msgid "Lo entiendo. Repasaré el examen."
-msgstr "I understand. I'll go over the exam."
+msgid "Oh là là... Lo entiendo. Repasaré el examen."
+msgstr "Oh là là... I understand. I'll go over the exam."
 
 msgid "Dormí poquísimo. ¿Esto va rápido?"
 msgstr "I barely slept. Will this take long?"
@@ -234,23 +234,23 @@ msgstr "Yes! Didn't see that coming."
 msgid "Ya. Los lunes, siempre los lunes."
 msgstr "Right. Mondays. Always Mondays."
 
-msgid "Vengo como delegado. Y como alumno."
-msgstr "I'm here as class rep. And as a student."
+msgid "Dude. Vengo como delegado. Y como alumno."
+msgstr "Dude. I'm here as class rep. And as a student."
 
-msgid "Tengo un 9 en prácticas, eso tiene que contar."
-msgstr "I got a 9 on my labs. That has to count."
+msgid "Tengo un 9 en prácticas. Back home eso es una A."
+msgstr "I got a 9 on my labs. Back home that's an A."
 
-msgid "Si esto sigue así, la clase va a poner una queja colectiva."
-msgstr "If this keeps up, the whole class will file a complaint."
+msgid "Si esto sigue así, la clase va a poner una queja colectiva. Like, seriously."
+msgstr "If this keeps up, the whole class will file a complaint. Like, seriously."
 
-msgid "Se lo digo con todo el cariño."
-msgstr "With all due respect, of course."
+msgid "Se lo digo con todo el cariño, bro."
+msgstr "With all due respect, bro."
 
-msgid "Sabía que era razonable. Se lo diré a la clase."
-msgstr "I knew you'd be reasonable. I'll tell the class."
+msgid "Awesome! Sabía que era razonable. Se lo diré a la clase."
+msgstr "Awesome! I knew you were reasonable. I'll tell the class."
 
-msgid "Muy bien. Hablaré con la clase."
-msgstr "Fine. I'll talk to the class."
+msgid "Bro... okay. Hablaré con la clase."
+msgstr "Bro... okay. I'll talk to the class."
 
 msgid "La de move_and_collide la tengo bien. Seguro."
 msgstr "I got the move_and_collide one right. I'm sure."
@@ -339,35 +339,35 @@ msgstr "A little flexibility wouldn't hurt."
 msgid "RigidBody2D usa la física; CharacterBody2D, move_and_slide()."
 msgstr "RigidBody2D uses physics. CharacterBody2D uses move_and_slide()."
 
-msgid "Me faltó una décima... o eso pone ahí."
-msgstr "I was a tenth short... at least that's what it says."
+msgid "Opa, professor! Me faltó una décima... o eso pone ahí."
+msgstr "Opa, professor! I was a tenth short... at least that's what it says."
 
-msgid "La 3 era _physics_process(), ¿no? Puse la c."
-msgstr "Question 3 was _physics_process(), right? I put c."
+msgid "La 3 era _physics_process(), né? Puse la c."
+msgstr "Question 3 was _physics_process(), né? I put c."
 
-msgid "¡Toma! Gracias por revisarlo todo."
-msgstr "Yes! Thanks for checking everything."
+msgid "Valeu, professor! Gracias por revisarlo todo."
+msgstr "Valeu, professor! Thanks for checking everything."
 
-msgid "Vaya. Pensé que había algo más."
-msgstr "Oh. I thought there was more to it."
+msgid "Nossa... Pensé que había algo más."
+msgstr "Nossa... I thought there was more to it."
 
-msgid "Este es el examen de mi gemela."
-msgstr "This is my twin sister's exam."
+msgid "Hei! Este es el examen de mi gemela."
+msgstr "Hei! This is my twin sister's exam."
 
 msgid "Pero revísemelo igual, que somos casi iguales."
 msgstr "But review it anyway. We're practically identical."
 
-msgid "Ella no ha podido venir. Le hago el favor."
-msgstr "She couldn't come. I'm doing her a favor."
+msgid "Ella no ha podido venir. Está esquiando. Le hago el favor."
+msgstr "She couldn't come. She's skiing. I'm doing her a favor."
 
-msgid "Venga, profe, que es fin de jornada."
-msgstr "Come on, Professor. It's the end of the day."
+msgid "Venga, profe, que es fin de jornada. En Noruega ya sería de noche."
+msgstr "Come on, Professor. It's the end of the day. In Norway it'd be dark already."
 
-msgid "¡Se lo diré! Bueno, no se lo diré."
-msgstr "I'll tell her! Actually, maybe I won't."
+msgid "Takk! ¡Se lo diré! Bueno, no se lo diré."
+msgstr "Takk! I'll tell her! Well, I won't tell her."
 
-msgid "Vale, vale. Que venga ella."
-msgstr "Fine, fine. She can come herself."
+msgid "Uff da. Vale, que venga ella."
+msgstr "Uff da. Fine, she can come herself."
 
 msgid "Desarrollo de Videojuegos · Examen parcial"
 msgstr "Game Development · Midterm"
@@ -852,8 +852,8 @@ msgstr "The quiz went better than that score says. I'm sure of it."
 msgid "Sobre las centésimas"
 msgstr "About the points"
 
-msgid "Siete centésimas, profe. Eso es redondear y ya."
-msgstr "Seven hundredths, Professor. Just round it up."
+msgid "Siete centésimas, profe. Eso es redondear und fertig."
+msgstr "Seven hundredths, Professor. Just round it up und fertig."
 
 msgid "Sobre redondear"
 msgstr "About rounding"
@@ -861,8 +861,8 @@ msgstr "About rounding"
 msgid "Sobre la normativa"
 msgstr "About the rules"
 
-msgid "Ya sé lo que pone. Pero la normativa no tiene corazón."
-msgstr "I know what it says. But the rules don't have a heart."
+msgid "Ja, ja, ya sé lo que pone. Pero la normativa no tiene corazón."
+msgstr "Ja, ja, I know what it says. But the rules don't have a heart."
 
 msgid "Sobre tu casa"
 msgstr "About home"
@@ -870,14 +870,14 @@ msgstr "About home"
 msgid "Sobre tus padres"
 msgstr "About your parents"
 
-msgid "Les dije que me había salido bien. No mentí del todo: me salió casi bien."
-msgstr "I told them it went well. Not a total lie: it went almost well."
+msgid "Les dije «alles gut». No mentí del todo: casi todo fue gut."
+msgstr "I told them «alles gut». Not a total lie: almost all of it was gut."
 
 msgid "Sobre el verano"
 msgstr "About the summer"
 
-msgid "Si voy a la extraordinaria, adiós al viaje de fin de curso."
-msgstr "If I have to resit, goodbye end-of-year trip."
+msgid "Si voy a la extraordinaria, adiós a la playa. Y aún estoy quemado del martes."
+msgstr "If I have to resit, goodbye beach. And I'm still sunburnt from Tuesday."
 
 msgid "Sobre la pregunta 4"
 msgstr "About question 4"
@@ -945,20 +945,20 @@ msgstr "About your ID"
 msgid "Sobre la impresora"
 msgstr "About the printer"
 
-msgid "La de conserjería imprime lo que quiere. Una vez me cambió el apellido."
-msgstr "The one at reception prints whatever it likes. It once changed my surname."
+msgid "La de conserjería imprime lo que quiere. En Alemania esto no pasaría."
+msgstr "The one at reception prints whatever it likes. In Germany this would never happen."
 
 msgid "Sobre los números"
 msgstr "About the numbers"
 
-msgid "Cuatro, dos, ocho... se parecen todos, ¿no?"
-msgstr "Four, two, eight... they all look alike, right?"
+msgid "Vier, zwei, acht... se parecen todos, ¿no?"
+msgstr "Vier, zwei, acht... they all look alike, right?"
 
 msgid "Sobre la prisa"
 msgstr "About the hurry"
 
-msgid "Tengo Física en cinco minutos y el profesor cierra la puerta."
-msgstr "I've got Physics in five minutes and the teacher locks the door."
+msgid "Tengo Física en cinco minutos. La Pünktlichkeit es importante, profe."
+msgstr "I've got Physics in five minutes. Pünktlichkeit matters, Professor."
 
 msgid "Es mi letra, ¿eh? Bueno, se parece mucho a mi letra."
 msgstr "It's my handwriting, okay? Well, it looks a lot like it."
@@ -966,8 +966,8 @@ msgstr "It's my handwriting, okay? Well, it looks a lot like it."
 msgid "Sobre los papeles"
 msgstr "About the papers"
 
-msgid "Déjelos ahí y ya me dice algo por correo."
-msgstr "Just leave them there and email me."
+msgid "Déjelos ahí y me escribe un correo. Mit freundlichen Grüßen."
+msgstr "Just leave them there and email me. Mit freundlichen Grüßen."
 
 msgid "Sobre la física"
 msgstr "About physics"
@@ -1032,14 +1032,14 @@ msgstr "About lab 3"
 msgid "¿La de los tanques? La hice... en parte. Mi grupo hizo el resto."
 msgstr "The tank one? I did... part of it. My group did the rest."
 
-msgid "Un 9. Me pasé muchas tardes en el laboratorio."
-msgstr "A 9. I spent a lot of afternoons in the lab."
+msgid "Un 9. Muchas tardes en el laboratorio, avec un café."
+msgstr "A 9. Many afternoons in the lab, avec un café."
 
 msgid "Lo pone en la guía: 70 % examen, 30 % prácticas. Lo he mirado."
 msgstr "It's in the course guide: 70% exam, 30% labs. I checked."
 
-msgid "Me puse nerviosa y me quedé en blanco en el test."
-msgstr "I got nervous and went blank on the quiz."
+msgid "Me puse nerviosa y, pouf, me quedé en blanco en el test."
+msgstr "I got nervous and, pouf, went blank on the quiz."
 
 msgid "Sobre los nervios"
 msgstr "About the nerves"
@@ -1050,8 +1050,8 @@ msgstr "In the lab I code calmly. In exams, I don't know why, I freeze."
 msgid "Sobre repasar"
 msgstr "About revising"
 
-msgid "Pase lo que pase, voy a repasar el test. No quiero que se repita."
-msgstr "Whatever happens, I'll revise the quiz. I don't want it to happen again."
+msgid "Pase lo que pase, voy a repasar el test. C'est la vie."
+msgstr "Whatever happens, I'll revise the quiz. C'est la vie."
 
 msgid "Sobre las faltas"
 msgstr "About absences"
@@ -1092,20 +1092,20 @@ msgstr "About the complaint"
 msgid "Sobre ser delegado"
 msgstr "About being rep"
 
-msgid "Me votaron por unanimidad. Bueno, votaron tres, pero por unanimidad."
-msgstr "I was elected unanimously. Well, three people voted, but unanimously."
+msgid "Me votaron por unanimidad. Bueno, votaron tres. Democracy, baby."
+msgstr "I was elected unanimously. Well, three people voted. Democracy, baby."
 
-msgid "Un 9. El mejor del grupo. Eso compensa cualquier examen."
-msgstr "A 9. Best in the group. That makes up for any exam."
+msgid "Un 9. El mejor del grupo. Eso totally compensa cualquier examen."
+msgstr "A 9. Best in the group. That totally makes up for any exam."
 
-msgid "No me fue bien, vale. Pero el examen era muy largo."
-msgstr "It didn't go well, fine. But the exam was very long."
+msgid "No me fue bien, okay. Pero el examen era muy largo, dude."
+msgstr "It didn't go well, okay. But the exam was way too long, dude."
 
 msgid "Sobre compensar"
 msgstr "About making up"
 
-msgid "¿Mínimo en el examen? Eso no lo dijo nadie en clase."
-msgstr "A minimum on the exam? Nobody said that in class."
+msgid "¿Mínimo en el examen? Wait, what? Eso no lo dijo nadie."
+msgstr "A minimum on the exam? Wait, what? Nobody said that."
 
 msgid "Sobre la pregunta 2"
 msgstr "About question 2"
@@ -1209,23 +1209,23 @@ msgstr "About question 3"
 msgid "Va en _physics_process() porque corre a paso fijo. Así no tiembla."
 msgstr "It goes in _physics_process() because it runs at a fixed step. No jitter."
 
-msgid "Y la suma tampoco me cuadra. Yo cuento más puntos."
-msgstr "And the total doesn't add up either. I count more points."
+msgid "Y la suma tampoco me cuadra. Nossa, yo cuento más puntos."
+msgstr "And the total doesn't add up either. Nossa, I count more points."
 
 msgid "Sobre la décima"
 msgstr "About the tenth"
 
-msgid "Una décima. Lo que pesa un tachón mal puesto."
-msgstr "One tenth. About the weight of a misplaced cross."
+msgid "Una décima, cara. Lo que pesa un tachón mal puesto."
+msgstr "One tenth, cara. About the weight of a misplaced cross."
 
-msgid "Un 6. Justito, pero cuenta, ¿no?"
-msgstr "A 6. Just enough, but it counts, right?"
+msgid "Un 6. Justito, pero cuenta, né?"
+msgstr "A 6. Just enough, but it counts, né?"
 
 msgid "Sobre la asistencia"
 msgstr "About attendance"
 
-msgid "Un 80 % exacto. No falté ni un día más de la cuenta."
-msgstr "Exactly 80%. Not one day more than allowed."
+msgid "Un 80 % exacto. Y eso que el carnaval cayó en semana de clase."
+msgstr "Exactly 80%. And that's with Carnival in the middle of term."
 
 msgid "Sobre tu gemela"
 msgstr "About your twin"
@@ -1233,17 +1233,17 @@ msgstr "About your twin"
 msgid "Sobre ella"
 msgstr "About her"
 
-msgid "Se llama Delia. Dalia, Delia. Mis padres no se complicaron."
-msgstr "Her name's Delia. Dalia, Delia. My parents kept it simple."
+msgid "Se llama Signe. Sigrid, Signe. Mis padres no se complicaron."
+msgstr "Her name's Signe. Sigrid, Signe. My parents kept it simple."
 
 msgid "Sobre el parecido"
 msgstr "About the likeness"
 
-msgid "Somos idénticas. Bueno, ella lleva gafas. Y es más alta."
-msgstr "We're identical. Well, she wears glasses. And she's taller."
+msgid "Somos idénticas. Uff, bueno, ella lleva gafas. Y es más alta."
+msgstr "We're identical. Uff, well, she wears glasses. And she's taller."
 
-msgid "La normativa es para los exámenes normales. Esto es un favor familiar."
-msgstr "The rules are for normal exams. This is a family favour."
+msgid "Ja vel, la normativa es para exámenes normales. Esto es un favor familiar."
+msgstr "Ja vel, the rules are for normal exams. This is a family favor."
 
 msgid "Sobre tu examen"
 msgstr "About your exam"

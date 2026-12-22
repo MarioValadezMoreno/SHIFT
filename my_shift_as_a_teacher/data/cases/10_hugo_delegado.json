@@ -9,11 +9,11 @@
   "offer": "",
   "documents": {
     "file": {
-      "name": "Hugo Cano Ferrer",
+      "name": "Chad Miller",
       "student_id": "U-20044"
     },
     "exam": {
-      "name": "Hugo Cano Ferrer",
+      "name": "Chad Miller",
       "student_id": "U-20044",
       "test": [
         {
@@ -73,44 +73,44 @@
   },
   "dialogue": {
     "enter": [
-      "Vengo como delegado. Y como alumno.",
-      "Tengo un 9 en prácticas, eso tiene que contar."
+      "Dude. Vengo como delegado. Y como alumno.",
+      "Tengo un 9 en prácticas. Back home eso es una A."
     ],
     "tree": [
       {
         "q": "Sobre la clase",
-        "a": "Si esto sigue así, la clase va a poner una queja colectiva.",
+        "a": "Si esto sigue así, la clase va a poner una queja colectiva. Like, seriously.",
         "next": [
           {
             "q": "Sobre la queja",
-            "a": "Se lo digo con todo el cariño."
+            "a": "Se lo digo con todo el cariño, bro."
           },
           {
             "q": "Sobre ser delegado",
-            "a": "Me votaron por unanimidad. Bueno, votaron tres, pero por unanimidad."
+            "a": "Me votaron por unanimidad. Bueno, votaron tres. Democracy, baby."
           }
         ]
       },
       {
         "q": "Sobre las prácticas",
-        "a": "Un 9. El mejor del grupo. Eso compensa cualquier examen.",
+        "a": "Un 9. El mejor del grupo. Eso totally compensa cualquier examen.",
         "next": [
           {
             "q": "Sobre el examen",
-            "a": "No me fue bien, vale. Pero el examen era muy largo."
+            "a": "No me fue bien, okay. Pero el examen era muy largo, dude."
           },
           {
             "q": "Sobre compensar",
-            "a": "¿Mínimo en el examen? Eso no lo dijo nadie en clase."
+            "a": "¿Mínimo en el examen? Wait, what? Eso no lo dijo nadie."
           }
         ]
       }
     ],
     "approved": [
-      "Sabía que era razonable. Se lo diré a la clase."
+      "Awesome! Sabía que era razonable. Se lo diré a la clase."
     ],
     "failed": [
-      "Muy bien. Hablaré con la clase."
+      "Bro... okay. Hablaré con la clase."
     ]
   },
   "effects": {

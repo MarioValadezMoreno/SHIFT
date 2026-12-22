@@ -163,13 +163,13 @@ func ending() -> Dictionary:
 func epilogue() -> PackedStringArray:
 	var lines: PackedStringArray = []
 	if flags.has("alex_regalado"):
-		lines.append(UiKit.translate("Álex aprobó por siete centésimas y se lo contó a toda la promoción."))
+		lines.append(UiKit.translate("Lukas aprobó por siete centésimas y se lo contó a toda la promoción. En alemán."))
 	elif flags.has("alex_suspendido"):
-		lines.append(UiKit.translate("Álex aprobó en la extraordinaria con un 6,2. Dice que fue gracias a usted."))
+		lines.append(UiKit.translate("Lukas aprobó en la extraordinaria con un 6,2. Dice que fue gracias a usted. Danke."))
 	if flags.has("bruno_trato"):
 		lines.append(UiKit.translate("La web del grupo de investigación salió con modo oscuro. La auditoría también."))
 	if flags.has("hugo_queja"):
-		lines.append(UiKit.translate("La queja colectiva de Hugo llegó al decanato con 40 firmas."))
+		lines.append(UiKit.translate("La queja colectiva de Chad llegó al decanato con 40 firmas y un hashtag."))
 	if flags.has("teo_aprobado"):
 		lines.append(UiKit.translate("Teo aprobó. Su madre ya está en casa."))
 	elif flags.has("teo_suspendido"):
